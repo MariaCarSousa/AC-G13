@@ -1,0 +1,16 @@
+task,features,n,selection_score,validation_score,validation_variance,validation_seasons_better_than_baseline,metric
+a,all,35,9.9716,9.5297,0.4468,4,MAE
+a,filter,24,9.9891,9.6053,0.4786,4,MAE
+a,forward,11,9.5325,9.6841,0.1617,4,MAE
+a,filter + forward,10,9.5804,9.9244,0.1955,3,MAE
+a,current (in the task script),35,9.9716,9.5297,0.4468,4,MAE
+b,all,35,0.6503,0.6387,0.0023,4,AUC
+b,filter,18,0.6828,0.6098,0.0046,4,AUC
+b,forward,6,0.7834,0.5806,0.0034,3,AUC
+b,filter + forward,4,0.7592,0.5392,0.0023,3,AUC
+b,current (in the task script),35,0.6503,0.6387,0.0023,4,AUC
+c,all,27,21.3772,17.2505,0.1391,4,MAE
+c,filter,18,21.8061,17.4235,0.1628,4,MAE
+c,forward,12,20.8184,17.3366,0.2406,4,MAE
+c,filter + forward,4,21.675,17.7467,0.4099,4,MAE
+c,current (in the task script),27,21.3772,17.2505,0.1391,4,MAE

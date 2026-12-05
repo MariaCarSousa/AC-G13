@@ -1,0 +1,4 @@
+removed,kept_instead,spearman_between,spearman_removed_target,spearman_kept_target
+goalies_last_season_goals_against_per_60,last_season_goals_against_per_game,0.897,0.118,0.133
+last_season_points_%,coach_last_season_win_%_with_team,0.913,0.109,0.179
+coach_seasons_total,coach_playoff_wins,0.863,0.099,0.11

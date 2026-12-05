@@ -1,0 +1,8 @@
+removed,kept_instead,spearman_between,spearman_removed_target,spearman_kept_target
+last_season_pim,last_3_seasons_pim,0.9,0.724,0.73
+last_3_seasons_pim_per_game,last_3_seasons_pim,0.841,0.672,0.73
+career_pim,last_3_seasons_pim,0.855,0.58,0.73
+career_gp,career_seasons,0.94,0.307,0.349
+last_season_points_per_game,last_season_shots_per_game,0.854,0.216,0.232
+career_points_per_game,last_season_shots_per_game,0.834,0.204,0.232
+age,career_seasons,0.851,0.195,0.349

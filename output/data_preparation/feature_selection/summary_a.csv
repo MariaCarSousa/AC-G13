@@ -1,0 +1,6 @@
+task,features,n,selection_score,validation_score,validation_variance,validation_seasons_better_than_baseline,metric
+a,all,35,9.9716,9.5297,0.4468,4,MAE
+a,filter,24,9.9891,9.6053,0.4786,4,MAE
+a,forward,11,9.5325,9.6841,0.1617,4,MAE
+a,filter + forward,10,9.5804,9.9244,0.1955,3,MAE
+a,current (in the task script),35,9.9716,9.5297,0.4468,4,MAE

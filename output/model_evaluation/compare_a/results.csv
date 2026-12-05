@@ -1,0 +1,517 @@
+test_season,model,rank_error_0_to_1,mae_standings_points,spearman
+1918,Baseline (last season),0.5,5.685,-0.183
+1918,Ridge,0.5,6.568,-0.25
+1918,kNN,0.5,5.195,-0.25
+1918,Decision tree,0.167,3.915,0.866
+1918,Random forest,0.333,4.744,0.25
+1918,Gradient boosting,0.5,4.49,0.0
+1919,Baseline (last season),0.238,6.079,0.65
+1919,Ridge,0.333,5.473,0.55
+1919,kNN,0.381,5.126,-0.1
+1919,Decision tree,0.429,6.651,0.117
+1919,Random forest,0.095,5.063,0.9
+1919,Gradient boosting,0.238,4.254,0.65
+1920,Baseline (last season),0.333,3.429,0.45
+1920,Ridge,0.286,18.846,0.3
+1920,kNN,0.476,4.387,-0.4
+1920,Decision tree,0.143,2.622,0.949
+1920,Random forest,0.238,3.726,0.65
+1920,Gradient boosting,0.143,3.055,0.75
+1921,Baseline (last season),0.273,3.671,0.65
+1921,Ridge,0.333,4.793,0.444
+1921,kNN,0.394,3.967,0.256
+1921,Decision tree,0.364,5.837,-0.117
+1921,Random forest,0.182,4.144,0.811
+1921,Gradient boosting,0.182,4.19,0.811
+1922,Baseline (last season),0.303,3.316,0.416
+1922,Ridge,0.242,6.014,0.533
+1922,kNN,0.333,5.571,0.367
+1922,Decision tree,0.424,6.637,0.316
+1922,Random forest,0.424,4.656,0.033
+1922,Gradient boosting,0.424,5.314,-0.2
+1923,Baseline (last season),0.364,7.452,0.033
+1923,Ridge,0.394,5.638,0.3
+1923,kNN,0.485,5.281,-0.167
+1923,Decision tree,0.364,4.471,0.775
+1923,Random forest,0.303,4.7,0.467
+1923,Gradient boosting,0.394,4.393,0.3
+1924,Baseline (last season),0.433,8.535,-0.161
+1924,Ridge,0.367,6.707,0.143
+1924,kNN,0.367,6.925,0.114
+1924,Decision tree,0.4,6.213,0.049
+1924,Random forest,0.367,6.535,0.143
+1924,Gradient boosting,0.333,5.357,0.286
+1925,Baseline (last season),0.462,11.56,-0.196
+1925,Ridge,0.272,8.91,0.371
+1925,kNN,0.349,8.113,0.286
+1925,Decision tree,0.441,10.487,-0.102
+1925,Random forest,0.415,8.978,0.089
+1925,Gradient boosting,0.415,8.469,0.054
+1926,Baseline (last season),0.35,9.206,0.144
+1926,Ridge,0.4,10.378,0.2
+1926,kNN,0.25,9.04,0.4
+1926,Decision tree,0.35,8.363,0.53
+1926,Random forest,0.35,9.098,0.1
+1926,Gradient boosting,0.3,8.526,0.45
+1927,Baseline (last season),0.3,11.009,0.6
+1927,Ridge,0.45,9.692,-0.1
+1927,kNN,0.4,9.127,0.0
+1927,Decision tree,0.3,15.415,0.112
+1927,Random forest,0.35,10.398,0.15
+1927,Gradient boosting,0.35,10.418,0.1
+1928,Baseline (last season),0.25,8.809,0.45
+1928,Ridge,0.35,11.556,0.15
+1928,kNN,0.55,10.493,-0.55
+1928,Decision tree,0.45,12.002,-0.359
+1928,Random forest,0.5,10.004,-0.3
+1928,Gradient boosting,0.45,10.661,-0.25
+1929,Baseline (last season),0.4,13.182,0.097
+1929,Ridge,0.3,10.141,0.56
+1929,kNN,0.25,9.827,0.736
+1929,Decision tree,0.45,12.751,-0.094
+1929,Random forest,0.4,10.622,0.126
+1929,Gradient boosting,0.4,11.316,0.076
+1930,Baseline (last season),0.15,9.398,0.618
+1930,Ridge,0.15,8.208,0.71
+1930,kNN,0.25,10.615,0.486
+1930,Decision tree,0.3,12.836,0.293
+1930,Random forest,0.15,8.942,0.76
+1930,Gradient boosting,0.3,9.851,0.558
+1931,Baseline (last season),0.25,8.628,0.274
+1931,Ridge,0.25,9.239,0.4
+1931,kNN,0.333,4.413,0.3
+1931,Decision tree,0.333,6.705,-0.071
+1931,Random forest,0.333,5.605,0.3
+1931,Gradient boosting,0.333,5.266,0.2
+1932,Baseline (last season),0.407,6.635,-0.087
+1932,Ridge,0.389,10.538,0.1
+1932,kNN,0.333,6.682,0.177
+1932,Decision tree,0.259,7.017,0.444
+1932,Random forest,0.333,6.028,0.125
+1932,Gradient boosting,0.333,7.701,0.125
+1933,Baseline (last season),0.278,5.109,0.358
+1933,Ridge,0.278,7.452,0.35
+1933,kNN,0.352,5.588,0.05
+1933,Decision tree,0.389,7.523,0.0
+1933,Random forest,0.333,6.08,0.3
+1933,Gradient boosting,0.185,6.0,0.7
+1934,Baseline (last season),0.278,6.677,0.05
+1934,Ridge,0.463,10.296,-0.2
+1934,kNN,0.352,9.119,-0.05
+1934,Decision tree,0.556,9.908,-0.866
+1934,Random forest,0.407,9.293,-0.1
+1934,Gradient boosting,0.296,9.439,-0.0
+1935,Baseline (last season),0.417,6.972,-0.087
+1935,Ridge,0.333,6.427,0.529
+1935,kNN,0.417,3.39,0.171
+1935,Decision tree,0.417,2.232,0.894
+1935,Random forest,0.167,3.534,0.687
+1935,Gradient boosting,0.083,4.527,0.787
+1936,Baseline (last season),0.333,6.744,0.287
+1936,Ridge,0.417,9.237,-0.1
+1936,kNN,0.333,7.725,0.2
+1936,Decision tree,0.5,8.211,-0.545
+1936,Random forest,0.583,8.365,-0.6
+1936,Gradient boosting,0.417,9.196,-0.1
+1937,Baseline (last season),0.583,12.996,-0.258
+1937,Ridge,0.417,11.524,0.058
+1937,kNN,0.333,8.47,0.474
+1937,Decision tree,0.5,12.705,0.0
+1937,Random forest,0.417,10.666,-0.042
+1937,Gradient boosting,0.417,9.967,-0.042
+1938,Baseline (last season),0.143,6.569,0.865
+1938,Ridge,0.238,7.016,0.536
+1938,kNN,0.19,10.245,0.714
+1938,Decision tree,0.095,9.459,0.612
+1938,Random forest,0.143,8.814,0.857
+1938,Gradient boosting,0.19,8.708,0.786
+1939,Baseline (last season),0.143,10.011,0.75
+1939,Ridge,0.095,6.71,0.893
+1939,kNN,0.286,11.665,0.571
+1939,Decision tree,0.19,10.344,0.631
+1939,Random forest,0.19,11.342,0.75
+1939,Gradient boosting,0.286,12.488,0.5
+1940,Baseline (last season),0.19,9.737,0.786
+1940,Ridge,0.19,8.201,0.786
+1940,kNN,0.095,7.736,0.929
+1940,Decision tree,0.143,6.375,0.852
+1940,Random forest,0.19,7.495,0.786
+1940,Gradient boosting,0.238,8.155,0.643
+1941,Baseline (last season),0.19,7.721,0.679
+1941,Ridge,0.19,5.989,0.714
+1941,kNN,0.19,5.267,0.786
+1941,Decision tree,0.286,9.307,0.556
+1941,Random forest,0.143,4.11,0.857
+1941,Gradient boosting,0.19,4.337,0.786
+1942,Baseline (last season),0.467,11.133,-0.371
+1942,Ridge,0.333,10.379,0.2
+1942,kNN,0.4,8.668,-0.257
+1942,Decision tree,0.4,15.903,0.029
+1942,Random forest,0.4,11.09,-0.143
+1942,Gradient boosting,0.333,12.443,-0.2
+1943,Baseline (last season),0.267,11.0,0.429
+1943,Ridge,0.333,17.442,0.086
+1943,kNN,0.267,13.658,0.6
+1943,Decision tree,0.467,18.989,-0.203
+1943,Random forest,0.267,12.938,0.429
+1943,Gradient boosting,0.4,13.447,0.086
+1944,Baseline (last season),0.067,8.667,0.943
+1944,Ridge,0.0,8.36,1.0
+1944,kNN,0.067,13.131,0.943
+1944,Decision tree,0.4,25.084,0.086
+1944,Random forest,0.133,13.32,0.829
+1944,Gradient boosting,0.133,11.897,0.886
+1945,Baseline (last season),0.267,14.333,0.543
+1945,Ridge,0.267,10.332,0.543
+1945,kNN,0.333,6.45,0.371
+1945,Decision tree,0.267,8.227,0.334
+1945,Random forest,0.4,8.321,0.143
+1945,Gradient boosting,0.4,11.666,0.143
+1946,Baseline (last season),0.267,10.28,0.429
+1946,Ridge,0.4,11.688,-0.143
+1946,kNN,0.333,10.745,0.314
+1946,Decision tree,0.267,11.6,0.507
+1946,Random forest,0.4,12.192,0.2
+1946,Gradient boosting,0.4,11.794,0.143
+1947,Baseline (last season),0.267,10.32,0.371
+1947,Ridge,0.4,10.813,0.257
+1947,kNN,0.4,10.305,0.143
+1947,Decision tree,0.267,11.731,-0.101
+1947,Random forest,0.333,9.339,0.314
+1947,Gradient boosting,0.267,9.075,0.257
+1948,Baseline (last season),0.333,9.34,0.429
+1948,Ridge,0.4,9.787,0.2
+1948,kNN,0.2,7.715,0.6
+1948,Decision tree,0.2,4.827,0.845
+1948,Random forest,0.267,6.842,0.6
+1948,Gradient boosting,0.333,9.155,0.314
+1949,Baseline (last season),0.267,7.117,0.543
+1949,Ridge,0.267,9.597,0.429
+1949,kNN,0.133,5.911,0.829
+1949,Decision tree,0.0,5.649,0.926
+1949,Random forest,0.2,6.35,0.771
+1949,Gradient boosting,0.4,10.971,0.143
+1950,Baseline (last season),0.133,11.993,0.886
+1950,Ridge,0.467,26.391,-0.143
+1950,kNN,0.333,18.875,0.257
+1950,Decision tree,0.2,19.707,0.131
+1950,Random forest,0.067,17.112,0.943
+1950,Gradient boosting,0.2,19.311,0.486
+1951,Baseline (last season),0.067,8.003,0.943
+1951,Ridge,0.133,8.046,0.829
+1951,kNN,0.133,8.969,0.771
+1951,Decision tree,0.067,11.291,0.883
+1951,Random forest,0.067,8.154,0.943
+1951,Gradient boosting,0.2,8.819,0.714
+1952,Baseline (last season),0.2,9.66,0.667
+1952,Ridge,0.2,9.028,0.667
+1952,kNN,0.2,7.314,0.754
+1952,Decision tree,0.333,15.382,0.441
+1952,Random forest,0.2,7.312,0.667
+1952,Gradient boosting,0.2,9.885,0.667
+1953,Baseline (last season),0.2,13.347,0.667
+1953,Ridge,0.067,10.459,0.943
+1953,kNN,0.2,12.242,0.714
+1953,Decision tree,0.2,14.165,0.771
+1953,Random forest,0.067,10.672,0.943
+1953,Gradient boosting,0.067,10.899,0.943
+1954,Baseline (last season),0.0,10.337,1.0
+1954,Ridge,0.333,14.298,0.371
+1954,kNN,0.067,11.483,0.943
+1954,Decision tree,0.0,9.737,0.926
+1954,Random forest,0.0,11.219,1.0
+1954,Gradient boosting,0.2,13.338,0.714
+1955,Baseline (last season),0.2,12.04,0.771
+1955,Ridge,0.2,13.425,0.829
+1955,kNN,0.133,10.285,0.886
+1955,Decision tree,0.2,12.214,0.516
+1955,Random forest,0.2,10.303,0.657
+1955,Gradient boosting,0.2,5.909,0.657
+1956,Baseline (last season),0.2,11.013,0.771
+1956,Ridge,0.2,9.422,0.714
+1956,kNN,0.2,9.64,0.771
+1956,Decision tree,0.2,11.754,0.88
+1956,Random forest,0.2,8.726,0.771
+1956,Gradient boosting,0.2,11.017,0.771
+1957,Baseline (last season),0.267,10.99,0.657
+1957,Ridge,0.333,11.713,0.429
+1957,kNN,0.2,9.565,0.771
+1957,Decision tree,0.267,11.524,0.463
+1957,Random forest,0.267,9.399,0.543
+1957,Gradient boosting,0.333,9.462,0.429
+1958,Baseline (last season),0.4,9.987,0.143
+1958,Ridge,0.267,10.813,0.486
+1958,kNN,0.267,6.479,0.486
+1958,Decision tree,0.4,10.349,-0.058
+1958,Random forest,0.4,10.312,0.029
+1958,Gradient boosting,0.4,9.461,0.086
+1959,Baseline (last season),0.267,8.003,0.486
+1959,Ridge,0.4,11.704,-0.086
+1959,kNN,0.267,7.862,0.486
+1959,Decision tree,0.333,11.716,0.058
+1959,Random forest,0.4,7.816,-0.029
+1959,Gradient boosting,0.4,11.809,-0.086
+1960,Baseline (last season),0.067,7.373,0.943
+1960,Ridge,0.333,12.246,0.029
+1960,kNN,0.2,11.981,0.6
+1960,Decision tree,0.067,14.183,0.655
+1960,Random forest,0.133,10.617,0.886
+1960,Gradient boosting,0.067,12.538,0.943
+1961,Baseline (last season),0.067,5.32,0.943
+1961,Ridge,0.333,13.561,0.371
+1961,kNN,0.133,10.579,0.829
+1961,Decision tree,0.4,21.607,-0.319
+1961,Random forest,0.2,11.873,0.6
+1961,Gradient boosting,0.2,12.804,0.771
+1962,Baseline (last season),0.2,9.987,0.771
+1962,Ridge,0.2,12.058,0.771
+1962,kNN,0.2,9.187,0.771
+1962,Decision tree,0.2,8.905,0.926
+1962,Random forest,0.2,9.22,0.771
+1962,Gradient boosting,0.133,9.446,0.886
+1963,Baseline (last season),0.133,4.013,0.771
+1963,Ridge,0.267,10.041,0.371
+1963,kNN,0.133,7.916,0.829
+1963,Decision tree,0.267,10.757,0.516
+1963,Random forest,0.133,5.043,0.771
+1963,Gradient boosting,0.267,5.601,0.486
+1964,Baseline (last season),0.2,5.32,0.657
+1964,Ridge,0.267,8.305,0.429
+1964,kNN,0.267,9.154,0.429
+1964,Decision tree,0.2,8.303,0.441
+1964,Random forest,0.267,9.005,0.543
+1964,Gradient boosting,0.267,9.377,0.486
+1965,Baseline (last season),0.267,5.95,0.6
+1965,Ridge,0.2,7.508,0.771
+1965,kNN,0.2,7.82,0.714
+1965,Decision tree,0.2,7.593,0.794
+1965,Random forest,0.2,4.178,0.771
+1965,Gradient boosting,0.0,3.805,1.0
+1966,Baseline (last season),0.2,12.32,0.771
+1966,Ridge,0.2,11.935,0.771
+1966,kNN,0.2,11.746,0.771
+1966,Decision tree,0.133,10.414,0.698
+1966,Random forest,0.2,12.461,0.771
+1966,Gradient boosting,0.133,10.939,0.886
+1967,Baseline (last season),0.4,11.444,0.2
+1967,Ridge,0.2,9.54,0.686
+1967,kNN,0.467,8.359,-0.128
+1967,Decision tree,0.433,11.581,-0.232
+1967,Random forest,0.4,11.607,-0.029
+1967,Gradient boosting,0.3,9.61,0.514
+1968,Baseline (last season),0.3,12.325,0.444
+1968,Ridge,0.333,15.19,0.314
+1968,kNN,0.2,12.868,0.573
+1968,Decision tree,0.267,16.329,0.337
+1968,Random forest,0.3,12.213,0.416
+1968,Gradient boosting,0.4,13.159,0.056
+1969,Baseline (last season),0.433,10.311,-0.088
+1969,Ridge,0.267,9.901,0.248
+1969,kNN,0.4,10.754,0.073
+1969,Decision tree,0.433,12.008,0.264
+1969,Random forest,0.433,9.839,-0.03
+1969,Gradient boosting,0.4,9.291,0.072
+1970,Baseline (last season),0.238,14.175,0.47
+1970,Ridge,0.167,12.318,0.714
+1970,kNN,0.214,12.598,0.696
+1970,Decision tree,0.167,13.097,0.757
+1970,Random forest,0.19,12.065,0.714
+1970,Gradient boosting,0.119,10.617,0.821
+1971,Baseline (last season),0.143,9.293,0.816
+1971,Ridge,0.167,11.862,0.825
+1971,kNN,0.143,12.795,0.816
+1971,Decision tree,0.214,14.46,0.6
+1971,Random forest,0.119,11.271,0.924
+1971,Gradient boosting,0.19,12.477,0.762
+1972,Baseline (last season),0.29,12.157,0.624
+1972,Ridge,0.294,12.796,0.361
+1972,kNN,0.292,14.037,0.333
+1972,Decision tree,0.231,12.799,0.74
+1972,Random forest,0.218,12.281,0.644
+1972,Gradient boosting,0.28,12.289,0.44
+1973,Baseline (last season),0.241,13.628,0.583
+1973,Ridge,0.243,12.693,0.508
+1973,kNN,0.259,12.176,0.471
+1973,Decision tree,0.312,18.41,0.052
+1973,Random forest,0.284,11.956,0.39
+1973,Gradient boosting,0.253,12.366,0.404
+1974,Baseline (last season),0.266,16.774,0.464
+1974,Ridge,0.271,17.212,0.43
+1974,kNN,0.302,16.191,0.36
+1974,Decision tree,0.266,19.544,0.377
+1974,Random forest,0.245,16.339,0.498
+1974,Gradient boosting,0.26,17.38,0.441
+1975,Baseline (last season),0.25,11.482,0.455
+1975,Ridge,0.177,9.802,0.543
+1975,kNN,0.229,12.063,0.529
+1975,Decision tree,0.266,13.631,0.471
+1975,Random forest,0.182,10.996,0.686
+1975,Gradient boosting,0.234,12.422,0.571
+1976,Baseline (last season),0.177,9.073,0.711
+1976,Ridge,0.251,9.617,0.533
+1976,kNN,0.243,8.067,0.615
+1976,Decision tree,0.22,10.456,0.635
+1976,Random forest,0.207,8.615,0.604
+1976,Gradient boosting,0.237,9.645,0.535
+1977,Baseline (last season),0.312,10.865,0.351
+1977,Ridge,0.21,10.651,0.659
+1977,kNN,0.179,11.277,0.636
+1977,Decision tree,0.21,7.956,0.721
+1977,Random forest,0.192,9.588,0.697
+1977,Gradient boosting,0.224,9.914,0.644
+1978,Baseline (last season),0.237,9.995,0.557
+1978,Ridge,0.204,9.93,0.567
+1978,kNN,0.187,8.766,0.641
+1978,Decision tree,0.22,9.581,0.697
+1978,Random forest,0.163,7.891,0.778
+1978,Gradient boosting,0.22,8.697,0.581
+1979,Baseline (last season),0.257,14.385,0.509
+1979,Ridge,0.4,14.849,0.061
+1979,kNN,0.371,13.619,0.084
+1979,Decision tree,0.276,13.618,0.514
+1979,Random forest,0.343,12.973,0.249
+1979,Gradient boosting,0.276,12.109,0.497
+1980,Baseline (last season),0.114,11.154,0.894
+1980,Ridge,0.219,10.827,0.544
+1980,kNN,0.162,9.331,0.729
+1980,Decision tree,0.09,11.202,0.744
+1980,Random forest,0.176,10.833,0.668
+1980,Gradient boosting,0.2,11.371,0.693
+1981,Baseline (last season),0.238,13.341,0.515
+1981,Ridge,0.357,14.918,0.218
+1981,kNN,0.286,12.703,0.465
+1981,Decision tree,0.314,15.95,0.229
+1981,Random forest,0.333,13.607,0.293
+1981,Gradient boosting,0.31,13.727,0.368
+1982,Baseline (last season),0.214,11.147,0.663
+1982,Ridge,0.2,11.666,0.757
+1982,kNN,0.243,11.066,0.611
+1982,Decision tree,0.257,14.909,0.543
+1982,Random forest,0.243,11.496,0.639
+1982,Gradient boosting,0.219,12.058,0.714
+1983,Baseline (last season),0.205,10.659,0.601
+1983,Ridge,0.162,9.433,0.716
+1983,kNN,0.162,10.639,0.716
+1983,Decision tree,0.181,10.121,0.697
+1983,Random forest,0.21,10.952,0.627
+1983,Gradient boosting,0.224,10.278,0.662
+1984,Baseline (last season),0.276,14.583,0.435
+1984,Ridge,0.319,12.081,0.329
+1984,kNN,0.29,12.686,0.436
+1984,Decision tree,0.276,10.624,0.668
+1984,Random forest,0.295,10.909,0.418
+1984,Gradient boosting,0.295,11.744,0.379
+1985,Baseline (last season),0.233,11.322,0.627
+1985,Ridge,0.143,8.262,0.767
+1985,kNN,0.271,10.835,0.458
+1985,Decision tree,0.3,15.79,0.248
+1985,Random forest,0.257,12.327,0.377
+1985,Gradient boosting,0.252,12.83,0.412
+1986,Baseline (last season),0.238,12.206,0.429
+1986,Ridge,0.214,8.563,0.401
+1986,kNN,0.214,8.591,0.401
+1986,Decision tree,0.233,10.302,0.603
+1986,Random forest,0.257,8.472,0.4
+1986,Gradient boosting,0.324,9.81,0.235
+1987,Baseline (last season),0.243,10.004,0.67
+1987,Ridge,0.29,11.92,0.454
+1987,kNN,0.243,11.672,0.602
+1987,Decision tree,0.362,14.331,0.049
+1987,Random forest,0.31,11.712,0.381
+1987,Gradient boosting,0.352,11.827,0.304
+1988,Baseline (last season),0.271,10.301,0.447
+1988,Ridge,0.3,11.131,0.432
+1988,kNN,0.281,10.034,0.504
+1988,Decision tree,0.281,11.152,0.393
+1988,Random forest,0.252,9.401,0.5
+1988,Gradient boosting,0.3,10.105,0.411
+1989,Baseline (last season),0.371,13.684,0.182
+1989,Ridge,0.367,12.994,0.254
+1989,kNN,0.438,11.644,-0.025
+1989,Decision tree,0.329,12.057,0.249
+1989,Random forest,0.343,10.647,0.15
+1989,Gradient boosting,0.367,11.843,0.089
+1990,Baseline (last season),0.262,10.827,0.489
+1990,Ridge,0.248,9.129,0.654
+1990,kNN,0.324,11.03,0.243
+1990,Decision tree,0.248,11.898,0.396
+1990,Random forest,0.195,9.133,0.661
+1990,Gradient boosting,0.281,9.611,0.393
+1991,Baseline (last season),0.232,14.444,0.581
+1991,Ridge,0.255,12.07,0.466
+1991,kNN,0.255,11.198,0.441
+1991,Decision tree,0.295,15.822,0.253
+1991,Random forest,0.25,12.074,0.459
+1991,Gradient boosting,0.25,13.181,0.395
+1992,Baseline (last season),0.3,16.002,0.318
+1992,Ridge,0.233,14.493,0.529
+1992,kNN,0.3,15.67,0.378
+1992,Decision tree,0.25,13.681,0.627
+1992,Random forest,0.217,14.539,0.557
+1992,Gradient boosting,0.217,12.112,0.578
+1993,Baseline (last season),0.244,13.86,0.479
+1993,Ridge,0.228,11.039,0.654
+1993,kNN,0.228,10.661,0.471
+1993,Decision tree,0.203,14.502,0.611
+1993,Random forest,0.236,11.661,0.523
+1993,Gradient boosting,0.256,14.17,0.543
+1994,Baseline (last season),0.246,6.731,0.532
+1994,Ridge,0.244,6.215,0.625
+1994,kNN,0.269,7.354,0.482
+1994,Decision tree,0.277,8.281,0.402
+1994,Random forest,0.187,6.128,0.695
+1994,Gradient boosting,0.241,6.302,0.549
+1995,Baseline (last season),0.192,9.291,0.715
+1995,Ridge,0.223,13.854,0.624
+1995,kNN,0.105,10.833,0.819
+1995,Decision tree,0.428,30.699,-0.585
+1995,Random forest,0.195,16.924,0.757
+1995,Gradient boosting,0.277,16.633,0.531
+1996,Baseline (last season),0.331,13.398,0.169
+1996,Ridge,0.29,10.13,0.435
+1996,kNN,0.331,10.179,0.228
+1996,Decision tree,0.3,12.001,0.259
+1996,Random forest,0.331,10.168,0.204
+1996,Gradient boosting,0.287,10.511,0.343
+1997,Baseline (last season),0.246,11.303,0.489
+1997,Ridge,0.256,12.085,0.505
+1997,kNN,0.277,11.288,0.505
+1997,Decision tree,0.259,10.691,0.433
+1997,Random forest,0.256,11.486,0.529
+1997,Gradient boosting,0.3,11.548,0.346
+1998,Baseline (last season),0.278,9.621,0.456
+1998,Ridge,0.216,11.063,0.5
+1998,kNN,0.296,11.599,0.173
+1998,Decision tree,0.241,11.118,0.431
+1998,Random forest,0.302,9.852,0.397
+1998,Gradient boosting,0.235,10.003,0.539
+1999,Baseline (last season),0.262,11.152,0.553
+1999,Ridge,0.214,9.494,0.65
+1999,kNN,0.19,10.681,0.717
+1999,Decision tree,0.256,12.04,0.323
+1999,Random forest,0.268,9.201,0.5
+1999,Gradient boosting,0.244,8.753,0.567
+2000,Baseline (last season),0.2,9.589,0.744
+2000,Ridge,0.2,9.902,0.686
+2000,kNN,0.083,9.724,0.899
+2000,Decision tree,0.167,10.793,0.61
+2000,Random forest,0.15,9.405,0.803
+2000,Gradient boosting,0.2,11.714,0.636
+2001,Baseline (last season),0.3,11.021,0.43
+2001,Ridge,0.217,8.7,0.627
+2001,kNN,0.267,10.382,0.46
+2001,Decision tree,0.25,9.969,0.585
+2001,Random forest,0.267,9.673,0.527
+2001,Gradient boosting,0.283,11.154,0.46
+2002,Baseline (last season),0.267,12.584,0.318
+2002,Ridge,0.233,8.699,0.534
+2002,kNN,0.25,11.416,0.371
+2002,Decision tree,0.283,10.764,0.483
+2002,Random forest,0.283,9.662,0.364
+2002,Gradient boosting,0.233,9.687,0.49
+2003,Baseline (last season),0.25,11.387,0.452
+2003,Ridge,0.283,10.319,0.453
+2003,kNN,0.283,11.147,0.386
+2003,Decision tree,0.25,9.403,0.557
+2003,Random forest,0.3,9.566,0.386
+2003,Gradient boosting,0.267,9.797,0.394

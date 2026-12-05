@@ -1,0 +1,21 @@
+algorithm,parameter,value,mae,mae_std,training_mae,rank_error,spearman,seasons_better_than_baseline,git_setting,fit_ms,predict_ms
+Ridge,alpha,1,10.4717,1.6619,8.8813,0.237,0.5571,5,True,2.7804,1.0636
+Ridge,alpha,10,10.2954,1.5364,8.93,0.2306,0.5714,5,False,2.6799,0.9472
+Ridge,alpha,100,10.1686,1.084,9.277,0.2486,0.5138,6,False,2.558,0.9818
+Ridge,alpha,1000,10.8357,0.9302,10.254,0.2415,0.5113,5,False,2.63,0.9752
+kNN,k,5,10.7009,0.9977,8.9282,0.2749,0.3939,4,False,2.2823,5.8083
+kNN,k,15,10.8056,0.6235,9.9355,0.2314,0.5065,6,True,2.6601,2.4561
+kNN,k,30,10.9591,0.8141,10.3014,0.2509,0.486,5,False,2.595,2.045
+kNN,k,60,11.2462,1.0641,10.627,0.2579,0.4728,4,False,2.6157,1.6554
+Decision tree,max_depth,2,12.5883,5.1352,9.973,0.2283,0.5156,5,False,2.7842,1.0052
+Decision tree,max_depth,4,13.0532,6.6711,7.7292,0.2704,0.3439,5,True,2.8163,0.9471
+Decision tree,max_depth,6,14.5398,5.6315,5.1608,0.301,0.3071,2,False,3.0442,0.9634
+Decision tree,max_depth,10,16.1841,5.4584,1.0062,0.3257,0.2388,1,False,3.4212,1.059
+Random forest,min_samples_leaf,1,10.823,2.6022,3.8844,0.2683,0.4794,6,False,211.5636,43.1744
+Random forest,min_samples_leaf,5,10.6597,2.4415,6.2987,0.2614,0.4964,6,True,200.7101,48.6247
+Random forest,min_samples_leaf,20,10.3822,1.0541,9.1575,0.2365,0.5404,4,False,191.4943,44.0566
+Random forest,min_samples_leaf,50,10.7856,0.9856,10.5408,0.265,0.4852,4,False,185.8957,44.2707
+Gradient boosting,n_estimators,50,10.7182,2.0702,8.347,0.2547,0.5126,6,False,30.3041,1.2231
+Gradient boosting,n_estimators,100,10.7302,2.1953,7.2895,0.2557,0.5073,6,False,56.5334,1.3902
+Gradient boosting,n_estimators,200,11.0888,2.2897,5.7705,0.2585,0.4785,4,True,110.992,1.415
+Gradient boosting,n_estimators,400,11.4747,2.4576,3.8725,0.2609,0.4877,4,False,213.7946,1.6841
