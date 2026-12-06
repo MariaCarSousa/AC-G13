@@ -8,7 +8,7 @@ from sklearn.ensemble import IsolationForest
 
 from utils import common_data_funcs as cd
 from utils import common_plot_funcs as cp
-from utils.separators import title
+from utils.separators import title, section, nl
 
 OUT = cd.out_dir("data_quality")
 sns.set_theme(style = "whitegrid")
@@ -34,7 +34,8 @@ teams["pim_pg"] = teams["PIM"] / teams["G"]
 def save(name):
     cp.save_fig(OUT / f"{name}.png")
 
-title("1. Keys and orphans")
+title("Data quality evaluation")
+section("1. Keys and orphans")
 # The 8 tables the project uses: the 5 the test set provides (Teams, Master, Scoring, Goalies, Coaches) and 3 used only for past-season features (playoff wins, players' and coaches' awards).
 conn = sqlite3.connect(cd.DB_TRAINING)
 teams_post = pd.read_sql("SELECT * FROM TeamsPost", conn)
@@ -81,7 +82,9 @@ def is_key(table, cols, where = "1 = 1"):
     return bool(nulls == 0 and repeated == 0)
 
 keys = pd.DataFrame([("Teams", "year, tmID", is_key("Teams", ["year", "tmID"])), ("Master", "playerID (players only)", is_key("Master", ["playerID"], "playerID IS NOT NULL")), ("Scoring", "playerID, year, stint", is_key("Scoring", ["playerID", "year", "stint"])), ("Goalies", "playerID, year, stint", is_key("Goalies", ["playerID", "year", "stint"])), ("Coaches", "coachID, year, tmID, stint", is_key("Coaches", ["coachID", "year", "tmID", "stint"])), ("TeamsPost", "year, tmID", is_key("TeamsPost", ["year", "tmID"])), ("AwardsPlayers", "playerID, award, year, lgID", is_key("AwardsPlayers", ["playerID", "award", "year", "lgID"])), ("AwardsCoaches", "coachID, award, year, lgID", is_key("AwardsCoaches", ["coachID", "award", "year", "lgID"]))], columns = ["table", "columns", "is a key"])
+print("Keys:")
 print(keys.to_string(index = False))
+nl()
 
 def orphans(table, cols, other, where = "1 = 1"):
     # Rows of table whose cols match no row of other (LEFT JOIN ... IS NULL)
@@ -90,8 +93,10 @@ def orphans(table, cols, other, where = "1 = 1"):
 
 
 orph = pd.DataFrame([("Scoring.playerID -> Master", orphans("Scoring", ["playerID"], "Master"), len(scoring)), ("Scoring.(year, tmID) -> Teams", orphans("Scoring", ["year", "tmID"], "Teams"), len(scoring)), ("Goalies.(year, tmID) -> Teams", orphans("Goalies", ["year", "tmID"], "Teams"), len(goalies)), ("Coaches.(year, tmID) -> Teams", orphans("Coaches", ["year", "tmID"], "Teams"), len(coaches)), ("TeamsPost.(year, tmID) -> Teams", orphans("TeamsPost", ["year", "tmID"], "Teams"), len(teams_post)), ("AwardsPlayers.playerID -> Master", orphans("AwardsPlayers", ["playerID"], "Master"), len(awards_players)), ("AwardsCoaches.coachID -> Coaches", orphans("AwardsCoaches", ["coachID"], "Coaches"), len(awards_coaches))], columns = ["foreign key", "orphan rows", "rows"])
+print("Orphans:")
 print("\n" + orph.to_string(index = False))
-print("-> If all counts are 0, our joins in build_analysis_tables.py do not lose rows.")
+print("  (!) If all counts are 0, our joins in build_analysis_tables.py do not lose rows!")
+nl()
 
 # Uniqueness (repeated keys) and consistency (orphan rows) of every used table (by scope)
 KEYS = {"Teams": ["year", "tmID"], "Master": ["playerID"], "Scoring": ["playerID", "year", "stint"], "Goalies": ["playerID", "year", "stint"], "Coaches": ["coachID", "year", "tmID", "stint"], "TeamsPost": ["year", "tmID"], "AwardsPlayers": ["playerID", "award", "year", "lgID"], "AwardsCoaches": ["coachID", "award", "year", "lgID"]}
@@ -103,7 +108,7 @@ for scope in SCOPES:
         dq[scope, name]["orphans"] = sum(orphans(table, cols, other, in_scope(name, scope)) for table, cols, other in REFERENCES if table == name)
 
 
-title("2. Missing values")
+section("2. Missing values")
 fig, axes = plt.subplots(1, 2, figsize = (14, 5))
 for ax, (name, df) in zip(axes, [("Teams", teams), ("Master (players and coaches)", master)]):
     miss = (100 * df.isna().mean()).loc[lambda s: s > 0].sort_values()
@@ -122,16 +127,17 @@ plt.xlabel("decade")
 save("02_missing_by_decade_teams")
 first_full = {c: int(by_decade.index[by_decade[c] == 0].min()) if (by_decade[c] == 0).any() else None for c in ["PIM", "PPG", "BenchMinor", "confID", "divID"]}
 print("First decade with no missing values:", first_full)
-print("-> The gaps are structural (the stat did not exist or was not recorded), not random.")
-print(f"   Our intended training seasons ({WINDOW[0]}-{WINDOW[1]}) are complete, so these columns are usable for us.")
+# INTERPRETATION!!!
+print("--> The gaps appear to be structural (either the stat did not exist or was not recorded), not randomly missing data.")
+print(f"   Because our intended training seasons ({WINDOW[0]}-{WINDOW[1]}) are complete, these columns are usable for us.")
+nl()
 
 # Patterns of "missingness" in Master (players only): columns go missing together
 players = master[master["playerID"].notna()].copy()
 pattern = players[["height", "weight", "birthYear", "pos"]].isna().value_counts().rename("players").reset_index().replace({True: "missing", False: "."})
 print("\nPatterns of missing values (players):")
 print(pattern.to_string(index = False))
-print("-> height and weight are almost always missing together, so one cannot be")
-print("   predicted from the other, so the regression needs other columns (position, first season).")
+print("--> Height and weight are almost always missing together, so one cannot be predicted from the other, and the regression needs other columns.")
 # Are old players missing more often? (if yes, not missing completely at random)
 players["first_season"] = scoring.groupby("playerID")["year"].min().reindex(players["playerID"]).values
 players["first_decade"] = players["first_season"] // 10 * 10
@@ -142,9 +148,10 @@ plt.xlabel("decade of the player's first season")
 plt.title("Players: missing values by era")
 # FIG 03a: missing data in Players by era
 save("03a_missing_by_era_players")
-print("-> Missing height/weight depends on the era (old players), so it is not missing completely")
-print("   at random. Filling with the global median would make old players look like modern ones,")
-print("   thus a median per era and position, or a regression on them, is better.")
+# INTERPRETATION!!!
+print("--> Missing height/weight depends on the era (old players), so it is not missing completely at random. ")
+print("    As such, filling up missing data with the global median would make old players look like modern ones, thus a median per era and position, or a regression on them, is likely better.")
+nl()
 
 # How to fill missing height and weight? (stragety: hide values we know, fill them, measure the error)
 # Height and weight are often missing together, so predicting one from the other only works for the few players missing just one
@@ -195,10 +202,8 @@ plt.suptitle("Error when filling hidden heights and weights (lower is better)")
 # FIG 03a: results of comparing methods for filling height and weight
 save("03b_fill_height_weight")
 best = {col: imp.loc[col]["mean"].idxmin() for col in ["height", "weight"]}
-print(f"-> Best method: height '{best['height']}', weight '{best['weight']}'. Used on clean_analysis_tables.py.")
+print(f"Best method: height '{best['height']}', weight '{best['weight']}'; will be used on the later cleaning up stage.")
 only_one = (players["height"].isna() != players["weight"].isna()).sum()
-print(f"   Players missing only one of the two: {only_one}, so predicting one from the other")
-print("    cannot fill them. The group median is a simple regression on era and position.")
 
 # Missing values of the features we built (team_seasons), per season
 feat = [c for c in seasons.columns if c.startswith(("last_", "players_", "goalies_", "coach_")) and c != "coach_id" and not c.startswith("coach_changed_in_season")]
@@ -209,8 +214,10 @@ plt.title("Share of teams with a missing value, per season")
 # FIG 04: missing data in Teams by season
 save("04_missing_features_by_season")
 recent = by_year.loc[by_year.index >= WINDOW[0]].mean().sort_values(ascending = False)
-print(f"\nFeatures most missing since {WINDOW[0]} (the seasons we train on):")
+nl()
+print(f"Features with more missing data since {WINDOW[0]} (the seasons we train on):")
 print((100 * recent.head(6)).round(1).to_string())
+nl()
 
 # Completeness of every used table, = empty cells over all its original columns
 for scope in SCOPES:
@@ -219,13 +226,14 @@ for scope in SCOPES:
         dq[scope, name].update(rows = int(r["rows"][0]), cells = int(r["rows"][0]) * len(RAW_COLUMNS[name]), empty = int(r["empty"][0]))
 
 
-title("3. Redundant data")
+section("3. Redundant data")
 
 derived = sql("SELECT AVG(CASE WHEN Pts = 2 * W + COALESCE(T, 0) + COALESCE(OTL, 0) THEN 1.0 ELSE 0 END) AS pts, AVG(CASE WHEN G = W + L + COALESCE(T, 0) + COALESCE(OTL, 0) THEN 1.0 ELSE 0 END) AS games FROM Teams")
 print("Pts == 2*W + T + OTL in", derived["pts"].round(3)[0] * 100, "% of rows")
 print("G == W + L + T + OTL in", derived["games"].round(3)[0] * 100, "% of rows")
-print("Scoring Pts == G + A in", sql("SELECT AVG(CASE WHEN Pts = G + A THEN 1.0 ELSE 0 END) AS n FROM Scoring")["n"].round(3)[0] * 100, "% of rows")
-print("-> Points and games are derived columns. We keep points % (one number) and not W, L, T, Pts.")
+print("Scoring pts == G + A in", sql("SELECT AVG(CASE WHEN Pts = G + A THEN 1.0 ELSE 0 END) AS n FROM Scoring")["n"].round(3)[0] * 100, "% of rows")
+print("--> Points and games are derived columns. We keep points % (one number) and not W, L, T, Pts.")
+nl()
 
 def duplicate_rows(name, where = "1 = 1"):
     # Rows identical to an earlier one in every original column (GROUP BY all columns)
@@ -255,21 +263,24 @@ pairs = corr.where(np.triu(np.ones_like(corr, dtype = bool), k = 1)).stack().sor
 pairs.columns = ["feature 1", "feature 2", "spearman"]
 print("\nMost correlated feature pairs (|Spearman| > 0.8):")
 print(pairs[pairs["spearman"] > 0.8].round(2).to_string(index = False))
-print("-> These pairs carry almost the same information. Ridge handles it (it shares the weight),")
-print("   but for the white-box explanation and feature selection we should keep only one of each pair.")
+# INTERPRETATION!!!
+print("--> The identified pairs of features carry almost the same information. Ridge handles it (it shares the weight),")
+print("    but on other usages we should keep only one of each pair.")
+nl()
 
 
-title("4. Inconsistent data (rules)")
+section("4. Inconsistent data (rules)")
 # Each rule is a query that returns the rows breaking it, so they can also be counted by table and scope (section 8)
 broken = [("Teams: W > G", "Teams", sql("SELECT * FROM Teams WHERE W > G")), ("Teams: GF or GA < 0", "Teams", sql("SELECT * FROM Teams WHERE GF < 0 OR GA < 0")), ("Teams: power play goals > power play chances", "Teams", sql("SELECT * FROM Teams WHERE PPG > PPC")), ("Teams: penalty kill goals against > times short-handed", "Teams", sql("SELECT * FROM Teams WHERE PKG > PKC")), ("Scoring: player games > team games", "Scoring", sql("SELECT s.*, t.G AS team_G FROM Scoring s JOIN Teams t ON t.year = s.year AND t.tmID = s.tmID WHERE s.GP > t.G")), ("Scoring: player younger than 16 or older than 50", "Scoring", sql("SELECT s.*, m.birthYear FROM Scoring s JOIN Master m ON m.playerID = s.playerID WHERE s.year - m.birthYear < 16 OR s.year - m.birthYear > 50")), ("Goalies: goals against > shots against", "Goalies", sql("SELECT * FROM Goalies WHERE SA > 0 AND GA > SA")), ("Master: height outside 60-84 inches", "Master", sql("SELECT * FROM Master WHERE playerID IS NOT NULL AND (height < 60 OR height > 84)")), ("Master: weight outside 120-300 pounds", "Master", sql("SELECT * FROM Master WHERE playerID IS NOT NULL AND (weight < 120 OR weight > 300)")), ("Coaches: w + l + t > g", "Coaches", sql("SELECT * FROM Coaches WHERE COALESCE(w, 0) + COALESCE(l, 0) + COALESCE(t, 0) > g")), ("TeamsPost: playoff wins > playoff games", "TeamsPost", sql("SELECT * FROM TeamsPost WHERE W > G"))]
 rules = pd.DataFrame([(rule, len(rows)) for rule, _, rows in broken], columns = ["rule", "rows breaking it"])
 print(rules.to_string(index = False))
 rules.to_csv(OUT / "inconsistency_rules.csv", index = False)
-print("-> Rows that break a rule are candidates for treatment as missing data, whose relevancy is to be evaluated for each of the tasks.")
+print("--> Rows that break a rule are candidates for treatment as missing data, whose relevancy is to be evaluated for each of the tasks.") # HANDLED LATER!
 
-# Players who change team during a season (a trade, or a move to another league) have one row per team (stint): games add up across teams
+# Players who change team during a season (a trade, or a move to another league) have one row per team (stint) --> games add up across teams!
 traded = sql("SELECT AVG(CASE WHEN teams > 1 THEN 1.0 ELSE 0 END) AS share FROM (SELECT COUNT(DISTINCT tmID) AS teams FROM Scoring GROUP BY playerID, year)")["share"][0]
 print(f"Player-seasons with more than one team: {traded:.1%}")
+nl()
 
 # Validity of every used table (by scope), identifying rows breaking one of the rules above
 for scope in SCOPES:
@@ -277,7 +288,7 @@ for scope in SCOPES:
         dq[scope, name]["rule rows"] = sum(len(scoped(name, scope, rows)) for _, table, rows in broken if table == name)
 
 
-title("5. Noisy data")
+section("5. Noisy data")
 
 nhl = teams[(teams["lgID"] == "NHL") & teams["Pts"].notna()]
 spread = nhl.groupby("year").agg(games = ("G", "median"), spread = ("pts_pct", "std"))
@@ -293,12 +304,13 @@ plt.title("Spread of points % vs length of the season (colour = season), NHL-onl
 # FIG 06: noise points vs games (correlation)
 save("06_noise_points_vs_games")
 print(f"Correlation games vs spread: {spread['games'].corr(spread['spread']):.2f}")
-print("-> Short old seasons have a bigger spread (fewer games = noisier standings), but 1994")
-print("   (48 games) is close to the modern seasons. The league also became more balanced over time.")
-print("   Points % from different eras are not directly comparable, which is a further indication towards the use of recent windows.")
+# INTERPRETATION!!!
+print("--> Short, old seasons have a bigger spread (fewer games = noisier standings), but 1994 (48 games) is closer to the modern seasons. The league also became more balanced over time.")
+print("    Points % from different eras are therefore not directly comparable, which is a further indication towards the use of recent windows.")
+nl()
 
 
-title("6. Outliers")
+section("6. Outliers")
 
 stats = ["pts_pct", "gf_pg", "ga_pg", "pim_pg"]
 labels = {"pts_pct": "points %", "gf_pg": "goals for per game", "ga_pg": "goals against per game", "pim_pg": "penalty minutes per game"}
@@ -306,7 +318,7 @@ labels = {"pts_pct": "points %", "gf_pg": "goals for per game", "ga_pg": "goals 
 # Box plots per decade to see if the "normal" range changes with the era
 fig, axes = plt.subplots(2, 2, figsize = (15, 9))
 for ax, s in zip(axes.flat, stats):
-    sns.boxplot(data = teams, x = "decade", y = s, ax = ax, color = "#8C8C8C", fliersize = 3)
+    sns.boxplot(data = teams, x = "decade", y = s, ax = ax, color = "#3E6EB5", fliersize = 3)
     ax.set(title = labels[s], xlabel = "", ylabel = "")
     ax.tick_params(axis = "x", rotation = 45)
 fig.suptitle("Team stats per decade (dots = outliers of the boxplot, 1.5 IQR)")
@@ -333,27 +345,32 @@ for s in stats:
         rows.append({"stat": labels[s], "rule": name, "global": int(rule(x).sum()), "within season": int(within.sum())})
 flags = pd.DataFrame(rows)
 print(flags.pivot(index = "stat", columns = "rule", values = ["global", "within season"]).to_string())
-print("-> Globally, many outliers are just a different era (e.g., very high penalty minutes in the late 1980s).")
-print("   Within each season the rules flag the teams that are really unusual for their time.")
+# INTERPRETATION!!!
+print("--> Globally, many outliers are just a different era (e.g., very high penalty minutes in the late 1980s).")
+print("    Within each season, the rules flag the teams that are really unusual for their time.")
+nl()
 
 teams["pim_robust_z"] = teams.groupby(["year", "lgID"])["pim_pg"].transform(lambda v: 0.6745 * (v - v.median()) / (v - v.median()).abs().median())
 plt.figure(figsize = (11, 5))
 ok = teams["pim_robust_z"].abs() <= 3.5
 plt.scatter(teams.loc[ok, "year"], teams.loc[ok, "pim_pg"], s = 8, color = "#8C8C8C", label = "normal for its season")
-plt.scatter(teams.loc[~ok, "year"], teams.loc[~ok, "pim_pg"], s = 25, color = "#C44E52", label = "outlier inside its season (|robust z| > 3.5)")
+plt.scatter(teams.loc[~ok, "year"], teams.loc[~ok, "pim_pg"], s = 25, color = "#C44E52", label = "outlier within its season (|robust z| > 3.5)")
 plt.ylabel("penalty minutes per game")
 plt.title("Contextual outliers in penalty minutes compared with the same season")
 plt.legend()
 # FIG 08: contectual outliers in penalty minutes compared with the same season
 save("08_contextual_outliers_pim")
-print("\nMost unusual team-seasons in penalty minutes (inside their season):")
+print("\nMost unusual team-seasons in penalty minutes (within their season):")
 print(teams.loc[teams["pim_robust_z"].abs().sort_values(ascending = False).index[:8], ["year", "lgID", "name", "G", "pim_pg", "pim_robust_z"]].round(2).to_string(index = False))
+nl()
 
 # Very short seasons: a team with a few games is not comparable with the others
 short = teams[teams["G"] < 0.5 * teams.groupby(["year", "lgID"])["G"].transform("median")]
 print("\nTeams that played less than half of the usual games of their league-season:")
 print(short[["year", "lgID", "name", "G"]].to_string(index = False))
-print("-> Candidates to drop from training, as they are not comparable with full seasons (e.g. national teams in the 1978 WHA).")
+# INTERPRETATION!!!
+print("--> These are all candidates to drop from training, as they are not comparable with regularly full seasons.")
+nl()
 
 # Multivariate outliers: isolation forest on the 4 stats, standardized inside each league-season
 z = teams.dropna(subset = stats).copy()
@@ -375,6 +392,7 @@ plt.legend()
 save("09_isolation_forest")
 print("\nTeam-seasons the isolation forest finds most unusual:")
 print(z.nlargest(8, "anomaly_score")[["year", "lgID", "name", "G"] + stats].round(2).to_string(index = False))
+nl()
 
 # Players: height and weight together
 plt.figure(figsize = (8, 6))
@@ -385,7 +403,8 @@ plt.ylabel("weight (pounds)")
 plt.title("Players' height vs weight")
 # FIG 10: Players' height vs weight
 save("10_height_weight")
-print(f"\nHeight vs weight correlation: {players['height'].corr(players['weight']):.2f}" " -> strongly related, but they are missing together (2c).")
+print(f"\nHeight vs weight correlation: {players['height'].corr(players['weight']):.2f}")
+nl()
 
 # Accuracy of every used table (by scope), = share of measurement cells (numbers that are not codes or dates) far from the others of the same league-season (robust z > 3.5)
 for scope in SCOPES:
@@ -401,7 +420,7 @@ for scope in SCOPES:
     dq[scope, "Teams"]["short seasons"] = len(scoped("Teams", scope, short))
 
 
-title("7. Targets over time")
+section("7. Targets over time")
 # To see if early data is similar to later data (can we train on older seasons?)
 over_time = sql('SELECT year, COUNT(team_id) AS teams, (SUM("points_%" * "points_%") - SUM("points_%") * SUM("points_%") / COUNT("points_%")) / (COUNT("points_%") - 1) AS points_pct_spread, AVG(coach_changed_in_season) AS coach_change_rate, AVG(penalty_minutes_per_game) AS penalty_minutes_per_game FROM team_seasons WHERE "points_%" IS NOT NULL AND league = \'NHL\' GROUP BY year ORDER BY year').set_index("year")
 over_time["points_pct_spread"] = np.sqrt(over_time["points_pct_spread"])
@@ -417,8 +436,10 @@ fig.suptitle("NHL targets over time")
 # FIG 11: targets over time
 save("11_targets_over_time")
 print(over_time.loc[over_time.index >= 1990].round(3).to_string())
-print("-> The targets drift (penalty minutes go down, the number of teams goes up), so the data is")
-print("   not stationary; as such, older seasons may not represent the 2010-2013 landscape well enough, which suggests training on recent seasons.")
+# INTERPRETATION!!!
+print("--> The targets drift (penalty minutes generally go down, the number of teams goes up), so the data is")
+print("    not stationary; as such, older seasons may not represent the 2010 to 2013 landscape well enough (the testing data sope), which (again) suggests training on recent seasons.")
+nl()
 
 # Timeliness of every used table (by scope) = seasons covered and seasons missing within that time span
 for scope in SCOPES:
@@ -461,4 +482,4 @@ for scope in SCOPES:
     summaries.append(table)
 pd.concat(summaries).to_csv(OUT / "data_quality_dimensions.csv", index = False)
 
-print(f"\nAll plots saved in {cd.rel(OUT)}/")
+print(f"\nAll plots and tables saved in {cd.rel(OUT)}/.")

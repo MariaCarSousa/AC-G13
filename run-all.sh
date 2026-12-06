@@ -18,7 +18,7 @@ python -m src.prep.select_features
 
 # Part III: evaluating each selected model, and predicting the results upon provided test data
 python -m src.predictions.results.eval_final_models
-python -m src.predictions.predict_a
+python -m src.predictions.predict_a DCA
 python -m src.predictions.predict_b
 python -m src.predictions.predict_c
 python -m src.predictions.results.explain_final_models

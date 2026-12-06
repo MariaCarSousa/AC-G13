@@ -1,26 +1,26 @@
-MAX_WIDTH = 100
 TITLE_CHAR = "*"
-SECTION_CHAR = "-"
-SEPARATOR_CHAR = "_"
+SECTION_CHAR = "+"
+SEPARATOR_CHAR = "="
 
-
-def title(words):
-    half = (MAX_WIDTH - len(words)) // 2
-    title = TITLE_CHAR * half + " " + words + " " + TITLE_CHAR * half
-    print(title)
-    return title
-
-def section(words):
-    half = (MAX_WIDTH - len(words) - 15) // 2
-    title = SECTION_CHAR * half + " " + words + " " + TITLE_CHAR * half
-    print(title)
-    return title
-
-def separator():
-    sep = SEPARATOR_CHAR * MAX_WIDTH
-    print(sep)
-    return sep
 
 def nl():
-    print("\n")
+    print("")
     return
+
+def title(words):
+    separator_length = len(words) + 8
+    t = 3 * TITLE_CHAR + " " + words + " " + TITLE_CHAR * 3
+    separator = separator_length * SEPARATOR_CHAR
+    print(separator)
+    print(t.upper())
+    print(separator)
+    nl()
+    return t
+
+def section(words):
+    separator_length = len(words) + 10
+    s = 3 * SECTION_CHAR + " " + words + " " + SECTION_CHAR * 3
+    separator = separator_length * SEPARATOR_CHAR
+    print(s)
+    print(separator)
+    return s

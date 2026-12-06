@@ -27,6 +27,8 @@ known = cd.valid_target_seasons(df, TARGET)
 CANDIDATES = [c for c in df.columns if c.startswith(("last_", "players_", "goalies_", "coach_")) and c != "coach_id" and not c.startswith("coach_changed")]
 FEATURES = CANDIDATES
 OUT = cd.out_dir("prediction_a")
+# Ranking levels: D = per division (the group the data allows, aka division, else conference, else league), C = per conference, A = all teams of the league (no split)
+LEVELS = {"D": ("given", "division", ""), "C": ("conference", "conference", "_by_conference"), "A": ("all teams", "all teams", "_all_teams")}
 
 
 def training_seasons(year, window):
@@ -73,7 +75,11 @@ def predict_final(year):
     return test, ridge, baseline, (alpha, window)
 
 if __name__ == "__main__":
-    year = int(sys.argv[1]) if len(sys.argv) > 1 else cd.test_season(df, TARGET)
+    args = sys.argv[1:]
+    year = next((int(a) for a in args if a.isdigit()), None) or cd.test_season(df, TARGET)
+    levels = next((a.upper() for a in args if not a.isdigit()), "D")
+    if any(letter not in LEVELS for letter in levels):
+        sys.exit(f"Unknown ranking level '{levels}': use D (per division), C (per conference), A (all teams, no split) or a combination such as DCA.")
     if year not in df["year"].values or len([y for y in known if y < year]) < max(WINDOWS) + cm.INNER_SEASONS:
         sys.exit(f"Season {year} can't be predicted: it must be in the data (up to {df['year'].max()}) and have enough seasons with results before it.")
     title(f"Task (a): ranking of season {year}")
@@ -98,25 +104,30 @@ if __name__ == "__main__":
     plt.title(f"Task (a): MAE per inner season and training window (alpha {alpha})")
     cp.save_fig(OUT / f"setting_choice_{year}.png")
 
+        # ---------- the prediction ----------
     test, ridge, baseline = predict(year, window, alpha)
     has_results = test[TARGET].notna().all()
-    final = pd.DataFrame({"ranking_group": groups(test, "given"), "team": test["team"], "predicted_points_%": ridge.round(3), "predicted_rank_0_to_1": predicted_rank(test, "given", ridge).round(3)})
-    final["predicted_rank"] = final.groupby("ranking_group")["predicted_rank_0_to_1"].rank(method = "first").astype(int)
-    if has_results:
-        final["real_rank"] = real_rank(test, "given").groupby(final["ranking_group"]).rank(method = "first").astype(int)
-    final = final.sort_values(["ranking_group", "predicted_rank"])
-    cols = ["ranking_group", "predicted_rank"] + (["real_rank"] if has_results else []) + ["team", "predicted_points_%", "predicted_rank_0_to_1"]
-    final = final[cols]
-    final.to_csv(OUT / f"prediction_{year}.csv", index = False)
-
     train_years = training_seasons(year, window)["year"]
     section(f"Season {year}: {BLEND} x Ridge (alpha {alpha}, last {window} seasons, {train_years.min()}-{train_years.max()}) + {1 - BLEND} x last season")
-    for group, rows in final.groupby("ranking_group"):
-        print(f"\n{group}")
-        print(rows.drop(columns = "ranking_group").to_string(index = False))
-    print(f"\nSaved {cd.rel(OUT / f'prediction_{year}.csv')}")
+    for letter in dict.fromkeys(levels):  # each level once, in the order asked
+        level, name, suffix = LEVELS[letter]
+        final = pd.DataFrame({"ranking_group": groups(test, level), "team": test["team"], "predicted_points_%": ridge.round(3), "predicted_rank_0_to_1": predicted_rank(test, level, ridge).round(3)})
+        final["predicted_rank"] = final.groupby("ranking_group")["predicted_rank_0_to_1"].rank(method = "first").astype(int)
+        if has_results:
+            final["real_rank"] = real_rank(test, level).groupby(final["ranking_group"]).rank(method = "first").astype(int)
+        final = final.sort_values(["ranking_group", "predicted_rank"])
+        cols = ["ranking_group", "predicted_rank"] + (["real_rank"] if has_results else []) + ["team", "predicted_points_%", "predicted_rank_0_to_1"]
+        final = final[cols]
+        out_file = OUT / f"prediction_{year}{suffix}.csv"
+        final.to_csv(out_file, index = False)
+        print(f"\nRanking: {name}")
+        for group, rows in final.groupby("ranking_group"):
+            print(f"\n{group}")
+            print(rows.drop(columns = "ranking_group").to_string(index = False))
+        print(f"\nSaved {cd.rel(out_file)}")
+        if has_results:
+            print(f"Rank error (0 to 1, {name}): Ridge {rank_error(test, ridge, level):.3f} | baseline {rank_error(test, baseline, level):.3f}")
 
     if has_results:
         section("Errors in this season")
-        print(f"Rank error (0 to 1): Ridge {rank_error(test, ridge):.3f} | baseline {rank_error(test, baseline):.3f}")
         print(f"MAE (standings points per team): Ridge {mae(test, ridge):.1f} | baseline {mae(test, baseline):.1f}")

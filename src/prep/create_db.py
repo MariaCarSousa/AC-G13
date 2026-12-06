@@ -5,7 +5,7 @@ import sys
 import pandas as pd
 
 from utils import common_data_funcs as cd
-from utils.separators import section, title
+from utils.separators import section, title, nl
 
 TEST_TABLES = ["Teams", "Coaches", "Scoring", "Goalies", "Master"]
 INDEXES = ["CREATE INDEX IF NOT EXISTS idx_teams ON Teams (year, tmID)", "CREATE INDEX IF NOT EXISTS idx_coaches ON Coaches (coachID, year)", "CREATE INDEX IF NOT EXISTS idx_scoring ON Scoring (year, tmID)", "CREATE INDEX IF NOT EXISTS idx_goalies ON Goalies (year, tmID)", "CREATE INDEX IF NOT EXISTS idx_scoring_player ON Scoring (playerID, year)", "CREATE INDEX IF NOT EXISTS idx_awards_player ON AwardsPlayers (playerID, year)"]
@@ -32,7 +32,7 @@ def add_test_rows(table, old, new):
     return pd.concat([old, new.reindex(columns = old.columns, fill_value = "")], ignore_index = True)
 
 
-title("Databases")
+title("PROVIDED DATABASES")
 cd.out_dir("database")
 for db in [cd.DB_TRAINING, cd.DB_ALL]:
     if db.exists():
@@ -48,17 +48,19 @@ for index in INDEXES:
     conn.execute(index)
 conn.commit()
 conn.close()
-print(f"Saved {cd.rel(cd.DB_TRAINING)}")
+print(f"Saved training database file to {cd.rel(cd.DB_TRAINING)}.")
+nl()
 
 section("Test season")
 test_files = [t for t in TEST_TABLES if (cd.TESTING_DATA / f"{t}.csv").exists()]
 if not test_files:
     shutil.copy(cd.DB_TRAINING, cd.DB_ALL)
-    print(f"  no files in {cd.rel(cd.TESTING_DATA)}: {cd.DB_ALL.name} = training data only (build_analysis_tables.py adds placeholder seasons so the scripts can run)")
+    nl()
+    print(f"  No files in {cd.rel(cd.TESTING_DATA)}: {cd.DB_ALL.name} = training data only (build_analysis_tables.py adds placeholder seasons so the scripts can run)")
 else:
     missing = sorted(set(TEST_TABLES) - set(test_files))
     if missing:
-        sys.exit(f"Test season incomplete: {missing} missing in {cd.rel(cd.TESTING_DATA)}")
+        sys.exit(f"  Test season incomplete: {missing} missing in {cd.rel(cd.TESTING_DATA)}.")
     shutil.copy(cd.DB_TRAINING, cd.DB_ALL)
     conn = sqlite3.connect(cd.DB_ALL)
     for table in TEST_TABLES:
@@ -69,5 +71,6 @@ else:
     conn.commit()
     conn.close()
     seasons = cd.run_sql_query("SELECT DISTINCT year FROM Teams WHERE Pts IS NULL", db = cd.DB_ALL)["year"].tolist()
-    print(f"  test season(s) without results: {seasons}")
-print(f"Saved {cd.rel(cd.DB_ALL)}")
+    print(f"  Test season(s) without results: {seasons}.")
+print(f"Saved testing database file to {cd.rel(cd.DB_ALL)}.")
+nl()

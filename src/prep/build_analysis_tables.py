@@ -3,7 +3,9 @@ import sqlite3
 import pandas as pd
 
 from utils import common_data_funcs as cd
-from utils.separators import section, title
+from utils.separators import section, title, nl
+
+title("Building initial analysis tables")
 
 conn = sqlite3.connect(cd.DB_ALL)
 # Before test data are added (and so that every script can run), the 4 seasons after the last one are added as placeholders, with copies of that season's teams w/ empty results
@@ -12,7 +14,7 @@ LAST_YEAR = conn.execute("SELECT MAX(year) FROM Teams").fetchone()[0]
 HAS_TEST_SEASON = conn.execute("SELECT COUNT(*) FROM Teams WHERE year = ? AND Pts IS NULL", (LAST_YEAR,)).fetchone()[0] > 0
 NEXT_YEARS = [] if HAS_TEST_SEASON else range(LAST_YEAR + 1, LAST_YEAR + 5)
 
-title("Part A. team_seasons.csv: one row per team and season")
+section("1. team_seasons.csv: one row per team and season pair")
 copies = "\nUNION ALL\n".join(f"""
 SELECT {y}, lgID, tmID, franchID, confID, divID, name, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL
 FROM Teams
@@ -249,7 +251,7 @@ SELECT
 
     -- Players of this season with their stats from the season before
     avg_age, avg_height, avg_weight, last_season_pts, top3_pts_pg, n_20_goal_players,
-    player_awards, players_pim_pg, goalie_save_pct, goalie_gaa, returning_pts_share,  -- returning_pts_share: NEW (roster continuity, section 2b)
+    player_awards, players_pim_pg, goalie_save_pct, goalie_gaa, returning_pts_share,
 
     -- Coach at the start of the season (career stats only from seasons before)
     first_coach AS coach,
@@ -302,13 +304,17 @@ conn.close()
 
 cd.PREPARED.mkdir(parents = True, exist_ok = True)
 df.to_csv(cd.PREPARED / "team_seasons_raw.csv", index = False)
-print(f"Saved {cd.rel(cd.PREPARED / 'team_seasons_raw.csv')}: {df.shape[0]} rows, {df.shape[1]} columns")
-print("Seasons:", df["year"].min(), "to", df["year"].max(), "| seasons without results:", [int(y) for y in sorted(df.loc[df["points_%"].isna(), "year"].unique())])
-section("Missing values per column")
+
+print(f"Saved table to file {cd.rel(cd.PREPARED / 'team_seasons_raw.csv')}.")
+print(f"Table includes {df.shape[0]} rows and {df.shape[1]} columns.")
+print("Seasons:", df["year"].min(), "to", df["year"].max(), "| Seasons without results:", [int(y) for y in sorted(df.loc[df["points_%"].isna(), "year"].unique())])
+nl()
+print("Missing values per column:")
 print(df.isna().sum()[df.isna().sum() > 0])
+nl()
 
 
-title("Part B. player_seasons.csv: one row per player and season")
+section("2. player_seasons.csv: one row per player and season pair")
 FIRST_YEAR = 1985  # Rows start from 1985 because the development season 1995 can then be trained on the 9 seasons before it
 
 conn = sqlite3.connect(cd.DB_ALL)
@@ -439,9 +445,11 @@ df["is_winger"] = df["position"].isin(["L", "R"]).astype(int)
 df["no_nhl_history"] = (df["career_seasons"] == 0).astype(int)
 df.to_csv(cd.PREPARED / "player_seasons.csv", index = False)
 
-print(f"Saved {cd.rel(cd.PREPARED / 'player_seasons.csv')}: {len(df)} player-seasons, {df.shape[1]} columns, seasons {df['year'].min()}-{df['year'].max()}")
+print(f"Saved table to file {cd.rel(cd.PREPARED / 'player_seasons.csv')}.")
+print(f"Table includes {len(df)} player-seasons, {df.shape[1]} columns, seasons {df['year'].min()} to {df['year'].max()}.")
 print("Players per season (last 6):", df.groupby("year").size().tail(6).to_dict())
 no_results = df.groupby("year")["pim"].apply(lambda s: s.isna().all())
 print("Seasons without results (target empty for every player):", list(no_results[no_results].index))
 played = df["pim"].notna() | no_results.reindex(df["year"]).values
-print(f"Rows without regular-season stats in seasons with results (playoffs only; not used): {(~played).sum()}")
+print(f"Rows without regular-season stats in seasons with results: {(~played).sum()}")
+nl()
