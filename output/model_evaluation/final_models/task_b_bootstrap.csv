@@ -1,0 +1,2 @@
+measure,difference,low_95,high_95,share_of_resamples_model_better
+F1 - random k teams,0.116,-0.0249,0.2645,0.94

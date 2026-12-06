@@ -1,0 +1,6 @@
+test_season,min_samples_leaf,window,rank_error,rank_error_baseline,rank_error_random_order,mae,mae_baseline,spearman,spearman_baseline,seconds_choose_fit_predict,better_than_baseline
+2005,1,9,0.223,0.2322,0.3443,12.0817,12.7264,0.4875,0.457,0.3464,True
+2006,1,5,0.2138,0.2046,0.345,10.2935,11.2504,0.582,0.5585,0.2682,True
+2007,1,5,0.2253,0.2391,0.3472,8.2183,11.2832,0.5507,0.4845,0.3087,True
+2008,1,5,0.2391,0.2184,0.3413,9.1779,8.6537,0.472,0.5544,0.2274,False
+2009,1,5,0.2184,0.2414,0.3432,9.0245,11.2176,0.5042,0.4741,0.24,True

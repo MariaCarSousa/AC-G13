@@ -1,0 +1,31 @@
+ranking_group,predicted_rank,team,predicted_points_%,predicted_rank_0_to_1
+NHL (all teams),1,Washington Capitals,0.68,0.0
+NHL (all teams),2,San Jose Sharks,0.655,0.034
+NHL (all teams),3,Chicago Blackhawks,0.629,0.069
+NHL (all teams),4,Vancouver Canucks,0.614,0.103
+NHL (all teams),5,Detroit Red Wings,0.614,0.138
+NHL (all teams),6,New Jersey Devils,0.606,0.172
+NHL (all teams),7,Los Angeles Kings,0.605,0.207
+NHL (all teams),8,Phoenix Coyotes,0.604,0.241
+NHL (all teams),9,Pittsburgh Penguins,0.593,0.276
+NHL (all teams),10,Colorado Avalanche,0.586,0.31
+NHL (all teams),11,Buffalo Sabres,0.584,0.345
+NHL (all teams),12,Nashville Predators,0.58,0.379
+NHL (all teams),13,Boston Bruins,0.573,0.414
+NHL (all teams),14,Calgary Flames,0.565,0.448
+NHL (all teams),15,Philadelphia Flyers,0.563,0.483
+NHL (all teams),16,Ottawa Senators,0.561,0.517
+NHL (all teams),17,New York Rangers,0.559,0.552
+NHL (all teams),18,Montreal Canadiens,0.557,0.586
+NHL (all teams),19,Anaheim Ducks,0.552,0.621
+NHL (all teams),20,St. Louis Blues,0.548,0.655
+NHL (all teams),21,Carolina Hurricanes,0.533,0.69
+NHL (all teams),22,Minnesota Wild,0.53,0.724
+NHL (all teams),23,Dallas Stars,0.528,0.759
+NHL (all teams),24,Florida Panthers,0.518,0.793
+NHL (all teams),25,Atlanta Thrashers,0.516,0.828
+NHL (all teams),26,New York Islanders,0.515,0.862
+NHL (all teams),27,Tampa Bay Lightning,0.508,0.897
+NHL (all teams),28,Columbus Blue Jackets,0.508,0.931
+NHL (all teams),29,Toronto Maple Leafs,0.506,0.966
+NHL (all teams),30,Edmonton Oilers,0.463,1.0

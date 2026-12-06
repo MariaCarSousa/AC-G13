@@ -1,0 +1,3 @@
+,mae,mae_std,training_mae,rank_error,spearman,seasons_better_than_baseline,fit_ms,predict_ms
+all training rows,10.0619,0.8819,3.8309,0.2521,0.4827,6.0,139.0197,35.356
+5% outliers removed,10.1725,0.7503,3.7343,0.2465,0.4904,6.0,134.6048,36.4109

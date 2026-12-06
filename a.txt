@@ -1,0 +1,124 @@
+===============================
+*** TASK A MODEL COMPARISON ***
+===============================
+
++++ 1. Algorithms: each one with 4 values of its main hyper-parameter (Ridge 5), with fit and predict times, development seasons 1995-2003 +++
+================================================================================================================================================
+9 seasons; MAE in standings points per team and rank error (0 to 1), lower is better; Spearman, higher is better
+                                          parameter  value     mae  mae_std  mae_with_git_setting  training_mae  rank_error  spearman  seasons_better_than_baseline   fit_ms  predict_ms
+algorithm                                                                                                                                                                               
+Random forest                      min_samples_leaf   20.0  10.128    0.996                10.859         9.086       0.245     0.523                           6.0  129.350      37.493
+Ridge                                         alpha  100.0  10.377    1.037                11.291         9.083       0.247     0.518                           6.0    2.683       1.003
+kNN                                               k   15.0  10.619    0.735                10.619         9.890       0.243     0.511                           6.0    2.710       1.448
+Gradient boosting                      n_estimators   50.0  10.848    2.337                11.210         8.226       0.238     0.535                           6.0   32.723       1.404
+Decision tree                             max_depth    2.0  12.961    6.377                14.165         9.911       0.237     0.412                           5.0    2.509       0.922
+Baseline (last season's points %)               NaN    NaN  11.038    1.384                   NaN           NaN       0.258     0.481                           NaN      NaN         NaN
+--> Lowest MAE: Random forest (min_samples_leaf 20, 10.13 points per team); the gap to Ridge (0.25) is smaller than the variation between seasons (mae_std 1.00).
+  Saved output/model_evaluation/compare_a/algorithms.png
+
++++ 2. Algorithm behavior: training vs validation MAE for each value of the hyper-parameter +++
+=================================================================================================
+        algorithm        parameter  value  training_mae  validation_mae
+            Ridge            alpha    0.1         8.623          11.351
+            Ridge            alpha    1.0         8.624          11.291
+            Ridge            alpha   10.0         8.665          11.001
+            Ridge            alpha  100.0         9.083          10.377
+            Ridge            alpha 1000.0        10.132          10.691
+              kNN                k    5.0         9.041          10.992
+              kNN                k   15.0         9.890          10.619
+              kNN                k   30.0        10.310          10.749
+              kNN                k   60.0        10.676          11.410
+    Decision tree        max_depth    2.0         9.911          12.961
+    Decision tree        max_depth    4.0         7.776          14.165
+    Decision tree        max_depth    6.0         5.158          15.142
+    Decision tree        max_depth   10.0         1.019          16.297
+    Random forest min_samples_leaf    1.0         3.920          10.837
+    Random forest min_samples_leaf    5.0         6.115          10.859
+    Random forest min_samples_leaf   20.0         9.086          10.128
+    Random forest min_samples_leaf   50.0        10.566          10.732
+Gradient boosting     n_estimators   50.0         8.226          10.848
+Gradient boosting     n_estimators  100.0         7.076          10.914
+Gradient boosting     n_estimators  200.0         5.604          11.210
+Gradient boosting     n_estimators  400.0         3.686          11.662
+  Saved output/model_evaluation/compare_a/validation_curves.png
+--> Where the training error is much lower than the validation error, the model over-fits (deep trees, small leaves, small k, many iterations, small alpha); where both are high, it under-fits.
+
++++ 3. Missing values: error filling hidden values (in std of the feature) and effect on Random forest (min_samples_leaf 20) +++
+==================================================================================================================================
+           hidden_values_error_mean  hidden_values_error_std     mae  mae_std  rank_error  spearman  seasons_better_than_baseline
+median                        0.722                    0.024  10.128    0.996       0.245     0.523                           6.0
+knn                           0.572                    0.025  10.249    1.007       0.244     0.518                           6.0
+iterative                     0.492                    0.022  10.333    0.964       0.252     0.509                           5.0
+--> Lowest error on the hidden values: iterative; lowest MAE: median.
+
++++ 4. Outliers: remove the 5% most unusual training team-seasons (Isolation Forest) +++
+==========================================================================================
+                        mae  mae_std  rank_error  spearman  seasons_better_than_baseline
+all training rows    10.128    0.996       0.245     0.523                           6.0
+5% outliers removed  10.243    0.822       0.264     0.482                           6.0
+--> Removing the outliers does not lower the MAE (10.24 vs 10.13).
+
++++ 5. Combining Random forest with the baseline: prediction = w x model + (1 - w) x last season's points % +++
+=================================================================================================================
+                    mae  mae_std  rank_error  spearman  seasons_better_than_baseline
+weight_of_model                                                                     
+0.00             11.038    1.384       0.258     0.481                           0.0
+0.25             10.379    1.110       0.251     0.492                           9.0
+0.50             10.027    0.819       0.254     0.492                           8.0
+0.75              9.945    0.782       0.255     0.496                           8.0
+1.00             10.128    0.996       0.245     0.523                           6.0
+--> Lowest MAE with weight 0.75 on the model (9.95 vs 10.13 for the model alone).
+
++++ 6. The treatments that lowered the MAE, together +++
+==========================================================
+                                                      mae  mae_std  rank_error  spearman  seasons_better_than_baseline
+Random forest, median, all rows, model alone       10.128    0.996       0.245     0.523                           6.0
+Random forest, median, outliers kept, weight 0.75   9.945    0.782       0.255     0.496                           8.0
+--> Together the treatments lower the MAE (9.95 vs 10.13); predict_a.py should use them only if they do.
+
++++ 7. Each era on its own: each algorithm at its best value, seasons 1918-2003 +++
+=====================================================================================
+all seasons (1918-2003), 86 seasons:
+                                      mae  rank_error  spearman  seasons_better_than_baseline
+algorithm                                                                                    
+Ridge                               9.374       0.251     0.490                            58
+Gradient boosting                   9.483       0.256     0.484                            57
+kNN                                 9.719       0.268     0.453                            48
+Baseline (last season's points %)  10.029       0.260     0.479                             0
+Random forest                      10.412       0.258     0.438                            45
+Decision tree                      10.598       0.255     0.422                            41
+
+1918-1966 (before the 1967 expansion), 49 seasons:
+                                     mae  rank_error  spearman  seasons_better_than_baseline
+algorithm                                                                                   
+Ridge                              8.344       0.258     0.455                            29
+Gradient boosting                  8.422       0.268     0.440                            28
+kNN                                8.552       0.276     0.437                            25
+Baseline (last season's points %)  8.714       0.262     0.468                             0
+Decision tree                      9.321       0.261     0.363                            24
+Random forest                      9.894       0.267     0.329                            20
+
+1967-1994, 28 seasons:
+                                      mae  rank_error  spearman  seasons_better_than_baseline
+algorithm                                                                                    
+Ridge                              10.855       0.240     0.544                            23
+Gradient boosting                  10.901       0.240     0.545                            23
+Random forest                      11.410       0.246     0.542                            19
+kNN                                11.473       0.262     0.462                            17
+Baseline (last season's points %)  12.006       0.258     0.499                             0
+Decision tree                      12.073       0.249     0.521                            12
+
+1995-2003 (development seasons), 9 seasons:
+                                      mae  rank_error  spearman  seasons_better_than_baseline
+algorithm                                                                                    
+Random forest                      10.128       0.245     0.523                             6
+Ridge                              10.377       0.247     0.518                             6
+kNN                                10.619       0.243     0.511                             6
+Gradient boosting                  10.848       0.238     0.535                             6
+Baseline (last season's points %)  11.038       0.258     0.481                             0
+Decision tree                      12.961       0.237     0.412                             5
+
+  Saved output/model_evaluation/compare_a/rank_error_per_season.png
+--> The league changed a lot between eras, so only the development seasons choose the model; the older eras show whether the ranking of the algorithms holds.
+Saved in output/model_evaluation/compare_a/
+

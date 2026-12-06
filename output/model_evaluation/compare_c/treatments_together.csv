@@ -1,0 +1,3 @@
+,mae,mae_std,training_mae,rmse,spearman,mae_flyers,seasons_better_than_baseline,fit_ms,predict_ms
+"Random forest, median, PIM as it is, all rows",19.4416,3.236,21.2073,28.8863,0.7521,19.4641,9.0,384.4617,82.2475
+"Random forest, iterative, PIM as it is, enforcers kept",19.2913,3.2467,21.0199,28.8842,0.7546,19.4688,9.0,4360.9779,125.758

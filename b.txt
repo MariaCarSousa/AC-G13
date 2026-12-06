@@ -1,0 +1,79 @@
+===============================
+*** TASK B MODEL COMPARISON ***
+===============================
+
++++ 1. Algorithms: each one with 4 values of its main hyper-parameter, with fit and predict times, development seasons 1995-2003 +++
+======================================================================================================================================
+9 seasons, 52 changes. AUC (0.5 = random) and average precision: means over the seasons; precision, recall and F1 of the top k teams: from the counts of all the seasons
+                                      parameter  value    auc  auc_std  auc_with_git_setting  training_auc  average_precision  precision  recall     f1  seasons_better_than_baseline   fit_ms  predict_ms
+algorithm                                                                                                                                                                                                 
+Logistic regression                           C    0.1  0.637    0.045                 0.637         0.847              0.334      0.293   0.231  0.258                           9.0    7.321       1.982
+Random forest                  min_samples_leaf   10.0  0.602    0.108                 0.602         0.967              0.359      0.293   0.231  0.258                           7.0  187.734      35.124
+kNN                                           k   60.0  0.574    0.134                 0.522         0.679              0.360      0.317   0.250  0.280                           6.0    3.111       1.773
+Gradient boosting                  n_estimators  200.0  0.557    0.051                 0.552         1.000              0.303      0.293   0.231  0.258                           8.0  141.318       1.452
+Decision tree                         max_depth    5.0  0.526    0.118                 0.481         0.947              0.264      0.268   0.212  0.237                           4.0    3.929       1.063
+Baseline (k random teams)                   NaN    NaN  0.500      NaN                   NaN           NaN                NaN      0.208   0.164  0.183                           NaN      NaN         NaN
+Baseline (every team changes)               NaN    NaN  0.500      NaN                   NaN           NaN                NaN      0.206   1.000  0.341                           NaN      NaN         NaN
+Baseline (no team changes)                  NaN    NaN  0.500      NaN                   NaN           NaN                NaN      0.000   0.000  0.000                           NaN      NaN         NaN
+--> Highest AUC: Logistic regression (C 0.1, AUC 0.637); the gap to Random forest (0.035) is smaller than the variation between seasons (auc_std 0.045). 'Every team changes' has a higher F1 than 5 of the 5 models: F1 rewards predicting a change for every team, so it does not choose the model.
+  Saved output/model_evaluation/compare_b/algorithms.png
+
++++ 2. Algorithm behavior: training vs validation AUC for each value of the hyper-parameter +++
+=================================================================================================
+          algorithm        parameter  value  training_auc  validation_auc
+Logistic regression                C   0.01         0.796           0.622
+Logistic regression                C   0.10         0.847           0.637
+Logistic regression                C   1.00         0.867           0.634
+Logistic regression                C  10.00         0.869           0.627
+                kNN                k   5.00         0.830           0.457
+                kNN                k  15.00         0.733           0.503
+                kNN                k  25.00         0.720           0.522
+                kNN                k  60.00         0.679           0.574
+      Decision tree        max_depth   2.00         0.772           0.521
+      Decision tree        max_depth   3.00         0.850           0.481
+      Decision tree        max_depth   5.00         0.947           0.526
+      Decision tree        max_depth   8.00         0.989           0.491
+      Random forest min_samples_leaf   1.00         1.000           0.547
+      Random forest min_samples_leaf   5.00         0.998           0.587
+      Random forest min_samples_leaf  10.00         0.967           0.602
+      Random forest min_samples_leaf  20.00         0.882           0.591
+  Gradient boosting     n_estimators  50.00         0.965           0.555
+  Gradient boosting     n_estimators 100.00         0.993           0.552
+  Gradient boosting     n_estimators 200.00         1.000           0.557
+  Gradient boosting     n_estimators 400.00         1.000           0.546
+  Saved output/model_evaluation/compare_b/validation_curves.png
+--> Where the training AUC is close to 1 and the validation AUC much lower, the model over-fits (deep trees, small leaves, small k, many iterations, large C); where both are low, it under-fits.
+
++++ 3. Missing values: error filling hidden values (in std of the feature) and effect on Logistic regression (C 0.1) +++
+==========================================================================================================================
+           hidden_values_error_mean  hidden_values_error_std    auc  auc_std  average_precision     f1  seasons_better_than_baseline
+median                        0.722                    0.024  0.637    0.045              0.334  0.258                           9.0
+knn                           0.572                    0.025  0.635    0.053              0.324  0.194                           9.0
+iterative                     0.492                    0.022  0.642    0.053              0.328  0.215                           9.0
+--> Lowest error on the hidden values: iterative; highest AUC: iterative.
+
++++ 4. Outliers: remove the 5% most unusual training team-seasons (Isolation Forest) +++
+==========================================================================================
+                       auc  auc_std  average_precision     f1  seasons_better_than_baseline
+all training rows    0.637    0.045              0.334  0.258                           9.0
+5% outliers removed  0.645    0.053              0.375  0.280                           9.0
+--> Removing the outliers raises the AUC (0.645 vs 0.637).
+
++++ 5. Imbalanced data: resampling only the training rows +++
+===============================================================
+                 auc  auc_std  average_precision     f1  seasons_better_than_baseline
+none           0.634    0.052              0.352  0.280                           9.0
+class weights  0.637    0.045              0.334  0.258                           9.0
+under          0.525    0.107              0.330  0.215                           4.0
+over           0.650    0.048              0.346  0.258                           9.0
+smote          0.625    0.049              0.335  0.215                           9.0
+--> Highest AUC: over (0.650 vs 0.637 with class weights).
+
++++ 6. The treatments that raised the AUC, together +++
+=========================================================
+                                                          auc  auc_std  average_precision     f1  seasons_better_than_baseline
+Logistic regression, class weights, median, all rows    0.637    0.045              0.334  0.258                           9.0
+Logistic regression, over, iterative, outliers removed  0.645    0.041              0.355  0.194                           9.0
+--> Together the treatments raise the AUC (0.645 vs 0.637); predict_b.py should use them only if they do.
+Saved in output/model_evaluation/compare_b/
+

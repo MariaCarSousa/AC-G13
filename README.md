@@ -1,11 +1,10 @@
 # AC-G13: Ice hockey data mining
 
-Predicting three things about each team of an ice hockey season, using only what is
-known before the season starts (data: hockey seasons 1909-2009, folder `csv_datas/`):
+Predicting, the day before an NHL season starts, three things about that season:
 
-- **(a)** the final ranking of the regular season (inside each division, conference, or league)
+- **(a)** the final regular-season ranking (per division, per conference and for the whole league)
 - **(b)** which teams will change coach during the season
-- **(c)** the penalty minutes of each team
+- **(c)** the regular-season penalty minutes (PIM) of each player, reported for the Philadelphia Flyers
 
 ## Setup
 
@@ -13,42 +12,62 @@ known before the season starts (data: hockey seasons 1909-2009, folder `csv_data
 pip install -r requirements.txt
 ```
 
-## Order to run the scripts
+If this command fails with an "externally-managed-environment" error (or if the `python` command is not found), use a virtual environment instead:
 
-Run everything from the project folder. Results go to `outputs/`.
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-| Step | Command | What it does |
+If `python3 -m venv` fails (could occur in Ubuntu or Debian), try again after running the following command:
+
+```
+sudo apt install python3-venv
+```
+Then, the project's scripts should be run with `python` while the virtual environment is active.
+
+## Data
+
+- `input/training_data/`: the 22 provided CSV files (seasons 1909-2009); never modified
+- `input/testing_data/`: the test season files (`Teams.csv`, `Coaches.csv`, `Scoring.csv`, `Goalies.csv`, `Master.csv`). Without them, task (c) cannot predict, because its players are only known from these files
+
+## Running everything
+
+From the project folder:
+
+```
+sh run-all.sh
+```
+
+All results (CSV files and plots) go to `output/`. To also keep the terminal output in a file:
+
+```
+sh run-all.sh 2>&1 | tee run.txt
+```
+
+## Running one step
+
+Each script runs as a module from the project folder, in this order:
+
+| Step | Command | Output |
 |---|---|---|
-| 1 | `python make_db.py` | puts all the CSV files in one SQLite database (`outputs/hockey.db`) |
-| 2 | `python prepare.py` | builds one row per team and season, with the targets and the features (`outputs/team_seasons.csv`) |
-| 3 | `python data_quality.py` | keys, missing values, redundancy, rules, noise, outliers (`outputs/data_quality/`) |
-| 4 | `python eda.py` | exploratory plots for the three tasks (`outputs/eda/`) |
-| 5 | `python task_a.py` | task (a): chooses the training window and alpha on 2005-2009 |
-| 6 | `python task_b.py` | task (b): chooses the training window and min_samples_leaf on 2005-2009 |
-| 7 | `python task_c.py` | task (c): chooses the training window and alpha on 2005-2009 |
-| 8 | `python feature_selection.py` | filter and forward selection (takes about 15 minutes) (`outputs/feature_selection/`) |
-| 9 | `python explain_models.py` | model coefficients, importances, small trees and overfitting check (`outputs/explain/`) |
+| 1 | `python -m src.prep.create_db` | `output/database/`: the training database and the one with the test season |
+| 2 | `python -m src.prep.build_analysis_tables` | `output/data_preparation/`: one row per team and season (tasks A, B) and per player and season (task c) |
+| 3 | `python -m src.prep.eval_data_quality` | `output/data_quality/` |
+| 4 | `python -m src.prep.eda` | `output/data_exploration/` |
+| 5 | `python -m src.prep.clean_analysis_tables` | `output/data_preparation/team_seasons.csv` |
+| 6 | `python -m src.model_comparison.compare_a` (also `compare_b`, `compare_c`) | `output/model_evaluation/compare_x/`: algorithms and preparation choices, on the seasons 1995 to 2003 |
+| 7 | `python -m src.prep.select_features` | `output/data_preparation/feature_selection/` |
+| 8 | `python -m src.predictions.results.eval_final_models` | `output/model_evaluation/final_models/`: the final models on the test seasons 2005 to 2009 |
+| 9 | `python -m src.predictions.predict_a` (also `predict_b`, `predict_c`) | `output/prediction_x/`: the predictions for the test season |
+| 10 | `python -m src.predictions.results.explain_final_models` | `output/model_evaluation/explain/`: importances, odds ratios and small trees |
 
-Steps 3, 4, 8 and 9 are analysis only: the task scripts do not need them.
+Options:
 
-## Predicting a season
+- `predict_a` runs the three rankings by default; add `D`, `C` or `A` to run only per division, per conference or for all teams, and/or a season to predict another one (e.g. `python -m src.predictions.predict_a 2008 D`)
+- `predict_b` and `predict_c` also accept a season (e.g. `python -m src.predictions.predict_b 2008`)
+- `select_features` accepts the tasks to run (e.g. `python -m src.prep.select_features C`)
 
-Each task script predicts one season when it gets the year:
-
-```
-python task_a.py 2012
-python task_b.py 2012
-python task_c.py 2012
-```
-
-The models are trained only on the seasons that have results (2009 and before), on the
-window of seasons chosen in step 5-7. To predict a new season (e.g. 2010-2013), add its
-teams, players and coaches to the CSV files in `csv_datas/` and run steps 1 and 2 again.
-`prepare.py` also adds the 4 seasons after the last one in the data, with the NHL teams
-of that season, so the scripts can run before the new data arrives.
-
-## Files
-
-- `src/data.py`: loads the CSV files with the right column types
-- `TODO.md`: what is done and what is missing (from the teacher's feedback and the rubric)
-- `readme/`: project description, instructions and grading rubric
+## AI usage declaration
+Our group used generative AI models (Gemini, Claude) for assistance throughout the project, namely in brainstorming, debugging, help with SQL code, and in the creation of plots and tables.

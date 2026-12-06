@@ -1,0 +1,4 @@
+,hidden_values_error_mean,hidden_values_error_std,mae,mae_std,training_mae,rmse,spearman,mae_flyers,seasons_better_than_baseline,fit_ms,predict_ms
+median,0.6678,0.0064,19.4416,3.236,21.2073,28.8863,0.7521,19.4641,9.0,356.286,77.1024
+knn,0.4689,0.0039,19.493,3.2238,21.0896,28.9937,0.7479,19.588,9.0,2710.9622,364.9683
+iterative,0.4233,0.0033,19.2913,3.2467,21.0199,28.8842,0.7546,19.4688,9.0,4259.937,123.3193

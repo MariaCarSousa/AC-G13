@@ -1,0 +1,6 @@
+min_samples_leaf,training_seasons,mean,variance,seasons_better_than_baseline
+20,9,16.8142,4.3531,5
+20,7,16.7969,4.2508,5
+20,5,16.9192,4.1303,5
+20,3,17.0544,4.2418,5
+20,1,17.7116,4.097,5

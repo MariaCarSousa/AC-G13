@@ -1,0 +1,89 @@
+conditions,n_conditions,support,teams,confidence,lift
+coach: kept + team: bottom third last season + team: got worse last season,3,0.0695,28,0.3571,1.8938
+coach: kept + team: bottom third last season,2,0.1985,80,0.3125,1.6571
+coach: kept + coach: losing career (<45%) + team: bottom third last season,3,0.1514,61,0.3115,1.6516
+coach: losing career (<45%) + team: bottom third last season,2,0.1613,65,0.3077,1.6316
+coach: losing career (<45%) + team: bottom third last season + team: got worse last season,3,0.0645,26,0.3077,1.6316
+coach: losing career (<45%) + coach: new this season,2,0.0422,17,0.2941,1.5596
+coach: kept + coach: losing career (<45%) + team: got worse last season,3,0.0695,28,0.2857,1.515
+coach: average career + coach: kept + team: bottom third last season,3,0.0447,18,0.2778,1.473
+coach: losing career (<45%) + team: got worse last season,2,0.0893,36,0.2778,1.473
+coach: kept + coach: losing career (<45%) + team: middle third last season,3,0.0993,40,0.275,1.4582
+coach: losing career (<45%),1,0.3474,140,0.2714,1.4393
+coach: kept + coach: losing career (<45%),2,0.3052,123,0.2683,1.4227
+coach: kept + team: got worse last season,2,0.1464,59,0.2542,1.3481
+coach: new this season + team: top third last season,2,0.0695,28,0.25,1.3257
+team: bottom third last season + team: got worse last season,2,0.1092,44,0.25,1.3257
+team: bottom third last season,1,0.273,110,0.2455,1.3016
+coach: losing career (<45%) + team: top third last season,2,0.072,29,0.2414,1.2799
+coach: average career + coach: kept + team: got worse last season,3,0.062,25,0.24,1.2726
+coach: losing career (<45%) + team: middle third last season,2,0.1141,46,0.2391,1.268
+coach: 4+ seasons with the team + coach: kept + team: got worse last season,3,0.0521,21,0.2381,1.2625
+coach: 4+ seasons with the team + team: got worse last season,2,0.0521,21,0.2381,1.2625
+coach: 4+ seasons with the team + coach: average career + team: top third last season,3,0.0695,28,0.2143,1.1363
+coach: kept,1,0.7792,314,0.207,1.0977
+coach: average career + coach: kept + team: top third last season,3,0.2159,87,0.2069,1.0971
+coach: kept + franchise: changed coach during last season + team: bottom third last season,3,0.0744,30,0.2,1.0605
+coach: average career + team: top third last season,2,0.2382,96,0.1979,1.0495
+coach: kept + team: got worse last season + team: middle third last season,3,0.0521,21,0.1905,1.01
+coach: 4+ seasons with the team + coach: kept + team: top third last season,3,0.1191,48,0.1875,0.9942
+coach: kept + team: middle third last season,2,0.2258,91,0.1868,0.9906
+coach: 4+ seasons with the team + coach: kept + coach: losing career (<45%),3,0.067,27,0.1852,0.982
+coach: 4+ seasons with the team + coach: losing career (<45%),2,0.067,27,0.1852,0.982
+team: got worse last season,1,0.2283,92,0.1848,0.9798
+coach: average career + coach: kept,2,0.3896,157,0.1847,0.9795
+coach: 4+ seasons with the team + team: top third last season,2,0.1216,49,0.1837,0.974
+coach: 4+ seasons with the team + coach: kept,2,0.1911,77,0.1818,0.9641
+coach: average career + team: got worse last season,2,0.0819,33,0.1818,0.9641
+team: top third last season,1,0.4144,167,0.1796,0.9526
+coach: 4+ seasons with the team,1,0.1935,78,0.1795,0.9518
+coach: 4+ seasons with the team + coach: average career + coach: kept,3,0.0968,39,0.1795,0.9518
+coach: average career + team: got worse last season + team: middle third last season,3,0.0422,17,0.1765,0.9358
+coach: 4+ seasons with the team + coach: average career,2,0.0993,40,0.175,0.928
+coach: average career + team: bottom third last season,2,0.072,29,0.1724,0.9142
+coach: average career,1,0.4541,183,0.1694,0.8983
+coach: losing career (<45%) + franchise: changed coach during last season + team: bottom third last season,3,0.0596,24,0.1667,0.8838
+coach: kept + team: top third last season,2,0.3449,139,0.1655,0.8774
+team: middle third last season,1,0.3027,122,0.1557,0.8258
+coach: losing career (<45%) + franchise: changed coach during last season + team: got worse last season,3,0.0323,13,0.1538,0.8158
+coach: losing career (<45%) + franchise: changed coach during last season,2,0.0819,33,0.1515,0.8034
+franchise: changed coach during last season + team: bottom third last season,2,0.0993,40,0.15,0.7954
+coach: average career + coach: kept + franchise: changed coach during last season,3,0.0347,14,0.1429,0.7575
+coach: kept + coach: losing career (<45%) + franchise: changed coach during last season,3,0.0695,28,0.1429,0.7575
+coach: kept + franchise: changed coach during last season,2,0.1216,49,0.1429,0.7575
+coach: kept + franchise: changed coach during last season + team: got worse last season,3,0.0347,14,0.1429,0.7575
+coach: kept + coach: losing career (<45%) + team: top third last season,3,0.0546,22,0.1364,0.7231
+coach: average career + franchise: changed coach during last season,2,0.0571,23,0.1304,0.6916
+coach: average career + team: middle third last season,2,0.139,56,0.125,0.6628
+franchise: changed coach during last season + team: bottom third last season + team: got worse last season,3,0.0397,16,0.125,0.6628
+team: got worse last season + team: middle third last season,2,0.0794,32,0.125,0.6628
+team: got worse last season + team: top third last season,2,0.0397,16,0.125,0.6628
+coach: new this season,1,0.2208,89,0.1236,0.6554
+coach: average career + coach: kept + team: middle third last season,3,0.1241,50,0.12,0.6363
+franchise: changed coach during last season,1,0.1886,76,0.1184,0.6279
+franchise: changed coach during last season + team: top third last season,2,0.0422,17,0.1176,0.6238
+franchise: changed coach during last season + team: got worse last season,2,0.0695,28,0.1071,0.5681
+coach: first job + coach: new this season,2,0.1017,41,0.0976,0.5173
+coach: kept + coach: winning career (>55%),2,0.0794,32,0.0938,0.4971
+coach: first job,1,0.1067,43,0.093,0.4933
+coach: 4+ seasons with the team + coach: kept + team: middle third last season,3,0.0546,22,0.0909,0.4821
+coach: 4+ seasons with the team + team: middle third last season,2,0.0546,22,0.0909,0.4821
+coach: winning career (>55%),1,0.0918,37,0.0811,0.4299
+coach: average career + coach: new this season,2,0.0645,26,0.0769,0.4079
+coach: first job + coach: new this season + team: bottom third last season,3,0.0323,13,0.0769,0.4079
+coach: first job + team: bottom third last season,2,0.0323,13,0.0769,0.4079
+coach: new this season + franchise: changed coach during last season,2,0.067,27,0.0741,0.3928
+coach: new this season + franchise: changed coach during last season + team: got worse last season,3,0.0347,14,0.0714,0.3788
+coach: kept + coach: winning career (>55%) + team: top third last season,3,0.0744,30,0.0667,0.3535
+coach: new this season + team: bottom third last season,2,0.0744,30,0.0667,0.3535
+coach: new this season + team: middle third last season,2,0.0769,31,0.0645,0.3421
+coach: new this season + team: bottom third last season + team: got worse last season,3,0.0397,16,0.0625,0.3314
+coach: new this season + team: got worse last season,2,0.0819,33,0.0606,0.3214
+coach: winning career (>55%) + team: top third last season,2,0.0819,33,0.0606,0.3214
+coach: first job + coach: new this season + team: middle third last season,3,0.0471,19,0.0526,0.2791
+coach: first job + team: middle third last season,2,0.0471,19,0.0526,0.2791
+franchise: changed coach during last season + team: middle third last season,2,0.0471,19,0.0526,0.2791
+coach: first job + coach: new this season + franchise: changed coach during last season,3,0.0323,13,0.0,0.0
+coach: first job + coach: new this season + team: got worse last season,3,0.0372,15,0.0,0.0
+coach: first job + franchise: changed coach during last season,2,0.0323,13,0.0,0.0
+coach: first job + team: got worse last season,2,0.0372,15,0.0,0.0
