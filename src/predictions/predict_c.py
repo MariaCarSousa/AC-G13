@@ -82,7 +82,7 @@ FS_SETTING = (20, 9)
 def fs_score(year, features):
     value, window = FS_SETTING
     train, test = training_seasons(year, window), season(year)
-    light = cm.pipeline(RandomForestRegressor(n_estimators = 50, min_samples_leaf = value, max_features = 0.33, random_state = 0, n_jobs = -1), scale = False, impute = "median")
+    light = cm.pipeline(RandomForestRegressor(n_estimators = 50, min_samples_leaf = value, max_features = 0.33, random_state = 0, n_jobs = -1), scale = False, impute = IMPUTER)
     pred = np.clip(light.fit(train[features], train[TARGET]).predict(test[features]), 0, None)
     return cmet.mae(test[TARGET], pred), cmet.mae(test[TARGET], baseline(test, train))
 

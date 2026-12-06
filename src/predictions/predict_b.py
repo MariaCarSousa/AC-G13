@@ -43,7 +43,7 @@ def make_model(value, balance = None, impute = None):
     est = estimator(value, balance)
     if balance in ("under", "over", "smote"):
         est = cm.Resampled(est, method = balance)
-    return cm.pipeline(est, impute = IMPUTER if impute is None else impute)
+    return cm.pipeline(est, scale = True, impute = IMPUTER if impute is None else impute)
 
 
 def outliers(train, features, share = 0.05):

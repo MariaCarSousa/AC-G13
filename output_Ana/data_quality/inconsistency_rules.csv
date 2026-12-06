@@ -1,0 +1,12 @@
+rule,rows breaking it
+Teams: W > G,0
+Teams: GF or GA < 0,0
+Teams: power play goals > power play chances,0
+Teams: penalty kill goals against > times short-handed,0
+Scoring: player games > team games,6
+Scoring: player younger than 16 or older than 50,1
+Goalies: goals against > shots against,0
+Master: height outside 60-84 inches,0
+Master: weight outside 120-300 pounds,0
+Coaches: w + l + t > g,0
+TeamsPost: playoff wins > playoff games,0

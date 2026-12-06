@@ -1,0 +1,4 @@
+imputer,hidden_values_error_mean,hidden_values_error_std,rank_error,mae,spearman
+median,0.7299,0.0275,0.2486,10.1686,0.5138
+knn,0.709,0.0174,0.2486,10.1095,0.506
+iterative,0.4787,0.0112,0.2474,10.1834,0.5197

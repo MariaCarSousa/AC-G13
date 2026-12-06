@@ -1,6 +1,6 @@
 algorithm,parameter,value,mae,mae_std,mae_with_git_setting,rank_error,spearman,seasons_better_than_baseline,fit_ms,predict_ms
-Ridge,alpha,100,10.1686,1.084,10.4717,0.2486,0.5138,6,2.558,0.9818
-Random forest,min_samples_leaf,20,10.3822,1.0541,10.6597,0.2365,0.5404,4,191.4943,44.0566
-kNN,k,5,10.7009,0.9977,10.8056,0.2749,0.3939,4,2.2823,5.8083
-Gradient boosting,n_estimators,50,10.7182,2.0702,11.0888,0.2547,0.5126,6,30.3041,1.2231
-Decision tree,max_depth,2,12.5883,5.1352,13.0532,0.2283,0.5156,5,2.7842,1.0052
+Ridge,alpha,100,10.1686,1.084,10.4717,0.2486,0.5138,6,2.5207,1.0669
+Random forest,min_samples_leaf,20,10.3828,1.0534,10.6584,0.2365,0.5404,4,181.7547,34.1465
+kNN,k,5,10.7009,0.9977,10.8056,0.2749,0.3939,4,2.1943,5.8548
+Gradient boosting,n_estimators,50,10.7156,2.0691,11.0959,0.2547,0.5126,6,29.5396,1.1636
+Decision tree,max_depth,2,12.5883,5.1352,13.0532,0.2283,0.5156,5,2.5995,0.9554
