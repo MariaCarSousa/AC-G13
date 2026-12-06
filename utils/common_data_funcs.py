@@ -13,7 +13,7 @@ PREPARED = OUTPUT / "data_preparation"
 PLAYER_CANDIDATES = [
     "last_season_pim", "last_season_gp", "last_3_seasons_pim", "last_3_seasons_pim_per_game", "last_3_seasons_gp", "career_pim", "career_gp", "career_seasons", "seasons_since_last_played", "career_pim_per_point", "career_100_pim_seasons",
     "last_season_points_per_game", "last_season_plus_minus_per_game", "last_season_pp_points_per_game", "last_season_sh_points_per_game", "last_season_shots_per_game", "career_points_per_game",
-    "changed_team", "team_last_season_pim_vs_league", "league_last_season_pim_per_game", "age", "height", "weight", "is_goalie", "is_defenceman", "is_winger", "no_nhl_history",
+    "changed_team", "team_last_season_pim_vs_league", "league_last_season_pim_per_game", "age", "height", "weight", "is_goalie", "is_defenseman", "is_winger", "no_nhl_history",
 ]
 
 TEXT_COLUMNS = {"playerID", "coachID", "hofID", "legendsID", "ihdbID", "hrefID", "tmID", "franchID", "lgID", "confID", "divID", "oppID", "tmIDWinner", "tmIDLoser", "lgIDWinner", "lgIDLoser", "IDgoalie1", "IDgoalie2", "ID", "Code"}

@@ -1,2 +1,2 @@
 parameter,value,window
-min_samples_leaf,5,1
+min_samples_leaf,1,3

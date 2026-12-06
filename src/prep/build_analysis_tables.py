@@ -270,7 +270,7 @@ SELECT
      WHERE c.coachID = s.first_coach AND t.franchID = s.franchID AND c.year = s.prev_year) AS coach_prev_win_pct_team,
     -- 2. If the coach took over during last season: a mid-season replacement who kept the job is less secure than a coach at the start of the season (may perform worse)
     s.prev_coach_changed AND s.first_coach = s.prev_last_coach AS coach_midseason_hire,
-    -- 3. Franchise instability: number of different coaches the franchise used in the 5 seasons before (owners that fire a lot will likely fire again cof cof Man United)
+    -- 3. Franchise instability: number of different coaches the franchise used in the 5 seasons before (owners that fire a lot will likely fire again)
     (SELECT COUNT(DISTINCT c.coachID) FROM Coaches c JOIN Teams t ON t.year = c.year AND t.tmID = c.tmID
      WHERE t.franchID = s.franchID AND c.year BETWEEN s.year - 5 AND s.year - 1) AS franchise_coaches_5y
 
@@ -439,7 +439,7 @@ conn.close()
 # Position: C/L/R are forwards; a few rows have two positions ("C/L") so we keep the first one
 df["position"] = df["position"].str.split("/").str[0]
 df["is_goalie"] = (df["position"] == "G").astype(int)
-df["is_defenceman"] = (df["position"] == "D").astype(int)
+df["is_defenseman"] = (df["position"] == "D").astype(int)
 df["is_winger"] = df["position"].isin(["L", "R"]).astype(int)
 # No NHL history = rookies or players that moved leagues (or whatever the term is), so they miss every historical feature except career seasons, which is 0
 df["no_nhl_history"] = (df["career_seasons"] == 0).astype(int)

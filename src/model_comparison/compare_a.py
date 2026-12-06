@@ -140,8 +140,8 @@ if __name__ == "__main__":
     for ax, name in zip(axes, ALGORITHMS):
         c = by_value[by_value["algorithm"] == name]
         x = range(len(c))
-        ax.plot(x, c["training_mae"], marker = "o", label = "training seasons")
-        ax.plot(x, c["mae"], marker = "o", label = "predicted season")
+        ax.plot(x, c["training_mae"], marker = "o", label = "error on the training seasons")
+        ax.plot(x, c["mae"], marker = "o", label = "error on the predicted season")
         ax.set_xticks(list(x), [f"{v:g}" for v in c["value"]])
         ax.set(title = name, xlabel = c["parameter"].iloc[0], ylabel = "MAE")
     axes[0].legend()

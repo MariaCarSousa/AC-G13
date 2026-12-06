@@ -267,9 +267,9 @@ if __name__ == "__main__":
     results = {t: {"a": evaluate_a, "b": evaluate_b, "c": evaluate_c}[t]() for t in tasks}
     fig, axes = plt.subplots(1, len(results), figsize = (6 * len(results), 4.5), squeeze = False)
     for ax, (task, (_, lc, label)) in zip(axes[0], results.items()):
-        ax.plot(lc["training_seasons"], lc["training_mae"], marker = "o", label = "training seasons")
-        ax.plot(lc["training_seasons"], lc["validation_mae"], marker = "o", label = "predicted season")
-        ax.set(title = f"({task}) learning curve, 1995-2003", xlabel = "training seasons", ylabel = label)
+        ax.plot(lc["training_seasons"], lc["training_mae"], marker = "o", label = "error on the training seasons")
+        ax.plot(lc["training_seasons"], lc["validation_mae"], marker = "o", label = "error on the predicted season")
+        ax.set(title = f"({task}) learning curve, 1995-2003", xlabel = "number of seasons used for training", ylabel = label)
         ax.legend()
     cp.save_fig(OUT / "learning_curves.png")
     nl()

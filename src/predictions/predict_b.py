@@ -18,7 +18,7 @@ TARGET = "coach_changed_in_season"
 TRAIN_TARGET = TARGET
 WINDOWS = cm.WINDOWS
 ALGORITHM = "Logistic regression"
-PARAMETER, VALUES = "C", [0.01, 0.1, 1, 10]
+PARAMETER, VALUES = "C", [0.1]
 SETTINGS = [(v, window) for v in VALUES for window in WINDOWS]
 IMPUTER = "iterative"
 BALANCE = "over"
@@ -115,7 +115,7 @@ if __name__ == "__main__":
     pd.DataFrame([{"parameter": PARAMETER, "value": value, "window": window}]).to_csv(OUT / f"final_setting_{year}.csv", index = False)
     chosen = pd.DataFrame({f"{ALGORITHM}, {w} seasons": [season_auc(y, (value, w)) for y in inner] for w in WINDOWS}, index = inner)
     ax = chosen.plot(figsize = (9, 5), marker = "o")
-    ax.axhline(0.5, color = "black", linestyle = "--", label = "Random teams")
+    ax.axhline(0.5, color = "black", linestyle = "--", label = "Random order (AUC 0.5)")
     ax.legend()
     plt.xlabel("season")
     plt.ylabel("AUC")

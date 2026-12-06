@@ -430,7 +430,7 @@ for ax, (c, label) in zip(axes, [("teams", "teams in the NHL"), ("points_pct_spr
     ax.set_ylabel(label, fontsize = 9)
     ax.axvspan(*WINDOW, color = "#4C72B0", alpha = 0.08)
 axes[0].legend()
-axes[-1].set_xlabel("season (blue band = seasons we train and validate on)")
+axes[-1].set_xlabel("season (blue band = 1981-2009, the seasons the models use)")
 fig.suptitle("NHL targets over time")
 # FIG 11: targets over time
 save("11_targets_over_time")

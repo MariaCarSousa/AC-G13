@@ -15,7 +15,7 @@ from utils.separators import section, title
 TARGET = "points_%"
 ALGORITHM = "Random forest"
 WINDOWS = cm.WINDOWS
-PARAMETER, VALUES = "min_samples_leaf", [1, 5, 20, 50]
+PARAMETER, VALUES = "min_samples_leaf", [1]
 SETTINGS = [(v, window) for v in VALUES for window in WINDOWS]
 IMPUTER = "knn"
 BLEND = 0.75
@@ -99,7 +99,7 @@ def build_ranking_table(test, pred, level, has_results):
 if __name__ == "__main__":
     args = sys.argv[1:]
     year = next((int(a) for a in args if a.isdigit()), None) or cd.test_season(df, TARGET)
-    levels = next((a.upper() for a in args if not a.isdigit()), "D")
+    levels = next((a.upper() for a in args if not a.isdigit()), "DCA")
     if any(letter not in LEVELS for letter in levels):
         sys.exit(f"Unknown ranking level '{levels}': use D (per division), C (per conference), A (all teams, no split) or a combination such as DCA.")
     if year not in df["year"].values or len([y for y in known if y < year]) < max(WINDOWS) + cm.INNER_SEASONS:

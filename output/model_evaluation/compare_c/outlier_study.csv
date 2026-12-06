@@ -1,3 +1,3 @@
 ,mae,mae_std,training_mae,rmse,spearman,mae_flyers,seasons_better_than_baseline,fit_ms,predict_ms
-all training rows,19.4416,3.236,21.2073,28.8863,0.7521,19.4641,9.0,488.2738,96.9347
-enforcers removed,19.5062,3.4623,20.081,29.2844,0.7544,19.5921,9.0,511.2931,99.1791
+all training rows,19.4416,3.236,21.2073,28.8863,0.7521,19.4641,9.0,311.8027,69.9903
+enforcers removed,19.5062,3.4623,20.081,29.2844,0.7544,19.5921,9.0,314.6068,68.2204

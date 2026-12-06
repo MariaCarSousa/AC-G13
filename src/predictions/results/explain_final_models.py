@@ -28,7 +28,7 @@ def barh(series, xlabel, name, tname):
     plt.axvline(0, color = "k", lw = 1)
     plt.xlabel(xlabel)
     plt.title(tname)
-    cp.save_fig(OUT / f"{name}.png")
+    cp.save_fig(OUT / f"{name}.png", tight = True)
 
 def small_tree(rows, features, y, classifier, name, label, impute = "median"):
     tree = DecisionTreeClassifier(max_depth = 3, min_samples_leaf = 10, class_weight = "balanced", random_state = 0) if classifier else DecisionTreeRegressor(max_depth = 3, min_samples_leaf = 10, random_state = 0)
