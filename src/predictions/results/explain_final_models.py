@@ -19,7 +19,7 @@ def final_setting(task, module, year):
     path = cd.OUTPUT / f"prediction_{task}" / f"final_setting_{year}.csv"
     if path.exists():
         row = pd.read_csv(path).iloc[0]
-        return (int(row["value"]) if task == "c" else float(row["value"])), int(row["window"])
+        return (int(row["value"]) if task in ("a", "c") else float(row["value"])), int(row["window"])
     return module.choose(year)[0]
 
 def barh(series, xlabel, name, tname):
@@ -30,9 +30,9 @@ def barh(series, xlabel, name, tname):
     plt.title(tname)
     cp.save_fig(OUT / f"{name}.png")
 
-def small_tree(rows, features, y, classifier, name, label):
+def small_tree(rows, features, y, classifier, name, label, impute = "median"):
     tree = DecisionTreeClassifier(max_depth = 3, min_samples_leaf = 10, class_weight = "balanced", random_state = 0) if classifier else DecisionTreeRegressor(max_depth = 3, min_samples_leaf = 10, random_state = 0)
-    model = cm.pipeline(tree, scale = False).fit(rows[features], y)
+    model = cm.pipeline(tree, scale = False, impute = impute).fit(rows[features], y)
     plt.figure(figsize = (20, 8))
     plot_tree(model[-1], feature_names = features, filled = True, rounded = True, fontsize = 8, precision = 2, class_names = ["no change", "change"] if classifier else None)
     plt.title(f"({name}) decision tree of depth 3 for {label}, trained on {rows['year'].min()}-{rows['year'].max()} (only to read the rules)")
@@ -43,17 +43,19 @@ def small_tree(rows, features, y, classifier, name, label):
 if __name__ == "__main__":
     # Task A
     year = cd.test_season(pa.df, pa.TARGET)
-    alpha, window = final_setting("a", pa, year)
-    title(f"(a) Ridge (alpha {alpha}, {window} seasons) that predicts {year}")
+    value, window = final_setting("a", pa, year)
+    title(f"(a) {pa.ALGORITHM} ({pa.PARAMETER} {value}, {window} seasons) that predicts {year}")
     rows = pa.training_seasons(year, window)
-    model = pa.make_model(alpha).fit(rows[pa.FEATURES], rows[pa.TARGET])
-    coef = pd.Series(model[-1].coef_ * 164, index = pa.FEATURES).sort_values()
-    coef.round(3).to_csv(OUT / "task_a_ridge_coefficients.csv")
-    barh(coef, "standings points over 82 games for +1 standard deviation of the feature", "task_a_ridge_coefficients", f"(a) Ridge coefficients in standings points, trained on {rows['year'].min()}-{rows['year'].max()}")
-    print("Biggest effects (standings points over 82 games per +1 std of the feature):")
-    print(coef[coef.abs().sort_values(ascending = False).index[:8]].round(2).to_string())
-    small_tree(rows, pa.FEATURES, rows[pa.TARGET], False, "a", "points %")
-
+    if pa.DROP_OUTLIERS:
+        rows = rows[~pa.outliers(rows, pa.FEATURES)]
+    model = pa.make_model(value).fit(rows[pa.FEATURES], rows[pa.TARGET])
+    imp = pd.Series(model[-1].feature_importances_, index = pa.FEATURES).sort_values()
+    imp.round(4).to_csv(OUT / "task_a_forest_importance.csv")
+    barh(imp, "importance (mean decrease in squared error, sums to 1)", "task_a_forest_importance", f"(a) random forest feature importance, trained on {rows['year'].min()}-{rows['year'].max()}")
+    print("Most important features:")
+    print(imp.sort_values(ascending = False).head(8).round(3).to_string())
+    small_tree(rows, pa.FEATURES, rows[pa.TARGET], False, "a", "points %", pa.IMPUTER)
+    
     # Task B
     year = cd.test_season(pb.df, pb.TARGET)
     value, window = final_setting("b", pb, year)
@@ -68,7 +70,7 @@ if __name__ == "__main__":
     barh(np.log(odds), "log of the odds ratio per +1 standard deviation (0 = no effect; > 0 = a change is more likely)", "task_b_odds_ratios", f"(b) logistic regression, trained on {rows['year'].min()}-{rows['year'].max()}")
     print("Biggest effects (odds of a coach change multiplied by, per +1 std of the feature):")
     print(odds[np.log(odds).abs().sort_values(ascending = False).index[:8]].round(2).to_string())
-    small_tree(rows, pb.FEATURES, rows[pb.TRAIN_TARGET].astype(int), True, "b", "coach change")
+    small_tree(rows, pb.FEATURES, rows[pb.TRAIN_TARGET].astype(int), True, "b", "coach change", pb.IMPUTER)
 
     # Task C
     year = max(pc.known) + 1 if max(pc.df["year"]) in pc.known else int(max(pc.df["year"]))
@@ -81,4 +83,4 @@ if __name__ == "__main__":
     barh(imp, "importance (mean decrease in squared error, sums to 1)", "task_c_forest_importance", f"(c) random forest feature importance, trained on {rows['year'].min()}-{rows['year'].max()}")
     print("Most important features:")
     print(imp.sort_values(ascending = False).head(8).round(3).to_string())
-    small_tree(rows, pc.FEATURES, rows[pc.TARGET], False, "c", "penalty minutes")
+    small_tree(rows, pc.FEATURES, rows[pc.TARGET], False, "c", "penalty minutes", pc.IMPUTER)

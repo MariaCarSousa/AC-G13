@@ -1,0 +1,55 @@
+algorithm,test_season,auc,average_precision,f1
+Logistic regression,1995,0.7143,0.4494,0.1818
+Logistic regression,1996,0.5507,0.2252,0.2857
+Logistic regression,1997,0.6417,0.3273,0.2
+Logistic regression,1998,0.6196,0.2855,0.25
+Logistic regression,1999,0.625,0.2097,0.0
+Logistic regression,2000,0.6307,0.4714,0.4615
+Logistic regression,2001,0.68,0.31,0.2
+Logistic regression,2002,0.625,0.3707,0.3077
+Logistic regression,2003,0.646,0.3564,0.3077
+kNN,1995,0.7105,0.451,0.1818
+kNN,1996,0.3768,0.3985,0.2857
+kNN,1997,0.6417,0.3578,0.4
+kNN,1998,0.6522,0.2801,0.25
+kNN,1999,0.4688,0.162,0.0
+kNN,2000,0.6676,0.4534,0.4615
+kNN,2001,0.376,0.1514,0.0
+kNN,2002,0.5653,0.4225,0.3077
+kNN,2003,0.705,0.5607,0.4615
+Decision tree,1995,0.4549,0.2593,0.0
+Decision tree,1996,0.3478,0.1154,0.0
+Decision tree,1997,0.6125,0.4316,0.4
+Decision tree,1998,0.6848,0.3333,0.5
+Decision tree,1999,0.4375,0.1429,0.0
+Decision tree,2000,0.4489,0.2583,0.1538
+Decision tree,2001,0.608,0.2238,0.4
+Decision tree,2002,0.4773,0.2557,0.1538
+Decision tree,2003,0.6615,0.3579,0.4615
+Random forest,1995,0.6917,0.4299,0.1818
+Random forest,1996,0.6232,0.1963,0.0
+Random forest,1997,0.6333,0.4453,0.2
+Random forest,1998,0.5652,0.2775,0.25
+Random forest,1999,0.4167,0.1589,0.0
+Random forest,2000,0.642,0.6094,0.4615
+Random forest,2001,0.456,0.1727,0.0
+Random forest,2002,0.6307,0.379,0.3077
+Random forest,2003,0.7578,0.5635,0.6154
+Gradient boosting,1995,0.5865,0.395,0.3636
+Gradient boosting,1996,0.4638,0.1369,0.0
+Gradient boosting,1997,0.525,0.3085,0.4
+Gradient boosting,1998,0.5652,0.2276,0.25
+Gradient boosting,1999,0.5938,0.1948,0.0
+Gradient boosting,2000,0.5398,0.455,0.4615
+Gradient boosting,2001,0.544,0.2154,0.2
+Gradient boosting,2002,0.5455,0.3408,0.1538
+Gradient boosting,2003,0.646,0.4571,0.3077
+Baseline (k random teams),1995,0.5,,
+Baseline (k random teams),1996,0.5,,
+Baseline (k random teams),1997,0.5,,
+Baseline (k random teams),1998,0.5,,
+Baseline (k random teams),1999,0.5,,
+Baseline (k random teams),2000,0.5,,
+Baseline (k random teams),2001,0.5,,
+Baseline (k random teams),2002,0.5,,
+Baseline (k random teams),2003,0.5,,

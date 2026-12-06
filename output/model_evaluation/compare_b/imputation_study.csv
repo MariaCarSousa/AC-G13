@@ -1,4 +1,4 @@
-,auc,auc_std,training_auc,average_precision,precision,recall,f1,seasons_auc_above_0.5,fit_ms,predict_ms
-median,0.5975,0.0914,0.8021,0.3205,0.2195,0.1731,0.1935,8.0,9.952,2.9323
-knn,0.594,0.0937,0.8025,0.3174,0.2195,0.1731,0.1935,8.0,18.1866,6.6791
-iterative,0.5948,0.0942,0.8028,0.3176,0.2195,0.1731,0.1935,8.0,138.9678,8.325
+,hidden_values_error_mean,hidden_values_error_std,auc,auc_std,training_auc,average_precision,precision,recall,f1,seasons_better_than_baseline,fit_ms,predict_ms
+median,0.7224,0.0238,0.637,0.0447,0.8473,0.334,0.2927,0.2308,0.2581,9.0,34.7175,3.1212
+knn,0.5721,0.0246,0.6348,0.0527,0.8515,0.3237,0.2195,0.1731,0.1935,9.0,24.775,5.8517
+iterative,0.4923,0.0225,0.6424,0.0526,0.8517,0.3279,0.2439,0.1923,0.2151,9.0,548.0753,21.9138

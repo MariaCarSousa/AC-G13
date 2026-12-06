@@ -20,13 +20,13 @@ WINDOWS = cm.WINDOWS
 ALGORITHM = "Logistic regression"
 PARAMETER, VALUES = "C", [0.01, 0.1, 1, 10]
 SETTINGS = [(v, window) for v in VALUES for window in WINDOWS]
-IMPUTER = "median"
-BALANCE = "class weights"
+IMPUTER = "iterative"
+BALANCE = "over"
 DROP_OUTLIERS = True
 
 df = cd.load_team_seasons()
 known = cd.valid_target_seasons(df, TARGET)
-CANDIDATES = [c for c in df.columns if c.startswith(("last_", "players_", "goalies_", "coach_")) and c != "coach_id" and not c.startswith("coach_changed")]
+CANDIDATES = cd.team_candidates(df)
 FEATURES = CANDIDATES
 OUT = cd.out_dir("prediction_b")
 
@@ -109,7 +109,7 @@ if __name__ == "__main__":
     table = summary.copy()
     table.index = pd.MultiIndex.from_tuples(table.index, names = [PARAMETER, "training_seasons"])
     print(table.round(3).to_string())
-    print(f"-> Rule ({cm.SETTING_RULE}): {PARAMETER} {value}, {window} seasons")
+    print(f"--> Rule ({cm.SETTING_RULE}): {PARAMETER} {value}, {window} seasons")
     
     table.round(4).to_csv(OUT / f"setting_choice_{year}.csv")
     pd.DataFrame([{"parameter": PARAMETER, "value": value, "window": window}]).to_csv(OUT / f"final_setting_{year}.csv", index = False)

@@ -1,31 +1,31 @@
 team,ranking_group,coach_at_start,change_probability,predicted_change
-Colorado Avalanche,Western Conference - Northwest Division,saccojo01c,0.963,1
-Atlanta Thrashers,Eastern Conference - Southeast Division,ramsacr01c,0.929,1
-Florida Panthers,Eastern Conference - Southeast Division,deboepe01c,0.864,1
-Pittsburgh Penguins,Eastern Conference - Atlantic Division,bylsmda01c,0.764,1
-Toronto Maple Leafs,Eastern Conference - Northeast Division,wilsoro02c,0.733,1
-Edmonton Oilers,Western Conference - Northwest Division,renneto01c,0.679,0
-Vancouver Canucks,Western Conference - Northwest Division,vigneal01c,0.461,0
-Ottawa Senators,Eastern Conference - Northeast Division,clousco01c,0.44,0
-Carolina Hurricanes,Eastern Conference - Southeast Division,mauripa01c,0.397,0
-New York Islanders,Eastern Conference - Atlantic Division,gordosc01c,0.35,0
-Los Angeles Kings,Western Conference - Pacific Division,murrate01c,0.318,0
-Detroit Red Wings,Western Conference - Central Division,babcomi01c,0.285,0
-Anaheim Ducks,Western Conference - Pacific Division,carlyra01c,0.276,0
-Phoenix Coyotes,Western Conference - Pacific Division,tippeda01c,0.21,0
-Nashville Predators,Western Conference - Central Division,trotzba01c,0.207,0
-Buffalo Sabres,Eastern Conference - Northeast Division,ruffli01c,0.184,0
-Minnesota Wild,Western Conference - Northwest Division,richato01c,0.169,0
-San Jose Sharks,Western Conference - Pacific Division,mclelto01c,0.166,0
-Tampa Bay Lightning,Eastern Conference - Southeast Division,bouchgu01c,0.141,0
-Boston Bruins,Eastern Conference - Northeast Division,juliecl01c,0.093,0
-Calgary Flames,Western Conference - Northwest Division,suttebr02c,0.092,0
-Washington Capitals,Eastern Conference - Southeast Division,boudrbr01c,0.074,0
-New Jersey Devils,Eastern Conference - Atlantic Division,maclejo01c,0.039,0
-Philadelphia Flyers,Eastern Conference - Atlantic Division,laviope01c,0.036,0
-New York Rangers,Eastern Conference - Atlantic Division,tortojo01c,0.034,0
-Dallas Stars,Western Conference - Pacific Division,crawfma01c,0.016,0
+Colorado Avalanche,Western Conference - Northwest Division,saccojo01c,0.964,1
+Atlanta Thrashers,Eastern Conference - Southeast Division,ramsacr01c,0.934,1
+Florida Panthers,Eastern Conference - Southeast Division,deboepe01c,0.803,1
+Pittsburgh Penguins,Eastern Conference - Atlantic Division,bylsmda01c,0.784,1
+Edmonton Oilers,Western Conference - Northwest Division,renneto01c,0.776,1
+Toronto Maple Leafs,Eastern Conference - Northeast Division,wilsoro02c,0.649,0
+Ottawa Senators,Eastern Conference - Northeast Division,clousco01c,0.456,0
+Vancouver Canucks,Western Conference - Northwest Division,vigneal01c,0.411,0
+New York Islanders,Eastern Conference - Atlantic Division,gordosc01c,0.356,0
+Los Angeles Kings,Western Conference - Pacific Division,murrate01c,0.3,0
+Anaheim Ducks,Western Conference - Pacific Division,carlyra01c,0.293,0
+Detroit Red Wings,Western Conference - Central Division,babcomi01c,0.272,0
+Carolina Hurricanes,Eastern Conference - Southeast Division,mauripa01c,0.244,0
+Nashville Predators,Western Conference - Central Division,trotzba01c,0.189,0
+San Jose Sharks,Western Conference - Pacific Division,mclelto01c,0.187,0
+Minnesota Wild,Western Conference - Northwest Division,richato01c,0.136,0
+Phoenix Coyotes,Western Conference - Pacific Division,tippeda01c,0.13,0
+Buffalo Sabres,Eastern Conference - Northeast Division,ruffli01c,0.101,0
+Tampa Bay Lightning,Eastern Conference - Southeast Division,bouchgu01c,0.082,0
+Philadelphia Flyers,Eastern Conference - Atlantic Division,laviope01c,0.081,0
+Washington Capitals,Eastern Conference - Southeast Division,boudrbr01c,0.063,0
+Calgary Flames,Western Conference - Northwest Division,suttebr02c,0.06,0
+Boston Bruins,Eastern Conference - Northeast Division,juliecl01c,0.056,0
+New York Rangers,Eastern Conference - Atlantic Division,tortojo01c,0.024,0
+New Jersey Devils,Eastern Conference - Atlantic Division,maclejo01c,0.012,0
+Dallas Stars,Western Conference - Pacific Division,crawfma01c,0.011,0
 Montreal Canadiens,Eastern Conference - Northeast Division,martija02c,0.009,0
-Chicago Blackhawks,Western Conference - Central Division,quennjo01c,0.009,0
 St. Louis Blues,Western Conference - Central Division,payneda01c,0.008,0
-Columbus Blue Jackets,Western Conference - Central Division,arniesc01c,0.004,0
+Chicago Blackhawks,Western Conference - Central Division,quennjo01c,0.006,0
+Columbus Blue Jackets,Western Conference - Central Division,arniesc01c,0.003,0

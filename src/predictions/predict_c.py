@@ -19,12 +19,11 @@ ALGORITHM = "Random forest"
 PARAMETER, VALUES = "min_samples_leaf", [5, 20, 50, 100]
 SETTINGS = [(v, window) for v in VALUES for window in WINDOWS]
 IMPUTER = "iterative"
-CANDIDATES = ["last_season_pim", "last_season_gp", "last_3_seasons_pim", "last_3_seasons_pim_per_game", "last_3_seasons_gp", "career_pim", "career_gp", "career_seasons", "seasons_since_last_played", "career_pim_per_point", "career_100_pim_seasons", "last_season_points_per_game", "last_season_plus_minus_per_game", "last_season_pp_points_per_game", "last_season_sh_points_per_game", "last_season_shots_per_game", "career_points_per_game", "changed_team", "team_last_season_pim_vs_league", "league_last_season_pim_per_game", "age", "height", "weight", "is_goalie", "is_defenceman", "is_winger", "no_nhl_history"]
+CANDIDATES = cd.PLAYER_CANDIDATES
 FEATURES = CANDIDATES
 
 df = cd.load_player_seasons()
-has_results = df.groupby("year")[TARGET].apply(lambda s: s.notna().any())
-known = sorted(has_results[has_results].index)
+known = cd.valid_target_seasons(df, TARGET)
 OUT = cd.out_dir("prediction_c")
 
 
@@ -44,7 +43,7 @@ def baseline(test, train):
     return test["last_season_pim"].fillna(position_median)
 
 def make_model(value):
-    return cm.pipeline(RandomForestRegressor(n_estimators = 200, min_samples_leaf = value, max_features = 0.33, random_state = 0, n_jobs = -1), scale = False, impute = IMPUTER)
+    return cm.pipeline(RandomForestRegressor(n_estimators = 200, min_samples_leaf = value, max_features = "sqrt", random_state = 0, n_jobs = -1), scale = False, impute = IMPUTER)
 
 def predict(year, window, value, features = None):
     features = FEATURES if features is None else features
@@ -81,10 +80,8 @@ FS_SETTING = (20, 9)
 
 def fs_score(year, features):
     value, window = FS_SETTING
-    train, test = training_seasons(year, window), season(year)
-    light = cm.pipeline(RandomForestRegressor(n_estimators = 50, min_samples_leaf = value, max_features = 0.33, random_state = 0, n_jobs = -1), scale = False, impute = "median")
-    pred = np.clip(light.fit(train[features], train[TARGET]).predict(test[features]), 0, None)
-    return cmet.mae(test[TARGET], pred), cmet.mae(test[TARGET], baseline(test, train))
+    test, pred, base = predict(year, window, value, features)
+    return cmet.mae(test[TARGET], pred), cmet.mae(test[TARGET], base)
 
 def predict_final(year):
     (value, window), _ = choose(year)
@@ -94,7 +91,6 @@ def predict_final(year):
 if __name__ == "__main__":
     year = int(sys.argv[1]) if len(sys.argv) > 1 else (max(df["year"]) if max(df["year"]) not in known else None)
     if year is None:
-        print(f"No test season: the players of the season to predict are only known from the teacher's files (put them in {cd.rel(cd.TESTING_DATA)} and run create_db and data_preparation again).")
         sys.exit(0)
     if year not in df["year"].values or len([y for y in known if y < year]) < max(WINDOWS) + cm.INNER_SEASONS:
         sys.exit(f"Season {year} can't be predicted: it must be in the data and have enough seasons with results before it.")
@@ -108,7 +104,7 @@ if __name__ == "__main__":
     table.index = pd.MultiIndex.from_tuples(table.index, names = [PARAMETER, "training_seasons"])
     print(table.round(3).to_string())
     print(f"Baseline (last season's PIM): mean MAE {np.mean([baseline_mae(y) for y in inner]):.2f}")
-    print(f"-> Rule ({cm.SETTING_RULE}): {PARAMETER} {value}, {window} seasons")
+    print(f"--> Rule ({cm.SETTING_RULE}): {PARAMETER} {value}, {window} seasons")
     
     table.round(4).to_csv(OUT / f"setting_choice_{year}.csv")
     pd.DataFrame([{"parameter": PARAMETER, "value": value, "window": window}]).to_csv(OUT / f"final_setting_{year}.csv", index = False)
@@ -129,7 +125,7 @@ if __name__ == "__main__":
     final = final.sort_values("predicted_pim", ascending = False)
     final.to_csv(OUT / f"prediction_{year}.csv", index = False)
     train_years = training_seasons(year, window)["year"]
-    section(f"Season {year}: {ALGORITHM} ({PARAMETER} {value}) trained on {train_years.min()}-{train_years.max()}: the Flyers' players")
+    section(f"Season {year}: {ALGORITHM} ({PARAMETER} {value}) trained on {train_years.min()}{'' if train_years.min() == train_years.max() else f'-{train_years.max()}'}: the Flyers' players")
     print(final.to_string(index = False))
     print(f"\nSaved {cd.rel(OUT / f'prediction_{year}.csv')}")
     

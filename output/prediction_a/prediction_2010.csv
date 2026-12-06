@@ -1,31 +1,31 @@
 ranking_group,predicted_rank,team,predicted_points_%,predicted_rank_0_to_1
-Eastern Conference - Atlantic Division,1,New Jersey Devils,0.639,0.0
-Eastern Conference - Atlantic Division,2,Philadelphia Flyers,0.582,0.25
-Eastern Conference - Atlantic Division,3,Pittsburgh Penguins,0.58,0.5
-Eastern Conference - Atlantic Division,4,New York Rangers,0.544,0.75
-Eastern Conference - Atlantic Division,5,New York Islanders,0.522,1.0
-Eastern Conference - Northeast Division,1,Buffalo Sabres,0.606,0.0
-Eastern Conference - Northeast Division,2,Boston Bruins,0.598,0.25
-Eastern Conference - Northeast Division,3,Montreal Canadiens,0.569,0.5
-Eastern Conference - Northeast Division,4,Ottawa Senators,0.563,0.75
-Eastern Conference - Northeast Division,5,Toronto Maple Leafs,0.503,1.0
-Eastern Conference - Southeast Division,1,Washington Capitals,0.697,0.0
-Eastern Conference - Southeast Division,2,Carolina Hurricanes,0.543,0.25
-Eastern Conference - Southeast Division,3,Atlanta Thrashers,0.539,0.5
-Eastern Conference - Southeast Division,4,Tampa Bay Lightning,0.516,0.75
-Eastern Conference - Southeast Division,5,Florida Panthers,0.501,1.0
-Western Conference - Central Division,1,Chicago Blackhawks,0.668,0.0
-Western Conference - Central Division,2,Nashville Predators,0.612,0.25
-Western Conference - Central Division,3,Detroit Red Wings,0.573,0.5
-Western Conference - Central Division,4,St. Louis Blues,0.565,0.75
-Western Conference - Central Division,5,Columbus Blue Jackets,0.559,1.0
-Western Conference - Northwest Division,1,Colorado Avalanche,0.588,0.0
-Western Conference - Northwest Division,2,Vancouver Canucks,0.587,0.25
-Western Conference - Northwest Division,3,Minnesota Wild,0.527,0.5
-Western Conference - Northwest Division,4,Edmonton Oilers,0.527,0.75
-Western Conference - Northwest Division,5,Calgary Flames,0.512,1.0
-Western Conference - Pacific Division,1,San Jose Sharks,0.658,0.0
-Western Conference - Pacific Division,2,Los Angeles Kings,0.598,0.25
-Western Conference - Pacific Division,3,Phoenix Coyotes,0.58,0.5
-Western Conference - Pacific Division,4,Anaheim Ducks,0.534,0.75
-Western Conference - Pacific Division,5,Dallas Stars,0.52,1.0
+Eastern Conference - Atlantic Division,1,New Jersey Devils,0.593,0.0
+Eastern Conference - Atlantic Division,2,Pittsburgh Penguins,0.589,0.25
+Eastern Conference - Atlantic Division,3,Philadelphia Flyers,0.555,0.5
+Eastern Conference - Atlantic Division,4,New York Rangers,0.538,0.75
+Eastern Conference - Atlantic Division,5,New York Islanders,0.523,1.0
+Eastern Conference - Northeast Division,1,Buffalo Sabres,0.585,0.0
+Eastern Conference - Northeast Division,2,Ottawa Senators,0.567,0.25
+Eastern Conference - Northeast Division,3,Boston Bruins,0.558,0.5
+Eastern Conference - Northeast Division,4,Montreal Canadiens,0.551,0.75
+Eastern Conference - Northeast Division,5,Toronto Maple Leafs,0.511,1.0
+Eastern Conference - Southeast Division,1,Washington Capitals,0.648,0.0
+Eastern Conference - Southeast Division,2,Atlanta Thrashers,0.541,0.25
+Eastern Conference - Southeast Division,3,Tampa Bay Lightning,0.535,0.5
+Eastern Conference - Southeast Division,4,Carolina Hurricanes,0.518,0.75
+Eastern Conference - Southeast Division,5,Florida Panthers,0.517,1.0
+Western Conference - Central Division,1,Chicago Blackhawks,0.617,0.0
+Western Conference - Central Division,2,Detroit Red Wings,0.586,0.25
+Western Conference - Central Division,3,Nashville Predators,0.576,0.5
+Western Conference - Central Division,4,St. Louis Blues,0.546,0.75
+Western Conference - Central Division,5,Columbus Blue Jackets,0.532,1.0
+Western Conference - Northwest Division,1,Vancouver Canucks,0.605,0.0
+Western Conference - Northwest Division,2,Colorado Avalanche,0.557,0.25
+Western Conference - Northwest Division,3,Calgary Flames,0.55,0.5
+Western Conference - Northwest Division,4,Minnesota Wild,0.542,0.75
+Western Conference - Northwest Division,5,Edmonton Oilers,0.508,1.0
+Western Conference - Pacific Division,1,San Jose Sharks,0.628,0.0
+Western Conference - Pacific Division,2,Los Angeles Kings,0.594,0.25
+Western Conference - Pacific Division,3,Phoenix Coyotes,0.587,0.5
+Western Conference - Pacific Division,4,Anaheim Ducks,0.548,0.75
+Western Conference - Pacific Division,5,Dallas Stars,0.534,1.0

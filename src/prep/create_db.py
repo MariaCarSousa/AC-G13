@@ -27,7 +27,7 @@ def add_test_rows(table, old, new):
         if overlap:
             sys.exit(f"{table}.csv: season(s) {overlap} of the test files are already in the training data")
         if "stint" in old.columns and "stint" not in new.columns:
-            new = new.assign(stint = "1")  # needed for prepare to find the starting coach for the test teams (stint = 1)
+            new = new.assign(stint = "1")
     print(f"  {table}: {len(new)} test rows added")
     return pd.concat([old, new.reindex(columns = old.columns, fill_value = "")], ignore_index = True)
 

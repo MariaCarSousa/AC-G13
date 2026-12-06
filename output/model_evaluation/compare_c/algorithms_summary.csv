@@ -1,7 +1,7 @@
-algorithm,parameter,value,mae,mae_std,rmse,spearman,mae_flyers,seasons_better_than_baseline,fit_ms,predict_ms
-Random forest,min_samples_leaf,20.0,19.5026,3.4601,29.0864,0.751,19.3305,9.0,518.3592,95.4181
-Ridge,alpha,1000.0,19.6427,3.0426,29.1366,0.7417,19.328,9.0,12.5196,1.5421
-kNN,k,50.0,20.4785,2.9949,30.0817,0.735,20.6968,9.0,18.1753,30.0113
-Decision tree,max_depth,6.0,21.7321,4.7003,32.7763,0.6924,21.325,8.0,44.54,1.971
-AdaBoost,n_estimators,25.0,28.6851,2.6417,36.5298,0.5596,28.6934,0.0,331.2329,4.0359
-Baseline (last season's PIM),,,22.9645,3.3373,33.9517,0.6256,22.7034,,,
+algorithm,parameter,value,mae,mae_std,training_mae,rmse,spearman,mae_flyers,seasons_better_than_baseline,fit_ms,predict_ms
+Random forest,min_samples_leaf,20.0,19.4416,3.236,21.2073,28.8863,0.7521,19.4641,9.0,500.5452,90.1038
+Ridge,alpha,1000.0,19.6427,3.0426,23.8502,29.1366,0.7417,19.328,9.0,15.373,2.0827
+kNN,k,50.0,20.4785,2.9949,23.8024,30.0817,0.735,20.6968,9.0,19.4481,25.6264
+Gradient boosting,n_estimators,400.0,20.635,4.6246,21.4949,30.399,0.738,20.1856,8.0,7539.251,6.5586
+Decision tree,max_depth,6.0,21.7321,4.7003,22.4454,32.7763,0.6924,21.325,8.0,67.9067,2.9543
+Baseline (last season's PIM),,,22.9645,3.3373,,33.9517,0.6256,22.7034,,,

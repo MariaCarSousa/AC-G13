@@ -61,13 +61,13 @@ CREATE TEMP TABLE roster AS
 SELECT DISTINCT s.playerID, s.year, s.tmID, p.prev_year
 FROM Scoring s
 JOIN prev_season p ON p.year = s.year
-WHERE s.stint = 1;  -- NEW: starting team only
+WHERE s.stint = 1;
 
 DROP TABLE IF EXISTS roster_players;
 CREATE TEMP TABLE roster_players AS
     SELECT r.year, r.tmID, r.playerID,
            r.year - m.birthYear AS age,
-           m.height, m.weight,  -- as in Master (missing for some players before 1980): clean_analysis_tables.py fills them
+           m.height, m.weight,
            last.GP AS last_GP, last.G AS last_G, last.Pts AS last_Pts, last.PIM AS last_PIM,
            ROW_NUMBER() OVER (PARTITION BY r.year, r.tmID ORDER BY last.Pts DESC) AS pts_order,
            (SELECT COUNT(*) FROM AwardsPlayers a WHERE a.playerID = r.playerID AND a.year < r.year) AS awards
@@ -106,7 +106,7 @@ goalie_roster AS (
     SELECT DISTINCT g.playerID, g.year, g.tmID, p.prev_year
     FROM Goalies g
     JOIN prev_season p ON p.year = g.year
-    WHERE g.stint = 1  -- NEW: starting team only (same reason as the skaters)
+    WHERE g.stint = 1
 )
 SELECT r.year, r.tmID,
        1 - SUM(CASE WHEN last.SA > 0 THEN last.GA END) * 1.0
@@ -123,7 +123,7 @@ GROUP BY r.year, r.tmID;
 conn.executescript("""
 DROP TABLE IF EXISTS continuity;
 CREATE TEMP TABLE continuity AS
-WITH franchise_points AS (   -- Points of each player for each franchise (franchise bc a team may change name, keeping franchID, but it's still the same team) in each season
+WITH franchise_points AS ( -- Points of each player for each franchise (franchise bc a team may change name, keeping franchID, but it's still the same team) in each season
     SELECT s.playerID, s.year, t.franchID, SUM(s.Pts) AS Pts
     FROM Scoring s
     JOIN Teams t ON t.year = s.year AND t.tmID = s.tmID
@@ -236,7 +236,7 @@ SELECT
     -- Targets
     pts_pct, Pts, G, W, goal_diff,
     group_rank,
-    (group_rank - 1.0) / (group_teams - 1) AS rank_norm,  -- 0 = first, 1 = last
+    (group_rank - 1.0) / (group_teams - 1) AS rank_norm, -- 0 = first, 1 = last
     -- The coach-change target is empty for a season without results, because if not then <more than one stint> would be 0 for every team and taken asn an actual result of "no team changed coaches"
     CASE WHEN Pts IS NOT NULL THEN max_stint > 1 END AS coach_changed,
     PIM, pim_pg,
@@ -246,7 +246,7 @@ SELECT
     avg3_pim_pg, prev_league_pim_pg,
     prev_made_playoffs, prev_playoff_wins,
 
-    -- Division strength = mean points % last season of the OTHER teams of the ranking group (a team plays its division rivals most often and is ranked against them, so the same team finishes lower in a strong division)
+    -- Division strength = mean points % last season of the OTHER teams of the ranking group (a team plays its division rivals most often and is ranked against them, so the same team likely finishes lower in a strong division)
     (SUM(prev_pts_pct) OVER division - COALESCE(prev_pts_pct, 0)) / NULLIF(COUNT(prev_pts_pct) OVER division - (prev_pts_pct IS NOT NULL), 0) AS div_rivals_prev_pts_pct,
 
     -- Players of this season with their stats from the season before
@@ -320,12 +320,12 @@ FIRST_YEAR = 1985  # Rows start from 1985 because the development season 1995 ca
 conn = sqlite3.connect(cd.DB_ALL)
 conn.executescript("""
 DROP TABLE IF EXISTS known_nhl;
-CREATE TEMP TABLE known_nhl AS              -- NHL seasons with results, in order
+CREATE TEMP TABLE known_nhl AS
 SELECT year, ROW_NUMBER() OVER (ORDER BY year) AS n
 FROM (SELECT DISTINCT year FROM Teams WHERE lgID = 'NHL' AND Pts IS NOT NULL);
 
 DROP TABLE IF EXISTS player_totals;
-CREATE TEMP TABLE player_totals AS          -- one row per player and season, all his NHL teams
+CREATE TEMP TABLE player_totals AS
 SELECT playerID, year, SUM(PIM) AS pim, SUM(GP) AS gp, COUNT(*) AS stints,
        SUM(G) AS g, SUM(A) AS a, SUM(Pts) AS pts, SUM("+/-") AS plus_minus,
        SUM(COALESCE(PPG, 0) + COALESCE(PPA, 0)) AS pp_points, SUM(COALESCE(SHG, 0) + COALESCE(SHA, 0)) AS sh_points,
@@ -333,10 +333,10 @@ SELECT playerID, year, SUM(PIM) AS pim, SUM(GP) AS gp, COUNT(*) AS stints,
 FROM Scoring
 WHERE lgID = 'NHL'
 GROUP BY playerID, year;
-CREATE INDEX ix_player_totals ON player_totals (playerID, year);  -- the history look-ups below use it
+CREATE INDEX ix_player_totals ON player_totals (playerID, year);
 
 DROP TABLE IF EXISTS player_last_franchise;
-CREATE TEMP TABLE player_last_franchise AS  -- franchise of his LAST team in each season
+CREATE TEMP TABLE player_last_franchise AS
 SELECT s.playerID, s.year, t.franchID
 FROM Scoring s JOIN Teams t ON t.year = s.year AND t.tmID = s.tmID
 WHERE s.lgID = 'NHL'
@@ -345,14 +345,14 @@ WHERE s.lgID = 'NHL'
 CREATE INDEX ix_player_last_franchise ON player_last_franchise (playerID, year);
 
 DROP TABLE IF EXISTS team_pim;
-CREATE TEMP TABLE team_pim AS               -- penalty minutes per game of each team and of the league
+CREATE TEMP TABLE team_pim AS
 SELECT year, franchID, PIM * 1.0 / G AS team_pim_pg,
        SUM(PIM) OVER (PARTITION BY year) * 1.0 / SUM(G) OVER (PARTITION BY year) AS league_pim_pg
 FROM Teams
 WHERE lgID = 'NHL' AND Pts IS NOT NULL;
 
 DROP TABLE IF EXISTS player_start;
-CREATE TEMP TABLE player_start AS           -- the team he starts the season with, in any league: the training seasons from 1985 are all NHL, and a test season in another league still gets its players
+CREATE TEMP TABLE player_start AS
 SELECT playerID, year, tmID, pos, PIM AS pim_start_team
 FROM Scoring
 WHERE stint = 1;
@@ -368,7 +368,7 @@ WITH ctx AS (
 )
 SELECT
     c.playerID, c.year, c.tmID AS team_id, t.franchID, t.name AS team,
-    m.firstName || ' ' || m.lastName AS name,  -- for the predictions slide only
+    m.firstName || ' ' || m.lastName AS name,
     COALESCE(c.pos, m.pos) AS position,
 
     -- Target and end-of-season information

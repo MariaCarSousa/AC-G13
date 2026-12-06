@@ -1,0 +1,25 @@
+era,algorithm,mae,rank_error,spearman,seasons_better_than_baseline
+all seasons (1918-2003),Random forest,9.3531,0.2507,0.5048,57
+all seasons (1918-2003),Ridge,9.3743,0.2506,0.4904,58
+all seasons (1918-2003),Gradient boosting,9.4833,0.2558,0.4842,57
+all seasons (1918-2003),kNN,9.7191,0.268,0.4527,48
+all seasons (1918-2003),Baseline (last season's points %),10.029,0.2604,0.4794,0
+all seasons (1918-2003),Decision tree,10.5979,0.2546,0.4217,41
+1918-1966 (before the 1967 expansion),Random forest,8.3342,0.2583,0.4842,28
+1918-1966 (before the 1967 expansion),Ridge,8.3437,0.2576,0.4547,29
+1918-1966 (before the 1967 expansion),Gradient boosting,8.4224,0.2683,0.4403,28
+1918-1966 (before the 1967 expansion),kNN,8.5515,0.2758,0.437,25
+1918-1966 (before the 1967 expansion),Baseline (last season's points %),8.7139,0.2619,0.4683,0
+1918-1966 (before the 1967 expansion),Decision tree,9.3211,0.2614,0.363,24
+1967-1994,Ridge,10.8553,0.2395,0.544,23
+1967-1994,Gradient boosting,10.9013,0.2399,0.5448,23
+1967-1994,Random forest,10.9085,0.2371,0.5479,23
+1967-1994,kNN,11.4729,0.2625,0.4615,17
+1967-1994,Baseline (last season's points %),12.006,0.2582,0.4985,0
+1967-1994,Decision tree,12.0727,0.2486,0.5211,12
+1995-2003 (development seasons),Random forest,10.0619,0.2521,0.4827,6
+1995-2003 (development seasons),Ridge,10.3771,0.2471,0.5181,6
+1995-2003 (development seasons),kNN,10.6195,0.2434,0.5106,6
+1995-2003 (development seasons),Gradient boosting,10.8476,0.2377,0.5354,6
+1995-2003 (development seasons),Baseline (last season's points %),11.0385,0.2584,0.4806,0
+1995-2003 (development seasons),Decision tree,12.9612,0.237,0.4121,5

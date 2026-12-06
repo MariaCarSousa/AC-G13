@@ -11,7 +11,7 @@ from utils import common_data_funcs as cd
 from utils import common_metric_funcs as cmet
 from utils import common_model_funcs as cm
 from utils import common_plot_funcs as cp
-from utils.separators import section, title
+from utils.separators import section, title, nl
 
 OUT = cd.out_dir("model_evaluation", "final_models")
 COMPARE = cd.OUTPUT / "model_evaluation"
@@ -19,6 +19,7 @@ cp.set_theme()
 pd.set_option("display.width", 220)
 LEARNING_SIZES = [1, 2, 3, 5, 7, 9]
 
+title("Final model evaluation")
 
 def interval(diffs, observed, unit, better_when_negative = True):
     low, high = np.percentile(diffs, [2.5, 97.5])
@@ -28,60 +29,74 @@ def interval(diffs, observed, unit, better_when_negative = True):
 
 # Task A
 def evaluate_a():
-    title("Task (a): final model on the test seasons 2005-2009")
-    rows, per_team, over = [], [], []
+    section("Task A: final model on the test seasons 2005 to 2009")
+    over = []
     rng = np.random.default_rng(0)
-    for year in cm.TEST_YEARS:
-        with cm.Timer() as t:
-            test, pred, base, (alpha, window) = pa.predict_final(year)
-        random_rank = np.mean([pa.rank_error(test, pd.Series(rng.random(len(test)), index = test.index)) for _ in range(200)])
-        rows.append({"test_season": year, "alpha": alpha, "window": window, "rank_error": pa.rank_error(test, pred), "rank_error_baseline": pa.rank_error(test, base), "rank_error_random_order": random_rank, "mae": pa.mae(test, pred), "mae_baseline": pa.mae(test, base), "spearman": pa.spearman_by_group(test, pred), "spearman_baseline": pa.spearman_by_group(test, base), "seconds_choose_fit_predict": t.seconds})
-        real = pa.real_rank(test, "given")
-        per_team.append(pd.DataFrame({"season": year, "model": (pa.predicted_rank(test, "given", pred) - real).abs(), "baseline": (pa.predicted_rank(test, "given", base) - real).abs(), "model_points": ((pred - test[pa.TARGET]) * 2 * test["games"]).abs(), "baseline_points": ((base - test[pa.TARGET]) * 2 * test["games"]).abs()}))
-        train = pa.training_seasons(year, window)
-        fitted = pd.Series(pa.make_model(alpha).fit(train[pa.FEATURES], train[pa.TARGET]).predict(train[pa.FEATURES]), index = train.index)
-        fitted = pa.BLEND * fitted + (1 - pa.BLEND) * train["last_season_points_%"].fillna(train[pa.TARGET].mean())
-        over.append({"test_season": year, "training_mae": pa.mae(train, fitted), "test_mae": pa.mae(test, pred)})
-    res = pd.DataFrame(rows)
-    res["better_than_baseline"] = res["mae"] < res["mae_baseline"]
-    res.round(4).to_csv(OUT / "task_a_per_season.csv", index = False)
-    section("1. Measures per season (setting chosen on the 5 seasons before each one)")
-    print(res.round(3).to_string(index = False))
-    print(f"Mean: rank error {res['rank_error'].mean():.3f} (baseline {res['rank_error_baseline'].mean():.3f}, random order {res['rank_error_random_order'].mean():.3f}); MAE {res['mae'].mean():.2f} standings points per team (baseline {res['mae_baseline'].mean():.2f}); Spearman in the division {res['spearman'].mean():.3f} (baseline {res['spearman_baseline'].mean():.3f}); better than the baseline in {res['better_than_baseline'].sum()} of {len(res)} seasons")
+    for level, name, suffix in pa.LEVELS.values():
+        rows, per_team = [], []
+        for year in cm.TEST_YEARS:
+            with cm.Timer() as t:
+                test, pred, base, (value, window) = pa.predict_final(year, level)
+            random_rank = np.mean([pa.rank_error(test, pd.Series(rng.random(len(test)), index = test.index), level) for _ in range(200)])
+            rows.append({"test_season": year, pa.PARAMETER: value, "window": window, "rank_error": pa.rank_error(test, pred, level), "rank_error_baseline": pa.rank_error(test, base, level), "rank_error_random_order": random_rank, "mae": pa.mae(test, pred), "mae_baseline": pa.mae(test, base), "spearman": pa.spearman_by_group(test, pred, level), "spearman_baseline": pa.spearman_by_group(test, base, level), "seconds_choose_fit_predict": t.seconds})
+            real = pa.real_rank(test, level)
+            per_team.append(pd.DataFrame({"season": year, "model": (pa.predicted_rank(test, level, pred) - real).abs(), "baseline": (pa.predicted_rank(test, level, base) - real).abs(), "model_points": ((pred - test[pa.TARGET]) * 2 * test["games"]).abs(), "baseline_points": ((base - test[pa.TARGET]) * 2 * test["games"]).abs()}))
+            if level == "given":
+                train = pa.training_seasons(year, window)
+                if pa.DROP_OUTLIERS:
+                    train = train[~pa.outliers(train, pa.FEATURES)]
+                fitted = pd.Series(pa.make_model(value).fit(train[pa.FEATURES], train[pa.TARGET]).predict(train[pa.FEATURES]), index = train.index)
+                fitted = pa.BLEND * fitted + (1 - pa.BLEND) * train["last_season_points_%"].fillna(train[pa.TARGET].mean())
+                over.append({"test_season": year, "training_mae": pa.mae(train, fitted), "test_mae": pa.mae(test, pred)})
+        res = pd.DataFrame(rows)
+        res["better_than_baseline"] = res["mae"] < res["mae_baseline"]
+        res.round(4).to_csv(OUT / f"task_a_per_season{suffix}.csv", index = False)
+        print(f"1. Measures per season, {name} ranking (setting chosen on the 5 seasons before each one)")
+        print(res.round(3).to_string(index = False))
+        print(f"Mean: rank error {res['rank_error'].mean():.3f} (baseline {res['rank_error_baseline'].mean():.3f}, random order {res['rank_error_random_order'].mean():.3f}); MAE {res['mae'].mean():.2f} standings points per team (baseline {res['mae_baseline'].mean():.2f}); Spearman within each group {res['spearman'].mean():.3f} (baseline {res['spearman_baseline'].mean():.3f}); better than the baseline in {res['better_than_baseline'].sum()} of {len(res)} seasons")
+        nl()
 
-    section("2. Bootstrap 95% interval (teams resampled inside each season)")
-    per_team = pd.concat(per_team)
-    per_team.to_csv(OUT / "task_a_per_team.csv", index = False)
-    print("Rank error (0 to 1):")
-    ci = [{"measure": "rank error", **interval(cmet.bootstrap(per_team, lambda s: s["model"].mean() - s["baseline"].mean()), per_team["model"].mean() - per_team["baseline"].mean(), "")}]
-    print("MAE (standings points per team):")
-    ci.append({"measure": "MAE", **interval(cmet.bootstrap(per_team, lambda s: s["model_points"].mean() - s["baseline_points"].mean()), per_team["model_points"].mean() - per_team["baseline_points"].mean(), "points")})
-    pd.DataFrame(ci).round(4).to_csv(OUT / "task_a_bootstrap.csv", index = False)
+        print(f"2. Bootstrap 95% interval, {name} ranking (teams resampled within each season)")
+        per_team = pd.concat(per_team)
+        per_team.to_csv(OUT / f"task_a_per_team{suffix}.csv", index = False)
+        print("Rank error (0 to 1):")
+        ci = [{"measure": "rank error", **interval(cmet.bootstrap(per_team, lambda s: s["model"].mean() - s["baseline"].mean()), per_team["model"].mean() - per_team["baseline"].mean(), "")}]
+        print("MAE (standings points per team):")
+        ci.append({"measure": "MAE", **interval(cmet.bootstrap(per_team, lambda s: s["model_points"].mean() - s["baseline_points"].mean()), per_team["model_points"].mean() - per_team["baseline_points"].mean(), "points")})
+        pd.DataFrame(ci).round(4).to_csv(OUT / f"task_a_bootstrap{suffix}.csv", index = False)
+        nl()
+        if level == "given":
+            division = res
 
-    section("3. Overfitting: training seasons vs predicted season")
+    print("3. Overfitting: training seasons vs predicted season (division ranking)")
     over = pd.DataFrame(over)
     print(over.round(2).to_string(index = False))
-    print(f"-> Mean gap {over['test_mae'].mean() - over['training_mae'].mean():+.2f} points per team: the predicted season is harder than the training seasons (compare_a.py, algorithm behaviour: the gap grows as alpha gets smaller).")
+    print(f"--> Mean gap {over['test_mae'].mean() - over['training_mae'].mean():+.2f} points per team: the predicted season is harder than the training seasons (compare_a.py, algorithm behavior: the gap grows as the leaves get smaller).")
     over.round(4).to_csv(OUT / "task_a_overfitting.csv", index = False)
+    nl()
 
-    section("4. Learning curve (development seasons 1995-2003, alpha 100)")
+    value = pa.FS_SETTING[0]
+    print(f"4. Learning curve (development seasons 1995-2003, {pa.PARAMETER} {value})")
     lc = []
     for size in LEARNING_SIZES:
         tr, va = [], []
         for year in [y for y in cm.DEVELOPMENT_YEARS if y in pa.known]:
             train, test = pa.training_seasons(year, size), pa.df[pa.df["year"] == year]
-            m = pa.make_model(100).fit(train[pa.FEATURES], train[pa.TARGET])
+            if pa.DROP_OUTLIERS:
+                train = train[~pa.outliers(train, pa.FEATURES)]
+            m = pa.make_model(value).fit(train[pa.FEATURES], train[pa.TARGET])
             tr.append(pa.mae(train, pa.BLEND * pd.Series(m.predict(train[pa.FEATURES]), index = train.index) + (1 - pa.BLEND) * train["last_season_points_%"].fillna(train[pa.TARGET].mean())))
-            va.append(pa.mae(test, pa.predict(year, size, 100)[1]))
+            va.append(pa.mae(test, pa.predict(year, size, value)[1]))
         lc.append({"training_seasons": size, "training_rows": len(train), "training_mae": np.mean(tr), "validation_mae": np.mean(va)})
     lc = pd.DataFrame(lc)
     print(lc.round(3).to_string(index = False))
     lc.round(4).to_csv(OUT / "task_a_learning_curve.csv", index = False)
-    return res, lc, "MAE (standings points per team)"
+    nl()
+    return division, lc, "MAE (standings points per team)"
 
 # Task B
 def evaluate_b():
-    title("Task (b): final model on the test seasons 2005-2009")
+    section("Task B: final model on the test seasons 2005 to 2009")
     rows, per_team, over = [], [], []
     for year in cm.TEST_YEARS:
         with cm.Timer() as t:
@@ -98,17 +113,19 @@ def evaluate_b():
     res = pd.DataFrame(rows)
     res["auc_above_random"] = res["auc"] > 0.5
     res.round(4).to_csv(OUT / "task_b_per_season.csv", index = False)
-    section("1. Measures per season (setting chosen on the 5 seasons before each one)")
+
+    print("1. Measures per season (setting chosen on the 5 seasons before each one)")
     print(res.round(3).to_string(index = False))
     tp, fp, fn = res["tp"].sum(), res["fp"].sum(), res["fn"].sum()
     changes, teams = res["real_changes"].sum(), sum(len(pb.df[pb.df["year"] == y]) for y in cm.TEST_YEARS)
     random_tp = sum(r["k"] * r["real_changes"] / len(pb.df[pb.df["year"] == r["test_season"]]) for _, r in res.iterrows())
     print(f"Total: {tp} of {changes} changes caught with {res['k'].sum()} teams flagged; precision {tp / (tp + fp):.3f}, recall {tp / (tp + fn):.3f}, F1 {2 * tp / (2 * tp + fp + fn):.3f}")
     print(f"Baselines: k random teams catch {random_tp:.1f} on average (F1 {2 * random_tp / (res['k'].sum() + changes):.3f}); every team flagged: F1 {2 * changes / (teams + changes):.3f}; mean AUC {res['auc'].mean():.3f} (random 0.5), above 0.5 in {res['auc_above_random'].sum()} of {len(res)} seasons")
+    nl()
 
-    section("2. Bootstrap 95% interval of F1 - F1 of k random teams (teams resampled inside each season)")
+    print("2. Bootstrap 95% interval of F1 - F1 of k random teams (teams resampled within each season)")
     per_team = pd.concat(per_team)
-    per_team.to_csv(OUT / "task_a_per_team.csv", index = False)
+    per_team.to_csv(OUT / "task_b_per_team.csv", index = False)
 
     def f1_vs_random(sample):
         g = sample.groupby("season").agg(right = ("right", "sum"), predicted = ("pred", "sum"), changes = ("y", "sum"), teams = ("y", "size"))
@@ -118,13 +135,15 @@ def evaluate_b():
 
     ci = interval(cmet.bootstrap(per_team, f1_vs_random), f1_vs_random(per_team), "F1", better_when_negative = False)
     pd.DataFrame([{"measure": "F1 - random k teams", **ci}]).round(4).to_csv(OUT / "task_b_bootstrap.csv", index = False)
+    nl()
 
-    section("3. Overfitting: training seasons vs predicted season")
+    print("3. Overfitting: training seasons vs predicted season")
     over = pd.DataFrame(over)
     print(over.round(3).to_string(index = False))
     over.round(4).to_csv(OUT / "task_b_overfitting.csv", index = False)
+    nl()
 
-    section("4. Learning curve (development seasons 1995-2003)")
+    print("4. Learning curve (development seasons 1995-2003)")
     lc = []
     value = pb.FS_SETTING[0]
     for size in LEARNING_SIZES:
@@ -133,17 +152,20 @@ def evaluate_b():
             test, prob, pred, k = pb.predict(year, size, value)
             va.append(pb.scores(test, prob, pred, k)["auc"])
             train = pb.training_seasons(year, size)
+            if pb.DROP_OUTLIERS:
+                train = train[~pb.outliers(train, pb.FEATURES)]
             m = pb.make_model(value).fit(train[pb.FEATURES], train[pb.TRAIN_TARGET].astype(int))
             tr.append(cmet.classification(train[pb.TARGET].astype(int), np.zeros(len(train)), cm.score(m, train[pb.FEATURES]))["auc"])
         lc.append({"training_seasons": size, "training_rows": len(train), "training_auc": np.mean(tr), "validation_auc": np.mean(va)})
     lc = pd.DataFrame(lc)
     print(lc.round(3).to_string(index = False))
     lc.round(4).to_csv(OUT / "task_b_learning_curve.csv", index = False)
+    nl()
     return res, lc.rename(columns = {"training_auc": "training_mae", "validation_auc": "validation_mae"}), "AUC (higher is better)"
 
 # Task C
 def evaluate_c():
-    title("Task (c): final model on the test seasons 2005-2009")
+    section("Task C: final model on the test seasons 2005 to 2009")
     rows, per_player, over = [], [], []
     for year in cm.TEST_YEARS:
         with cm.Timer() as t:
@@ -158,22 +180,25 @@ def evaluate_c():
     res = pd.DataFrame(rows)
     res["better_than_baseline"] = res["mae"] < res["mae_baseline"]
     res.round(4).to_csv(OUT / "task_c_per_season.csv", index = False)
-    section("1. Measures per season (setting chosen on the 5 seasons before each one)")
+    print("1. Measures per season (setting chosen on the 5 seasons before each one)")
     print(res.round(3).to_string(index = False))
     print(f"Mean: MAE {res['mae'].mean():.2f} penalty minutes per player (baseline {res['mae_baseline'].mean():.2f}, mean of the last 3 seasons {res['mae_mean_last_3_seasons'].mean():.2f}); Spearman {res['spearman'].mean():.3f} (baseline {res['spearman_baseline'].mean():.3f}); Flyers MAE {res['mae_flyers'].mean():.2f} (baseline {res['mae_flyers_baseline'].mean():.2f})")
+    nl()
 
-    section("2. Bootstrap 95% interval of the MAE (players resampled inside each season)")
+    print("2. Bootstrap 95% interval of the MAE (players resampled within each season)")
     per_player = pd.concat(per_player)
     per_player.to_csv(OUT / "task_c_per_player.csv", index = False)
     ci = interval(cmet.bootstrap(per_player, lambda s: s["model"].mean() - s["baseline"].mean()), per_player["model"].mean() - per_player["baseline"].mean(), "penalty minutes")
     pd.DataFrame([{"measure": "MAE", **ci}]).round(4).to_csv(OUT / "task_c_bootstrap.csv", index = False)
+    nl()
 
-    section("3. Overfitting: training seasons vs predicted season")
+    print("3. Overfitting: training seasons vs predicted season")
     over = pd.DataFrame(over)
     print(over.round(2).to_string(index = False))
     over.round(4).to_csv(OUT / "task_c_overfitting.csv", index = False)
+    nl()
 
-    section("4. Learning curve (development seasons 1995-2003)")
+    print("4. Learning curve (development seasons 1995-2003)")
     lc = []
     value = pc.FS_SETTING[0]
     for size in LEARNING_SIZES:
@@ -187,6 +212,7 @@ def evaluate_c():
     lc = pd.DataFrame(lc)
     print(lc.round(3).to_string(index = False))
     lc.round(4).to_csv(OUT / "task_c_learning_curve.csv", index = False)
+    nl()
     return res, lc, "MAE (penalty minutes per player)"
 
 def read(path):
@@ -205,7 +231,7 @@ def experiment_log(results):
             if git in models.columns:
                 rows.append({"task": task, "step": "algorithms with the settings of the first comparison (git)", "result": f"best {metric.upper()} {better(models[git]):.3f} ({models[git].idxmin() if better is min else models[git].idxmax()})", "decision": "tune the main hyper-parameter of each one"})
             rows.append({"task": task, "step": "each algorithm at the best value of its parameter", "result": f"best {metric.upper()} {better(models[metric]):.3f} ({models[metric].idxmin() if better is min else models[metric].idxmax()})", "decision": "final algorithm: " + mod.ALGORITHM})
-        decisions = {"imputation_study.csv": ("filling missing values", f"kept: {mod.IMPUTER}" + (" (lowest error on the hidden values, without hurting the predictions)" if task == "a" else "")), "imbalance_study.csv": ("imbalance treatments", f"kept: {getattr(mod, 'BALANCE', '')}"), "outlier_study.csv": ("outliers", "kept: outliers removed" if getattr(mod, "DROP_OUTLIERS", False) else "kept: all the training rows (the outliers are real seasons and removing them did not help)"), "target_study.csv": ("target transformation", "kept: the target as it is (the log target did not help)"), "treatments_together.csv": ("treatments together", "")}
+        decisions = {"imputation_study.csv": ("filling missing values", f"kept: {mod.IMPUTER}"), "imbalance_study.csv": ("imbalance treatments", f"kept: {getattr(mod, 'BALANCE', '')}"), "outlier_study.csv": ("outliers", "kept: outliers removed" if getattr(mod, "DROP_OUTLIERS", False) else "kept: all the training rows (the outliers are real seasons and removing them did not help)"), "target_study.csv": ("target transformation", "kept: the target as it is (the log target did not help)"), "treatments_together.csv": ("treatments together", "")}
         for name, (label, decision) in decisions.items():
             t = read(f"compare_{task}/{name}")
             if t.empty:
@@ -215,11 +241,11 @@ def experiment_log(results):
             result = "; ".join(f"{i}: {v:.3f}" for i, v in t[col].items())
             if name == "treatments_together.csv":
                 together_won = t[col].iloc[-1] > t[col].iloc[0] if col == "auc" else t[col].iloc[-1] < t[col].iloc[0]
-                decision = "kept: the treatments together" if together_won else "kept: class weights and outliers removed, each tested on its own (the combination did worse)"
+                decision = "kept: the treatments together" if together_won else "kept: the simple version (the combination did worse)"
             rows.append({"task": task, "step": label, "result": result, "decision": decision})
         files = sorted(fs.glob("summary_*.csv"), key = lambda f: f.stat().st_mtime)
-        s = next((t for t in (pd.read_csv(f) for f in reversed(files)) if (t["task"] == task).any()), pd.DataFrame())
-        s = s[s["task"] == task] if not s.empty else s
+        s = next((t for t in (pd.read_csv(f) for f in reversed(files)) if (t["task"].str.lower() == task).any()), pd.DataFrame())
+        s = s[s["task"].str.lower() == task] if not s.empty else s
         if not s.empty:
             s = s[s["features"] != "current (in the task script)"].set_index("features")
             rows.append({"task": task, "step": "feature sets (validation seasons 2000-2003)", "result": "; ".join(f"{i} ({int(r['n'])}): {r['validation_score']:.3f}" for i, r in s.iterrows()), "decision": f"kept: {'all the candidates' if mod.FEATURES == mod.CANDIDATES else str(len(mod.FEATURES)) + ' features'} ({len(mod.FEATURES)})"})
@@ -229,11 +255,12 @@ def experiment_log(results):
             rows.append({"task": task, "step": "final model on the test seasons 2005-2009", "result": f"{col.upper()} {res[col].mean():.3f}" + (f" vs baseline {res[base].mean():.3f}" if base else " vs random 0.5"), "decision": "the predictions of the test season use this model"})
     log = pd.DataFrame(rows)
     log.to_csv(OUT / "experiment_log.csv", index = False)
-    title("Experiment log")
+    section("Experiment log")
     for task, part in log.groupby("task"):
-        section(f"task ({task})")
+        print(f"Task {task.upper()}:")
         for i, (_, r) in enumerate(part.iterrows(), start = 1):
-            print(f"{i}. {r['step']}\n    {r['result']}\n    -> {r['decision']}")
+            print(f"{i}. {r['step']}\n    {r['result']}\n    --> {r['decision']}")
+        nl()
 
 if __name__ == "__main__":
     tasks = sys.argv[1:] or ["a", "b", "c"]
@@ -245,4 +272,5 @@ if __name__ == "__main__":
         ax.set(title = f"({task}) learning curve, 1995-2003", xlabel = "training seasons", ylabel = label)
         ax.legend()
     cp.save_fig(OUT / "learning_curves.png")
+    nl()
     experiment_log(results)

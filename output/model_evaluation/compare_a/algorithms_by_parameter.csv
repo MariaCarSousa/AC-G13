@@ -1,21 +1,22 @@
-algorithm,parameter,value,mae,mae_std,training_mae,rank_error,spearman,seasons_better_than_baseline,git_setting,fit_ms,predict_ms
-Ridge,alpha,1,10.4717,1.6619,8.8813,0.237,0.5571,5,True,3.217,1.172
-Ridge,alpha,10,10.2954,1.5364,8.93,0.2306,0.5714,5,False,3.1778,1.161
-Ridge,alpha,100,10.1686,1.084,9.277,0.2486,0.5138,6,False,3.2065,1.1448
-Ridge,alpha,1000,10.8357,0.9302,10.254,0.2415,0.5113,5,False,3.1419,1.1929
-kNN,k,5,10.7009,0.9977,8.9282,0.2749,0.3939,4,False,2.7497,3.3649
-kNN,k,15,10.8056,0.6235,9.9355,0.2314,0.5065,6,True,2.9995,2.1364
-kNN,k,30,10.9591,0.8141,10.3014,0.2509,0.486,5,False,2.9737,1.9102
-kNN,k,60,11.2462,1.0641,10.627,0.2579,0.4728,4,False,3.0257,1.864
-Decision tree,max_depth,2,12.5883,5.1352,9.973,0.2283,0.5156,5,False,3.3585,1.2261
-Decision tree,max_depth,4,13.0532,6.6711,7.7292,0.2704,0.3439,5,True,3.376,1.1365
-Decision tree,max_depth,6,14.5398,5.6315,5.1608,0.301,0.3071,2,False,3.5859,1.1231
-Decision tree,max_depth,10,16.1841,5.4584,1.0062,0.3257,0.2388,1,False,3.9644,1.1195
-Random forest,min_samples_leaf,1,10.823,2.6022,3.8844,0.2683,0.4794,6,False,252.8069,59.9002
-Random forest,min_samples_leaf,5,10.6597,2.4415,6.2987,0.2614,0.4964,6,True,257.9543,58.9859
-Random forest,min_samples_leaf,20,10.3822,1.0541,9.1575,0.2365,0.5404,4,False,247.3691,60.6278
-Random forest,min_samples_leaf,50,10.7856,0.9856,10.5408,0.265,0.4852,4,False,252.323,57.1462
-Gradient boosting,n_estimators,50,10.7182,2.0702,8.347,0.2547,0.5126,6,False,37.912,1.5563
-Gradient boosting,n_estimators,100,10.7302,2.1953,7.2895,0.2557,0.5073,6,False,69.6963,1.6072
-Gradient boosting,n_estimators,200,11.0888,2.2897,5.7705,0.2585,0.4785,4,True,130.5869,1.799
-Gradient boosting,n_estimators,400,11.4747,2.4576,3.8725,0.2609,0.4877,4,False,251.7573,1.7087
+algorithm,parameter,value,git_setting,mae,mae_std,training_mae,rank_error,spearman,seasons_better_than_baseline,fit_ms,predict_ms
+Ridge,alpha,0.1,False,11.3513,1.7321,8.6234,0.262,0.4623,4,9.2954,2.7065
+Ridge,alpha,1.0,True,11.2913,1.6963,8.6236,0.262,0.4633,4,6.7817,2.7849
+Ridge,alpha,10.0,False,11.001,1.5187,8.6645,0.2579,0.4838,4,6.6848,2.5264
+Ridge,alpha,100.0,False,10.3771,1.0366,9.0828,0.2471,0.5181,6,6.9147,2.566
+Ridge,alpha,1000.0,False,10.6914,0.8373,10.1325,0.2487,0.5029,6,7.7149,2.5708
+kNN,k,5.0,False,10.9921,1.0717,9.0409,0.2861,0.3756,6,6.4522,24.0482
+kNN,k,15.0,True,10.6195,0.735,9.8903,0.2434,0.5106,6,5.7496,3.2616
+kNN,k,30.0,False,10.7492,0.7786,10.3103,0.233,0.5313,4,6.0,3.3736
+kNN,k,60.0,False,11.4105,1.0016,10.6762,0.2619,0.4664,4,6.192,3.2716
+Decision tree,max_depth,2.0,False,12.9612,6.3772,9.9107,0.237,0.4121,5,6.1161,2.2379
+Decision tree,max_depth,4.0,True,14.1651,7.5376,7.7758,0.2722,0.338,3,7.057,2.3803
+Decision tree,max_depth,6.0,False,15.1418,6.0046,5.1585,0.3059,0.2714,2,8.3004,2.8447
+Decision tree,max_depth,10.0,False,16.2966,5.8572,1.0192,0.3056,0.3026,0,9.6652,2.447
+Random forest,min_samples_leaf,1.0,False,10.0619,0.8819,3.8309,0.2521,0.4827,6,339.3509,78.2396
+Random forest,min_samples_leaf,5.0,True,10.1407,1.2609,7.1433,0.2634,0.4635,7,321.0274,74.6646
+Random forest,min_samples_leaf,20.0,False,10.5418,0.8497,9.5435,0.2481,0.505,6,311.3349,74.9783
+Random forest,min_samples_leaf,50.0,False,11.4909,1.1363,10.7609,0.2482,0.5065,4,291.6201,68.534
+Gradient boosting,n_estimators,50.0,False,10.8476,2.3367,8.226,0.2377,0.5354,6,71.8928,3.5475
+Gradient boosting,n_estimators,100.0,False,10.9144,2.2899,7.076,0.2539,0.5047,6,140.0016,3.2413
+Gradient boosting,n_estimators,200.0,True,11.2098,2.3179,5.6037,0.2673,0.4834,6,275.8054,2.9023
+Gradient boosting,n_estimators,400.0,False,11.6621,2.1894,3.6862,0.2663,0.4628,4,543.3338,3.1144

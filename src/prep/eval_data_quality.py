@@ -45,7 +45,7 @@ USED = {"Teams": teams, "Master": master, "Scoring": scoring, "Goalies": goalies
 RAW_COLUMNS = {name: list(pd.read_sql(f"SELECT * FROM {name} LIMIT 0", conn).columns) for name in USED}
 conn.close()
 WINDOW = (1981, 2009)
-SCOPES = ["all seasons", f"window {WINDOW[0]}-{WINDOW[1]}"] # We'll test two scopes: all seasons vs the seasons we train on and predict (1981 to 2009: predicting 1995 with the longest window and the inner seasons reaches back to 1981)
+SCOPES = ["all seasons", f"window {WINDOW[0]}-{WINDOW[1]}"] # We'll test two scopes: all seasons vs the seasons we train on and predict
 recent_people = set(scoring.loc[scoring["year"].between(*WINDOW), "playerID"]) | set(goalies.loc[goalies["year"].between(*WINDOW), "playerID"]) | set(coaches.loc[coaches["year"].between(*WINDOW), "coachID"])
 
 def scoped(name, scope, rows = None):
@@ -270,7 +270,6 @@ nl()
 
 
 section("4. Inconsistent data (rules)")
-# Each rule is a query that returns the rows breaking it, so they can also be counted by table and scope (section 8)
 broken = [("Teams: W > G", "Teams", sql("SELECT * FROM Teams WHERE W > G")), ("Teams: GF or GA < 0", "Teams", sql("SELECT * FROM Teams WHERE GF < 0 OR GA < 0")), ("Teams: power play goals > power play chances", "Teams", sql("SELECT * FROM Teams WHERE PPG > PPC")), ("Teams: penalty kill goals against > times short-handed", "Teams", sql("SELECT * FROM Teams WHERE PKG > PKC")), ("Scoring: player games > team games", "Scoring", sql("SELECT s.*, t.G AS team_G FROM Scoring s JOIN Teams t ON t.year = s.year AND t.tmID = s.tmID WHERE s.GP > t.G")), ("Scoring: player younger than 16 or older than 50", "Scoring", sql("SELECT s.*, m.birthYear FROM Scoring s JOIN Master m ON m.playerID = s.playerID WHERE s.year - m.birthYear < 16 OR s.year - m.birthYear > 50")), ("Goalies: goals against > shots against", "Goalies", sql("SELECT * FROM Goalies WHERE SA > 0 AND GA > SA")), ("Master: height outside 60-84 inches", "Master", sql("SELECT * FROM Master WHERE playerID IS NOT NULL AND (height < 60 OR height > 84)")), ("Master: weight outside 120-300 pounds", "Master", sql("SELECT * FROM Master WHERE playerID IS NOT NULL AND (weight < 120 OR weight > 300)")), ("Coaches: w + l + t > g", "Coaches", sql("SELECT * FROM Coaches WHERE COALESCE(w, 0) + COALESCE(l, 0) + COALESCE(t, 0) > g")), ("TeamsPost: playoff wins > playoff games", "TeamsPost", sql("SELECT * FROM TeamsPost WHERE W > G"))]
 rules = pd.DataFrame([(rule, len(rows)) for rule, _, rows in broken], columns = ["rule", "rows breaking it"])
 print(rules.to_string(index = False))
@@ -300,7 +299,7 @@ for y in [1994, 2005]:
         plt.annotate(str(y), (spread.loc[y, "games"], spread.loc[y, "spread"]))
 plt.xlabel("games per team in the season")
 plt.ylabel("std of points % between teams")
-plt.title("Spread of points % vs length of the season (colour = season), NHL-only")
+plt.title("Spread of points % vs length of the season (color = season), NHL-only")
 # FIG 06: noise points vs games (correlation)
 save("06_noise_points_vs_games")
 print(f"Correlation games vs spread: {spread['games'].corr(spread['spread']):.2f}")
@@ -372,7 +371,7 @@ print(short[["year", "lgID", "name", "G"]].to_string(index = False))
 print("--> These are all candidates to drop from training, as they are not comparable with regularly full seasons.")
 nl()
 
-# Multivariate outliers: isolation forest on the 4 stats, standardized inside each league-season
+# Multivariate outliers
 z = teams.dropna(subset = stats).copy()
 for s in stats:
     z[s + "_z"] = z.groupby(["year", "lgID"])[s].transform(lambda v: (v - v.mean()) / v.std())
@@ -483,3 +482,4 @@ for scope in SCOPES:
 pd.concat(summaries).to_csv(OUT / "data_quality_dimensions.csv", index = False)
 
 print(f"\nAll plots and tables saved in {cd.rel(OUT)}/.")
+nl()

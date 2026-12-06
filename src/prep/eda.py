@@ -13,7 +13,9 @@ from sklearn.preprocessing import StandardScaler
 
 from utils import common_data_funcs as cd
 from utils import common_plot_funcs as cp
-from utils.separators import title
+from utils.separators import title, section, nl
+
+title("Exploratory data analysis")
 
 OUT = cd.out_dir("data_exploration")
 sns.set_theme(style = "whitegrid")
@@ -38,30 +40,31 @@ def save(name):
 def save_tight(name):
     plt.savefig(OUT / f"{name}.png", dpi = 120, bbox_inches = "tight")
     plt.close()
-    print(f"  saved {cd.rel(OUT / f'{name}.png')}")
+    print(f"  Saved {cd.rel(OUT / f'{name}.png')}")
 
 
-title("1. Meet the data")
+section("1. Meet the data")
 rows = sql("SELECT (SELECT COUNT(*) FROM Teams) AS teams, (SELECT COUNT(*) FROM Master WHERE playerID IS NOT NULL) AS players, (SELECT COUNT(*) FROM Scoring) AS scoring").iloc[0]
 print(pd.DataFrame([("Teams", "one team in one season", rows["teams"]), ("Master", "one person (player or coach)", rows["players"]), ("Scoring", "one player in one team in one season (stint)", rows["scoring"]), ("team_seasons.csv", "one team in one season, with targets and features", len(df))], columns = ["table", "one row is...", "rows"]).to_string(index = False))
 years = df["year"]
-print("\nSeasons:", years.min(), "to", years.max(), "| missing seasons after 1917:", sorted(set(range(1917, 2010)) - set(years)))
+nl()
+print("Seasons:", years.min(), "to", years.max(), "| missing seasons after 1917:", sorted(set(range(1917, 2010)) - set(years)))
 
-# FIG 01: team-seasons per league and decade
 counts = df.groupby(["decade", "league"]).size().unstack(fill_value = 0)
 plt.figure(figsize = (8, 5))
 sns.heatmap(counts, annot = True, fmt = "d", cmap = "Blues", cbar = False)
 plt.title("Team-seasons per league and decade")
 save("01_teams_per_league_decade")
-print("-> The NHL is almost all the data; other leagues (WHA, PCHA, etc.) are short and old.")
+print("--> The NHL is almost all the data; other leagues (WHA, PCHA, etc.) are short and old.") # oops
+nl()
 
-print("\nSummary of the targets (all seasons):")
+print("Summary of the targets (all seasons):")
 print(df[["points_%", "penalty_minutes_per_game", "coach_changed_in_season"]].astype(float).describe().round(3))
+nl()
 
 
-title("2. One variable: what do the targets look like?")
+section("2. One variable: what do the targets look like?")
 
-# FIG 02: the three targets in the recent seasons
 fig, axes = plt.subplots(1, 3, figsize = (16, 4))
 sns.histplot(recent["points_%"], bins = 25, ax = axes[0])
 axes[0].axvline(0.5, color = "k", ls = "--")
@@ -74,9 +77,12 @@ for i, v in enumerate(changes.values):
     axes[2].annotate(f"{v} ({v / changes.sum():.0%})", (i, v), ha = "center", va = "bottom")
 axes[2].set_title("coach changed during the season (1995-2009)")
 save("02_targets")
+nl()
+
 print(f"points %: mean {recent['points_%'].mean():.3f}, median {recent['points_%'].median():.3f}" " -> above .500 because since 1999 a team losing in overtime (or shootout) also gets 1 point")
 print(f"coach changes: {changes[1]} of {changes.sum()} ({changes[1] / changes.sum():.1%})," f" imbalance ratio {changes[0] / changes[1]:.1f} to 1 -> (b) is evaluated with F1/AUC, not accuracy")
 print(f"always predicting 'no change' would have accuracy {changes[0] / changes.sum():.1%} and find no change at all")
+nl()
 
 # FIG 03: penalty minutes per game in three views of the same column (all seasons; all seasons with log-scaled counts; 1995-2009 only)
 pim = df["penalty_minutes_per_game"].dropna()
@@ -91,10 +97,10 @@ axes[2].axvline(recent["penalty_minutes_per_game"].mean(), color = "#C44E52", ls
 axes[2].set(title = "1995-2009 only", xlabel = "penalty minutes per game")
 axes[2].legend()
 save("03_penalty_minutes_three_views")
-print(f"-> Right-skewed with a long tail of high values (mostly the 1980s); std all seasons" f" {pim.std():.1f}, 1995-2009 only {recent['penalty_minutes_per_game'].std():.1f}: inside one era it is narrower, so (c) trains on recent seasons.")
+print(f"--> Right-skewed with a long tail of high values (mostly the 1980s); std all seasons" f" {pim.std():.1f}, 1995-2009 only {recent['penalty_minutes_per_game'].std():.1f}: inside one era it is narrower, so (c) trains on recent seasons.")
+nl()
 
-
-title("3. Two variables: how does each target change with the features?")
+section("3. Two variables: how does each target change with the features?")
 
 # FIG 04: points % this season vs last season
 fig, axes = plt.subplots(1, 2, figsize = (14, 5))
@@ -109,11 +115,12 @@ axes[1].set(xlabel = "points % last season", ylabel = "points % this season", ti
 save("04_points_last_vs_this")
 r = recent[["last_season_points_%", "points_%"]].corr().iloc[0, 1]
 slope = np.polyfit(recent["last_season_points_%"].dropna(), recent.loc[recent["last_season_points_%"].notna(), "points_%"], 1)[0]
+nl()
 print(f"(a) correlation last vs this season: {r:.2f}, slope {slope:.2f}")
-print("-> Strong link (the baseline is good), but the slope is below 1: good teams get a bit worse and")
-print("   bad teams a bit better (regression to the mean). For (a), Ridge can learn that but the baseline cannot.")
+print("--> Strong link (the baseline is good), but the slope is below 1: good teams get a bit worse and")
+print("    bad teams a bit better (regression to the mean).")
+nl()
 
-# FIG 05: points % by category; checks whether a new coach, playoffs or 20-goal scorers change the coming season
 fig, axes = plt.subplots(1, 3, figsize = (16, 4.5))
 sns.boxplot(data = recent, x = "last_season_made_playoffs", y = "points_%", ax = axes[0])
 axes[0].set(xlabel = "made the playoffs last season (0/1)")
@@ -123,13 +130,14 @@ sns.boxplot(data = recent, x = "players_with_20_goals", y = "points_%", ax = axe
 axes[2].set(xlabel = "players who scored 20+ goals last season")
 fig.suptitle("points % by category (1995-2009)")
 save("05_points_by_category")
+nl()
 new = recent.groupby("coach_new_this_season")[["last_season_points_%", "points_%"]].median().round(3)
 new.columns = ["median points % last season", "median points % this season"]
 print(new.to_string())
-print("-> Teams that start with a new coach were worse last season, but this season they are about")
-print("   as good as the others, so for (a) a new coach alone says little about the coming season.")
+print("--> Teams that start with a new coach were worse last season, but this season they are about")
+print("    as good as the others, so for (a) a new coach alone says little about the coming season.")
+nl()
 
-# FIG 06: coach change rate per feature, with 95% confidence intervals
 b = recent.copy()
 b["changed"] = b["coach_changed_in_season"].astype(float)
 b["points_%_last_season_5_groups"] = pd.qcut(b["last_season_points_%"], 5, labels = ["worst", "2", "3", "4", "best"])
@@ -141,28 +149,31 @@ for ax, (x, label) in zip(axes, [("points_%_last_season_5_groups", "points % las
     ax.set(xlabel = label, ylabel = "share of teams changing coach")
 fig.suptitle("coach change rate by feature, with 95% confidence intervals (dashed = overall rate)")
 save("06_coach_change_rate_by_feature")
+nl()
 rate = b.groupby("points_%_last_season_5_groups", observed = True)["changed"].mean()
-print("\n(b) share of teams changing coach, by points % last season (5 groups):")
+print("(b) share of teams changing coach, by points % last season (5 groups):")
 print(rate.round(3).to_string())
-print("-> Weaker teams change coach a bit more often, but the confidence intervals overlap: no single")
-print("   feature separates the classes well, so (b) is a hard prediction problem.")
+print("--> Weaker teams change coach a bit more often, but the confidence intervals overlap: no single")
+print("    feature separates the classes well, so (b) is a hard prediction problem.")
+nl()
 
-# FIG 07: two features at once as a heatmap (interaction between two features)
 pivot = b.pivot_table(index = "points_%_last_season_5_groups", columns = "coach_new_this_season", values = "changed", aggfunc = "mean", observed = True)
 cnt = b.pivot_table(index = "points_%_last_season_5_groups", columns = "coach_new_this_season", values = "changed", aggfunc = "count", observed = True)
 plt.figure(figsize = (6, 5))
-sns.heatmap(pivot, annot = pivot.map(lambda v: f"{v:.0%}") + "\n(n=" + cnt.astype(str) + ")", fmt = "", cmap = "Reds", cbar_kws = {"label": "share changing coach"})
+sns.heatmap(pivot, annot = pivot.map(lambda v: f"{v:.0%}") + "(n=" + cnt.astype(str) + ")", fmt = "", cmap = "Reds", cbar_kws = {"label": "share changing coach"})
 plt.xlabel("new coach before the season (0/1)")
 plt.ylabel("points % last season (5 groups)")
 plt.title("coach change rate by two features")
 save("07_coach_change_heatmap")
-print("\n(b) coach change rate by points % last season (rows) and new coach before the season (columns):")
+nl()
+print("(b) coach change rate by points % last season (rows) and new coach before the season (columns):")
 print(pivot.round(2).to_string())
-print("-> For (b), together the two features say more than each alone: a weak team that kept its coach changes")
-print("   them much more often than a weak team that just hired one (the new coach gets time).")
+print("--> For (b), together the two features say more than each alone: a weak team that kept its coach changes")
+print("    them much more often than a weak team that just hired one (the new coach gets time).")
+nl()
 
 
-title("4. Time: how does the league change?")
+section("4. Time: how does the league change?")
 # FIG 08: league averages per season (small multiples)
 yearly = sql("""SELECT lgID, year, AVG(GF * 1.0 / G) AS goals_per_game, AVG(PIM * 1.0 / G) AS penalty_minutes_per_game, AVG(PPG * 1.0 / PPC) AS "power_play_%" FROM Teams WHERE lgID IN ('NHL', 'WHA') AND G IS NOT NULL GROUP BY lgID, year ORDER BY lgID, year""").melt(id_vars = ["lgID", "year"], var_name = "stat")
 g = sns.relplot(data = yearly, x = "year", y = "value", hue = "lgID", row = "stat", kind = "line", height = 2.8, aspect = 4, facet_kws = {"sharey": False})
@@ -171,16 +182,16 @@ g.fig.suptitle("League averages per season (small multiples)", y = 1.01)
 save_tight("08_league_over_time")
 print("-> After the high-scoring first seasons, goals per game peak again in the early 1980s and fall after; penalty minutes peak in the late 1980s.")
 print("   The 'normal' values change with the era, so we compare teams inside their season.")
-print("\nSpread (std) of points % per era (NHL):")
+nl()
+print("Spread (std) of points % per era (NHL):")
 spread = df[df["league"] == "NHL"].groupby("era", observed = True)["points_%"].std()
 print(spread.round(3).to_string())
-print("-> The league became more balanced, given modern seasons have a smaller spread of points %.")
+print("--> The league became more balanced, given modern seasons have a smaller spread of points %.")
+nl()
 
-
-title("5. Many variables")
-feats = [c for c in recent.columns if c.startswith(("last_", "players_", "goalies_", "coach_")) and c != "coach_id" and not c.startswith("coach_changed_in_season")]  # features only (the coach-change targets also start with "coach_")
+section("5. Many variables")
+feats = [c for c in recent.columns if c.startswith(("last_", "players_", "goalies_", "coach_")) and c != "coach_id" and not c.startswith("coach_changed_in_season")]
 rel = pd.DataFrame({"points %": recent[feats].corrwith(recent["points_%"], method = "spearman"), "coach change": recent[feats].corrwith(recent["coach_changed_in_season"].astype(float), method = "spearman"), "penalty minutes": recent[feats].corrwith(recent["penalty_minutes_per_game"], method = "spearman")})
-# FIG 09: Spearman correlation of each feature with each target
 plt.figure(figsize = (9, 11))
 sns.heatmap(rel, annot = True, fmt = ".2f", cmap = "RdBu_r", center = 0, vmin = -0.8, vmax = 0.8, cbar = False)
 plt.title("Spearman correlation of each feature with each target (1995-2009)")
@@ -189,28 +200,27 @@ for task, c in zip(["(a)", "(b)", "(c)"], rel.columns):
     weak = rel.index[rel[c].abs() < 0.05].tolist()
     print(f"{task} {c}: strongest {rel[c].abs().idxmax()} ({rel[c][rel[c].abs().idxmax()]:.2f});" f" almost unrelated (|rho| < 0.05): {weak}")
 
-# FIG 10: box plots per feature, split by the target; features standardized so they share one axis
 NAMES = {"last_season_points_%": "points % last season", "last_season_goals_for_per_game": "goals for per game last season", "last_season_goals_against_per_game": "goals against per game last season", "top3_players_points_per_game": "top-3 players' points per game", "goalies_last_season_save_%": "goalies' save % last season", "coach_win_%": "coach's career win %"}
 CHANGE_NAMES = {0: "kept coach", 1: "changed coach"}
-CHANGE_COLOURS = {CHANGE_NAMES[k]: v for k, v in CHANGE_PALETTE.items()}
+CHANGE_COLORS = {CHANGE_NAMES[k]: v for k, v in CHANGE_PALETTE.items()}
 box_cols = list(NAMES)
 bx = recent[box_cols + ["coach_changed_in_season"]].dropna()
 bx[box_cols] = (bx[box_cols] - bx[box_cols].mean()) / bx[box_cols].std()
 bx = bx.rename(columns = NAMES).melt(id_vars = "coach_changed_in_season", var_name = "feature", value_name = "standardized value")
 bx["coach"] = bx["coach_changed_in_season"].astype(int).map(CHANGE_NAMES)
 plt.figure(figsize = (16, 5.5))
-ax = sns.boxplot(data = bx, x = "feature", y = "standardized value", hue = "coach", hue_order = list(CHANGE_NAMES.values()), palette = CHANGE_COLOURS, gap = 0.1)
-ax.set_xticks(ax.get_xticks(), [t.get_text().replace(" last season", "\nlast season") for t in ax.get_xticklabels()])
+ax = sns.boxplot(data = bx, x = "feature", y = "standardized value", hue = "coach", hue_order = list(CHANGE_NAMES.values()), palette = CHANGE_COLORS, gap = 0.1)
+ax.set_xticks(ax.get_xticks(), [t.get_text().replace(" last season", "last season") for t in ax.get_xticklabels()])
 plt.xlabel("")
 plt.legend(title = None)
 plt.title("Features of teams that changed coach vs kept it, standardized, 1995-2009 (dots: beyond 1.5 IQR)")
 save("10_boxplots_coach_change")
 gap = bx.groupby(["feature", "coach"])["standardized value"].median().unstack()
 diff = gap["changed coach"] - gap["kept coach"]
-print(f"-> Teams that changed coach differ most in {diff.abs().idxmax()} (median {diff[diff.abs().idxmax()]:+.2f} std), but the boxes of the two classes overlap for every feature: for (b) no feature alone separates them.")
+print(f"--> Teams that changed coach differ most in {diff.abs().idxmax()} (median {diff[diff.abs().idxmax()]:+.2f} std), but the boxes of the two classes overlap for every feature: for (b) no feature alone separates them.")
+nl()
 
-
-title("6. PCA of the team features")
+section("6. PCA of the team features")
 FEATURES_A = [c for c in recent.columns if c.startswith(("last_", "players_", "goalies_", "coach_")) and c != "coach_id" and not c.startswith("coach_changed")]
 mod = recent[recent["year"].between(2005, 2009)]
 Z = make_pipeline(SimpleImputer(strategy = "median"), StandardScaler()).fit_transform(mod[FEATURES_A])
@@ -224,7 +234,7 @@ for k in range(3):
     rho = pd.Series(scores[:, k]).corr(mod["points_%"].reset_index(drop = True), method = "spearman")
     top = loadings[f"PC{k + 1}"].abs().sort_values(ascending = False).index[:4]
     print(f"PC{k + 1}: Spearman with points % {rho:+.2f}; main features {list(top)}")
-# FIG 11: scree plot and the team-seasons on the first two components
+
 fig, axes = plt.subplots(1, 2, figsize = (16, 6.5), gridspec_kw = {"width_ratios": [1, 2]})
 axes[0].bar(range(1, len(explained) + 1), explained, color = "#4C72B0")
 axes[0].plot(range(1, len(explained) + 1), np.cumsum(explained), color = "#C44E52", marker = ".", label = "cumulative")
@@ -232,20 +242,19 @@ axes[0].set(xlabel = "component", ylabel = "share of variance", title = "scree p
 axes[0].legend()
 sc = axes[1].scatter(scores[:, 0], scores[:, 1], c = mod["points_%"], cmap = "viridis", s = 25)
 plt.colorbar(sc, ax = axes[1], label = "points % (this season)")
-axes[1].set(xlabel = f"PC1 ({explained[0]:.0%})", ylabel = f"PC2 ({explained[1]:.0%})", title = "team-seasons 2005-2009 on the first two components, coloured by points %")
+axes[1].set(xlabel = f"PC1 ({explained[0]:.0%})", ylabel = f"PC2 ({explained[1]:.0%})", title = "team-seasons 2005-2009 on the first two components, colored by points %")
 save("11_pca")
-print("-> One component (team quality last season) carries most of what predicts points %, the other features add small corrections, which is why a shrinkage model (Ridge) should fit task A.")
+print("--> One component (team quality last season) carries most of what predicts points %, the other features add small corrections.")
+nl()
 
 
-title("7. Association rules -> coach change")
-# Every team-season is a "basket" of conditions; we look for the combinations after which a coach change is most likely
+section("7. Association rules -> coach change")
 b = recent[recent["coach_changed_in_season"].notna()].copy()
 b["change"] = b["coach_changed_in_season"].astype(int)
 base_rate = b["change"].mean()
 print(f"{len(b)} team-seasons, {b['change'].sum()} changes, base rate {base_rate:.3f}")
 
 def conditions(r):
-    # the conditions of one team-season, as items
     items = set()
     pts = r["last_season_points_%"]
     if pd.notna(pts):
@@ -266,42 +275,40 @@ baskets = b.apply(conditions, axis = 1).tolist()
 change = b["change"].values
 min_support = 0.03
 frequent, level = {}, [frozenset([i]) for i in sorted(set().union(*baskets))]
-for size in range(1, 4):  # Apriori: a set can only be frequent if all its subsets are
+for size in range(1, 4):
     counts = {c: np.array([c <= bk for bk in baskets]) for c in level}
     kept = {c: m for c, m in counts.items() if m.mean() >= min_support}
     frequent.update(kept)
     items = sorted(set().union(*kept)) if kept else []
     level = list({c | frozenset([i]) for c in kept for i in items if i not in c and all(frozenset(sub) in kept for sub in combinations(c | frozenset([i]), size))})
-rules = pd.DataFrame([{"conditions": " + ".join(sorted(c)), "n_conditions": len(c), "support": m.mean(), "teams": int(m.sum()), "confidence": change[m].mean(), "lift": change[m].mean() / base_rate} for c, m in frequent.items()]).sort_values(["lift", "conditions"], ascending = [False, True])  # ties in alphabetical order, so the output is the same in every run
+rules = pd.DataFrame([{"conditions": " + ".join(sorted(c)), "n_conditions": len(c), "support": m.mean(), "teams": int(m.sum()), "confidence": change[m].mean(), "lift": change[m].mean() / base_rate} for c, m in frequent.items()]).sort_values(["lift", "conditions"], ascending = [False, True]) # ties in alphabetical order, so the output is the same in every run
 rules.round(4).to_csv(OUT / "12_association_rules.csv", index = False)
-print(f"\n{len(rules)} frequent condition sets (support >= {min_support:.0%}). Highest lift (at least 15 team-seasons):")
+print(f"{len(rules)} frequent condition sets (support >= {min_support:.0%}). Highest lift (at least 15 team-seasons):")
 print(rules[rules["teams"] >= 15].head(8).round(3).to_string(index = False))
+nl()
 print("Lowest lift (safest coaches):")
 print(rules[rules["teams"] >= 15].tail(4).round(3).to_string(index = False))
 riskiest, safest = rules[rules["teams"] >= 15].iloc[0], rules[rules["teams"] >= 15].tail(4)
-print(f"-> For task B, the riskiest combination is '{riskiest['conditions']}' ({riskiest['confidence']:.0%} changes, {riskiest['lift']:.1f} times the base rate),")
-print(f"   and {safest['conditions'].str.contains('first job').sum()} of the 4 safest involve a coach in his first job.")
-# FIG 12: the rules by support, confidence and lift
+print(f"--> For task B, the riskiest combination is '{riskiest['conditions']}' ({riskiest['confidence']:.0%} changes, {riskiest['lift']:.1f} times the base rate),")
+print(f"    and {safest['conditions'].str.contains('first job').sum()} of the 4 safest involve a coach in his first job.")
 plt.figure(figsize = (9, 6))
 sc = plt.scatter(rules["support"], rules["confidence"], c = rules["lift"], s = 20 + 15 * rules["n_conditions"] ** 2, cmap = "coolwarm", vmin = 0, vmax = 2.5, edgecolor = "k", lw = 0.3)
 plt.colorbar(sc, label = "lift (1 = no effect)")
 plt.axhline(base_rate, color = "k", ls = "--", lw = 1, label = f"base rate {base_rate:.0%}")
-for i, (_, r) in enumerate(rules[rules["teams"] >= 15].head(3).iterrows()):  # labels staggered so they don't overlap
+for i, (_, r) in enumerate(rules[rules["teams"] >= 15].head(3).iterrows()):
     plt.annotate(r["conditions"], (r["support"], r["confidence"]), fontsize = 7, xytext = (8, 4 - 11 * i), textcoords = "offset points", arrowprops = {"arrowstyle": "-", "lw": 0.5})
 plt.xlabel("support (share of team-seasons)")
 plt.ylabel("confidence (change rate)")
 plt.title("association rules -> coach change (bigger dot = more conditions)")
 plt.legend()
 save("12_association_rules")
+nl()
 
-
-title("8. Penalty minutes of the players")
-# Players (not teams): the shape of their penalty minutes, positions, what is stable from one season to the next, the drift, and which types of players exist
+section("8. Penalty minutes of the players")
 pl = pd.read_csv(cd.PREPARED / "player_seasons.csv")
 pl = pl[pl["pim"].notna()]
 p05 = pl[pl["year"].between(2005, 2009)]
 
-# FIG 13: penalty minutes of the players in the season, log-scaled counts (skewed, many zeros, a long tail of a few heavily penalized players)
 share_100 = (p05["pim"] >= 100).mean()
 minutes_100 = p05.loc[p05["pim"] >= 100, "pim"].sum() / p05["pim"].sum()
 print(f"2005-2009: {len(p05)} player-seasons, median {p05['pim'].median():.0f} PIM, mean {p05['pim'].mean():.1f}, skewness {p05['pim'].skew():.2f}, zeros {(p05['pim'] == 0).mean():.1%}")
@@ -315,24 +322,24 @@ plt.ylabel("player-seasons (log-scaled counts)")
 plt.title("Penalty minutes of the players, 2005-2009")
 plt.legend()
 save("13_pim_distribution")
-print(f"-> For task C, the target is right-skewed: {share_100:.0%} of the players take {minutes_100:.0%} of the minutes, so the largest errors will come from a few heavily penalized players.")
+print(f"--> For task C, the target is right-skewed: {share_100:.0%} of the players take {minutes_100:.0%} of the minutes, so the largest errors will come from a few heavily penalized players.")
+nl()
 
-# FIG 14: penalty minutes per game (players with 20+ games) by position
 regular = p05[p05["gp"] >= 20].assign(pim_per_game = lambda d: d["pim"] / d["gp"])
 by_position = regular.groupby("position")["pim_per_game"].median()
-print("\nMedian PIM per game by position (20+ games):", by_position.round(2).to_dict())
+print("Median PIM per game by position (20+ games):", by_position.round(2).to_dict())
 plt.figure(figsize = (8, 5))
 sns.boxplot(data = regular, x = "position", y = "pim_per_game", order = ["C", "L", "R", "D", "G"], showfliers = False, color = "#4C72B0")
 plt.title("PIM per game by position (players with 20+ games, 2005-2009)")
 plt.ylabel("penalty minutes per game")
 save("14_pim_per_game_by_position")
-print(f"-> Defencemen take the most penalty minutes per game ({by_position['D']:.2f}) and goalies almost none ({by_position['G']:.2f}): position is a feature for (c).")
+print(f"--> Defencemen take the most penalty minutes per game ({by_position['D']:.2f}) and goalies almost none ({by_position['G']:.2f}): position is a feature for (c).")
+nl()
 
-# FIG 15: what is stable from one season to the next, the rate (PIM per game) or the games? Spearman on players who played both seasons; colour = games this season
 both = pl[pl["year"].between(2005, 2009) & (pl["last_season_gp"] >= 20) & (pl["gp"] >= 1)].copy()
 both["rate"], both["last_rate"] = both["pim"] / both["gp"], both["last_season_pim"] / both["last_season_gp"]
-print(f"\nSeason to season (players with 20+ games last season): Spearman of PIM per game {both['rate'].corr(both['last_rate'], method = 'spearman'):.2f}, of games played {both['gp'].corr(both['last_season_gp'], method = 'spearman'):.2f}")
-print("-> The rate is a stable trait of the player; games played (injuries, demotions) is what changes. For (c), the past rate is a reliable feature and the games are the hard part.")
+print(f"Season to season (players with 20+ games last season): Spearman of PIM per game {both['rate'].corr(both['last_rate'], method = 'spearman'):.2f}, of games played {both['gp'].corr(both['last_season_gp'], method = 'spearman'):.2f}")
+print("--> The rate is a stable trait of the player; games played (injuries, demotions) is what changes. For (c), the past rate is a reliable feature and the games are the hard part.")
 plt.figure(figsize = (8, 6.5))
 sc = plt.scatter(both["last_season_pim"], both["pim"], c = both["gp"], cmap = "viridis", s = 8, alpha = 0.6)
 plt.colorbar(sc, label = "games played this season")
@@ -342,13 +349,12 @@ plt.xlabel("PIM last season")
 plt.ylabel("PIM this season")
 plt.title("PIM this vs last season: big drops are players who played few games (dark)")
 save("15_pim_last_vs_this_by_games")
+nl()
 
-# Drift: median PIM per game of regular players, by season
 trend = pl[pl["gp"] >= 20].assign(rate = lambda d: d["pim"] / d["gp"]).groupby("year")["rate"].median()
-print("\nMedian PIM per game (20+ games) by season:", trend.loc[2000:].round(3).to_dict())
-print(f"-> After the 2005 rule changes the median rate jumped to {trend[2005]:.2f} and fell every season after, to {trend[2009]:.2f}: the level drifts, so (c) trains on recent seasons.")
+print("Median PIM per game (20+ games) by season:", trend.loc[2000:].round(3).to_dict())
+print(f"--> After 2005, the median rate jumped to {trend[2005]:.2f} and fell every season after, to {trend[2009]:.2f}: the level drifts, so (c) trains on recent seasons.")
 
-# FIG 16: player archetypes, k-means on the playing style of last season (skaters with 20+ games), standardized; k chosen with the silhouette (how well separated) and the elbow (within-groups sum of squares)
 style = ["last_season_points_per_game", "last_season_pp_points_per_game", "last_season_sh_points_per_game", "last_season_shots_per_game", "last_season_plus_minus_per_game", "last_3_seasons_pim_per_game", "height", "weight"]
 sk = pl[pl["year"].between(2005, 2009) & (pl["position"] != "G") & (pl["last_season_gp"] >= 20)].dropna(subset = style)
 Zs = StandardScaler().fit_transform(sk[style])
@@ -358,9 +364,11 @@ for k in range(2, 9):
     k_rows.append({"k": k, "inertia": km.inertia_, "silhouette": silhouette_score(Zs, km.labels_, sample_size = 2000, random_state = 0)})
 k_table = pd.DataFrame(k_rows).set_index("k")
 k_table.round(3).to_csv(OUT / "16_kmeans_choice.csv")
-print("\nk-means: choice of k (silhouette: higher = better separated; inertia = within-groups sum of squares: look for the elbow)")
+nl()
+print("k-means: choice of k (silhouette: higher = better separated; inertia = within-groups sum of squares: look for the elbow)")
 print(k_table.round(3).to_string())
-# The silhouette is low for every k and there is no clear elbow, meaning that playing styles are a continuum and dont form well-separated groups. k = 4 is used for interpretation (roles hockey people recognize); the clusters describe the players and are not set features
+nl()
+
 K = 4
 km = KMeans(K, n_init = 10, random_state = 0).fit(Zs)
 sk = sk.assign(archetype = km.labels_)
@@ -370,11 +378,12 @@ profile["share_defencemen"] = sk.groupby("archetype")["position"].apply(lambda s
 profile.round(2).to_csv(OUT / "16_archetype_profiles.csv")
 print("Profiles (means; pim = penalty minutes in the season predicted):")
 print(profile.round(2).to_string())
+nl()
 top_type = profile["pim"].idxmax()
 others = profile.drop(index = top_type)
-print(f"-> For (c), the most penalized archetype ({top_type}: {profile.loc[top_type, 'pim']:.0f} PIM vs {others['pim'].min():.0f}-{others['pim'].max():.0f} for the others) mixes positions ({profile.loc[top_type, 'share_defencemen']:.0%} defencemen)")
-print(f"   and stands out by its past PIM rate ({profile.loc[top_type, 'last_3_seasons_pim_per_game']:.2f} per game vs at most {others['last_3_seasons_pim_per_game'].max():.2f}) and size: position alone does not find these players,")
-print("   so (c) also needs the past PIM rate, height and weight as features.")
+print(f"--> For (c), the most penalized archetype ({top_type}: {profile.loc[top_type, 'pim']:.0f} PIM vs {others['pim'].min():.0f}-{others['pim'].max():.0f} for the others) mixes positions ({profile.loc[top_type, 'share_defencemen']:.0%} defencemen)")
+print(f"    and stands out by its past PIM rate ({profile.loc[top_type, 'last_3_seasons_pim_per_game']:.2f} per game vs at most {others['last_3_seasons_pim_per_game'].max():.2f}) and size: position alone does not find these players,")
+print("    so (c) also needs the past PIM rate, height and weight as features.")
 pca2 = PCA(2).fit(Zs)
 xy = pca2.transform(Zs)
 fig, axes = plt.subplots(1, 3, figsize = (20, 5.5), gridspec_kw = {"width_ratios": [1, 1, 2]})
@@ -388,5 +397,6 @@ for a in range(K):
 axes[2].set(xlabel = f"PC1 ({pca2.explained_variance_ratio_[0]:.0%})", ylabel = f"PC2 ({pca2.explained_variance_ratio_[1]:.0%})", title = "player archetypes on the first two principal components")
 axes[2].legend(fontsize = 8, markerscale = 3)
 save("16_player_archetypes")
+nl()
 
-print(f"\nAll plots saved in {cd.rel(OUT)}/")
+print(f"All plots and tables saved in {cd.rel(OUT)}/.")

@@ -1,6 +1,7 @@
-algorithm,parameter,value,mae,mae_std,mae_with_git_setting,rank_error,spearman,seasons_better_than_baseline,fit_ms,predict_ms
-Ridge,alpha,100,10.1686,1.084,10.4717,0.2486,0.5138,6,3.2065,1.1448
-Random forest,min_samples_leaf,20,10.3822,1.0541,10.6597,0.2365,0.5404,4,247.3691,60.6278
-kNN,k,5,10.7009,0.9977,10.8056,0.2749,0.3939,4,2.7497,3.3649
-Gradient boosting,n_estimators,50,10.7182,2.0702,11.0888,0.2547,0.5126,6,37.912,1.5563
-Decision tree,max_depth,2,12.5883,5.1352,13.0532,0.2283,0.5156,5,3.3585,1.2261
+algorithm,parameter,value,mae,mae_std,mae_with_git_setting,training_mae,rank_error,spearman,seasons_better_than_baseline,fit_ms,predict_ms
+Random forest,min_samples_leaf,1.0,10.0619,0.8819,10.1407,3.8309,0.2521,0.4827,6.0,339.3509,78.2396
+Ridge,alpha,100.0,10.3771,1.0366,11.2913,9.0828,0.2471,0.5181,6.0,6.9147,2.566
+kNN,k,15.0,10.6195,0.735,10.6195,9.8903,0.2434,0.5106,6.0,5.7496,3.2616
+Gradient boosting,n_estimators,50.0,10.8476,2.3367,11.2098,8.226,0.2377,0.5354,6.0,71.8928,3.5475
+Decision tree,max_depth,2.0,12.9612,6.3772,14.1651,9.9107,0.237,0.4121,5.0,6.1161,2.2379
+Baseline (last season's points %),,,11.0385,1.384,,,0.2584,0.4806,,,

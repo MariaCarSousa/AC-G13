@@ -1,9 +1,9 @@
-algorithm,parameter,value,auc,auc_std,auc_with_git_setting,average_precision,precision,recall,f1,seasons_auc_above_0.5,fit_ms,predict_ms
-Logistic regression,C,0.1,0.5975,0.0914,0.5975,0.3205,0.2195,0.1731,0.1935,8.0,9.4824,2.4578
-kNN,k,60.0,0.5836,0.1418,0.513,0.3713,0.4146,0.3269,0.3656,6.0,4.5966,2.7938
-Random forest,min_samples_leaf,20.0,0.5627,0.1101,0.5439,0.3372,0.2439,0.1923,0.2151,7.0,243.1243,41.69
-Gradient boosting,n_estimators,400.0,0.5625,0.1022,0.5428,0.278,0.1463,0.1154,0.129,7.0,278.5905,1.7262
-Decision tree,max_depth,8.0,0.5041,0.1154,0.4119,0.2587,0.1463,0.1154,0.129,4.0,3.9961,1.0574
-Baseline: k random teams,,,0.5,,,,0.2079,0.164,0.1833,,,
-Baseline: every team changes,,,0.5,,,,0.2055,1.0,0.341,,,
-Baseline: no team changes,,,0.5,,,,0.0,0.0,0.0,,,
+algorithm,parameter,value,auc,auc_std,auc_with_git_setting,training_auc,average_precision,precision,recall,f1,seasons_better_than_baseline,fit_ms,predict_ms
+Logistic regression,C,0.1,0.637,0.0447,0.637,0.8473,0.334,0.2927,0.2308,0.2581,9.0,8.8732,2.2469
+Random forest,min_samples_leaf,10.0,0.6018,0.1079,0.6018,0.9671,0.3592,0.2927,0.2308,0.2581,7.0,401.9744,64.754
+kNN,k,60.0,0.5738,0.1344,0.522,0.6786,0.3597,0.3171,0.25,0.2796,6.0,3.5837,2.0867
+Gradient boosting,n_estimators,200.0,0.5566,0.0506,0.5521,0.9999,0.3035,0.2927,0.2308,0.2581,8.0,310.5983,2.7007
+Decision tree,max_depth,5.0,0.5259,0.1177,0.4813,0.9466,0.2642,0.2683,0.2115,0.2366,4.0,4.9146,1.4117
+Baseline (k random teams),,,0.5,,,,,0.2079,0.164,0.1833,,,
+Baseline (every team changes),,,0.5,,,,,0.2055,1.0,0.341,,,
+Baseline (no team changes),,,0.5,,,,,0.0,0.0,0.0,,,

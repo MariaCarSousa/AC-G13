@@ -1,21 +1,23 @@
 task,step,result,decision
-a,algorithms with the settings of the first comparison (git),best MAE 10.472 (Ridge),tune the main hyper-parameter of each one
-a,each algorithm at the best value of its parameter,best MAE 10.169 (Ridge),final algorithm: Ridge
-a,filling missing values,median: 10.169; knn: 10.110; iterative: 10.183,"kept: iterative (lowest error on the hidden values, without hurting the predictions)"
-a,feature sets (validation seasons 2000-2003),all (35): 9.530; filter (24): 9.605; forward (11): 9.684; filter + forward (10): 9.924,kept: all the candidates (35)
-a,final model on the test seasons 2005-2009,MAE 10.362 vs baseline 11.026,the predictions of the test season use this model
-b,algorithms with the settings of the first comparison (git),best AUC 0.598 (Logistic regression),tune the main hyper-parameter of each one
-b,each algorithm at the best value of its parameter,best AUC 0.598 (Logistic regression),final algorithm: Logistic regression
-b,filling missing values,median: 0.598; knn: 0.594; iterative: 0.595,kept: median
-b,imbalance treatments,none: 0.598; class weights: 0.598; under: 0.541; over: 0.599; smote: 0.597,kept: class weights
-b,outliers,all training rows: 0.598; 5% outliers removed: 0.609,kept: outliers removed
-b,treatments together,"chosen algorithm, class weights, median, all rows: 0.598; over, median, outliers removed: 0.593","kept: class weights and outliers removed, each tested on its own (the combination did worse)"
-b,feature sets (validation seasons 2000-2003),all (35): 0.639; filter (18): 0.610; forward (6): 0.581; filter + forward (4): 0.539,kept: all the candidates (35)
-b,final model on the test seasons 2005-2009,AUC 0.617 vs random 0.5,the predictions of the test season use this model
-c,each algorithm at the best value of its parameter,best MAE 19.503 (Random forest),final algorithm: Random forest
-c,filling missing values,median: 19.503; knn: 19.727; iterative: 19.369,kept: iterative
-c,outliers,all training rows: 19.503; enforcers removed: 19.540,kept: all the training rows (the outliers are real seasons and removing them did not help)
-c,target transformation,"PIM as it is: 19.503; log(1 + PIM), transformed back: 20.123",kept: the target as it is (the log target did not help)
-c,treatments together,"chosen algorithm, median, PIM as it is, all rows: 19.503; iterative, PIM as it is, enforcers kept: 19.369",kept: the treatments together
-c,feature sets (validation seasons 2000-2003),all (27): 17.250; filter (18): 17.424; forward (12): 17.337; filter + forward (4): 17.747,kept: all the candidates (27)
-c,final model on the test seasons 2005-2009,MAE 18.015 vs baseline 20.008,the predictions of the test season use this model
+a,algorithms with the settings of the first comparison (git),best MAE 10.141 (Random forest),tune the main hyper-parameter of each one
+a,each algorithm at the best value of its parameter,best MAE 10.062 (Random forest),final algorithm: Random forest
+a,filling missing values,median: 10.062; knn: 9.904; iterative: 10.110,kept: knn
+a,outliers,all training rows: 10.062; 5% outliers removed: 10.172,kept: all the training rows (the outliers are real seasons and removing them did not help)
+a,treatments together,"Random forest, median, all rows, model alone: 10.062; Random forest, knn, outliers kept, weight 0.75: 9.803",kept: the treatments together
+a,feature sets (validation seasons 2000-2003),all (35): 9.578; filter (24): 9.774; forward (4): 10.166; filter + forward (1): 11.798,kept: all the candidates (35)
+a,final model on the test seasons 2005-2009,MAE 9.987 vs baseline 11.026,the predictions of the test season use this model
+b,algorithms with the settings of the first comparison (git),best AUC 0.637 (Logistic regression),tune the main hyper-parameter of each one
+b,each algorithm at the best value of its parameter,best AUC 0.637 (Logistic regression),final algorithm: Logistic regression
+b,filling missing values,median: 0.637; knn: 0.635; iterative: 0.642,kept: iterative
+b,imbalance treatments,none: 0.634; class weights: 0.637; under: 0.525; over: 0.650; smote: 0.625,kept: over
+b,outliers,all training rows: 0.637; 5% outliers removed: 0.645,kept: outliers removed
+b,treatments together,"Logistic regression, class weights, median, all rows: 0.637; Logistic regression, over, iterative, outliers removed: 0.644",kept: the treatments together
+b,feature sets (validation seasons 2000-2003),all (35): 0.631; filter (18): 0.598; forward (9): 0.589; filter + forward (6): 0.585,kept: all the candidates (35)
+b,final model on the test seasons 2005-2009,AUC 0.596 vs random 0.5,the predictions of the test season use this model
+c,each algorithm at the best value of its parameter,best MAE 19.442 (Random forest),final algorithm: Random forest
+c,filling missing values,median: 19.442; knn: 19.493; iterative: 19.291,kept: iterative
+c,outliers,all training rows: 19.442; enforcers removed: 19.506,kept: all the training rows (the outliers are real seasons and removing them did not help)
+c,target transformation,"PIM as it is: 19.442; log(1 + PIM), transformed back: 20.140",kept: the target as it is (the log target did not help)
+c,treatments together,"Random forest, median, PIM as it is, all rows: 19.442; Random forest, iterative, PIM as it is, enforcers kept: 19.291",kept: the treatments together
+c,feature sets (validation seasons 2000-2003),all (27): 17.101; filter (18): 17.406; forward (17): 17.289; filter + forward (5): 17.704,kept: all the candidates (27)
+c,final model on the test seasons 2005-2009,MAE 18.276 vs baseline 20.008,the predictions of the test season use this model

@@ -1,4 +1,4 @@
-,mae,mae_std,training_mae,rmse,spearman,mae_flyers,seasons_better_than_baseline,fit_ms,predict_ms
-median,19.5026,3.4601,20.7926,29.0864,0.751,19.3305,9.0,580.2754,100.9593
-knn,19.7266,3.6008,20.6903,29.4387,0.7441,19.4052,9.0,2784.4205,363.3473
-iterative,19.3693,3.5054,20.6476,29.0506,0.7535,19.3818,9.0,4676.8646,132.4247
+,hidden_values_error_mean,hidden_values_error_std,mae,mae_std,training_mae,rmse,spearman,mae_flyers,seasons_better_than_baseline,fit_ms,predict_ms
+median,0.6678,0.0064,19.4416,3.236,21.2073,28.8863,0.7521,19.4641,9.0,483.5317,87.2074
+knn,0.4689,0.0039,19.493,3.2238,21.0896,28.9937,0.7479,19.588,9.0,4181.8429,477.6623
+iterative,0.4233,0.0033,19.2913,3.2467,21.0199,28.8842,0.7546,19.4688,9.0,4612.8034,147.2783

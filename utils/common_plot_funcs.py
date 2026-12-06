@@ -14,4 +14,4 @@ def save_fig(path, tight = False):
     plt.tight_layout()
     plt.savefig(path, dpi = 120, bbox_inches = "tight" if tight else None)
     plt.close()
-    print(f"  saved {rel(path)}")
+    print(f"  Saved {rel(path)}")

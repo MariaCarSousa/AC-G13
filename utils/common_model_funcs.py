@@ -3,7 +3,7 @@ import warnings
 
 import numpy as np
 import pandas as pd
-from sklearn.base import BaseEstimator, ClassifierMixin, clone
+from sklearn.base import BaseEstimator, ClassifierMixin, TransformerMixin, clone
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.experimental import enable_iterative_imputer
 from sklearn.impute import IterativeImputer, KNNImputer, SimpleImputer
@@ -72,11 +72,25 @@ def choose_before(year, known, settings, season_score, baseline_score, higher_is
 def writable_copy(X):
     return np.array(X, dtype = float)
 
+class ScaledKNNImputer(TransformerMixin, BaseEstimator):
+    def __init__(self, n_neighbors = 10):
+        self.n_neighbors = n_neighbors
+
+    def fit(self, X, y = None):
+        X = writable_copy(X)
+        self.scaler_ = StandardScaler().fit(X)
+        self.imputer_ = KNNImputer(n_neighbors = self.n_neighbors, keep_empty_features = True).fit(self.scaler_.transform(X))
+        return self
+
+    def transform(self, X):
+        filled = self.scaler_.inverse_transform(self.imputer_.transform(self.scaler_.transform(writable_copy(X))))
+        return np.nan_to_num(filled, nan = 0.0)
+
 def make_miss_vals_filler(kind = "median"):
     if kind == "iterative":
         return make_pipeline(FunctionTransformer(writable_copy), IterativeImputer(max_iter = 10, random_state = 0, keep_empty_features = True))
     if kind == "knn":
-        return KNNImputer(n_neighbors = 10, keep_empty_features = True)
+        return ScaledKNNImputer(n_neighbors = 10)
     return SimpleImputer(strategy = "median", keep_empty_features = True)
 
 def pipeline(estimator, scale = True, impute = "median"):
